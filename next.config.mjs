@@ -28,6 +28,10 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
+  // TypeScript 7 has no programmatic API, so the build runs its command line tool
+  experimental: {
+    useTypeScriptCli: true,
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },
