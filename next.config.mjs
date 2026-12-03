@@ -1,6 +1,36 @@
 /** @type {import('next').NextConfig} */
 
+// Next.js injects inline scripts and styles into static pages, so those two stay
+// 'unsafe-inline'. A nonce would force every page to render on each request.
+const isDev = process.env.NODE_ENV === 'development';
+
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://va.vercel-scripts.com`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: https://res.cloudinary.com https://cdn-images-1.medium.com",
+  "font-src 'self'",
+  `connect-src 'self'${isDev ? ' ws:' : ''} https://vitals.vercel-insights.com`,
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join('; ');
+
+const securityHeaders = [
+  { key: 'Content-Security-Policy', value: contentSecurityPolicy },
+  { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'X-Frame-Options', value: 'DENY' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
+  { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+];
+
 const nextConfig = {
+  async headers() {
+    return [{ source: '/:path*', headers: securityHeaders }];
+  },
   transpilePackages: ['geist'],
   reactStrictMode: false,
   agentRules: false,
@@ -85,30 +115,16 @@ const nextConfig = {
   },
   poweredByHeader: false,
   images: {
+    // Only hosts the posts use, so the image optimizer can't be used as an open proxy
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'supabase.com',
-      },
-      {
-        protocol: 'https',
         hostname: 'res.cloudinary.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'ialdyksma.dev',
-      },
-      {
-        protocol: 'https',
-        hostname: 'www.ialdyksma.dev',
+        pathname: '/dq41ipmyc/**',
       },
       {
         protocol: 'https',
         hostname: 'cdn-images-1.medium.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'deifkwefumgah.cloudfront.net',
       },
     ],
   },

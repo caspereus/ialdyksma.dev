@@ -8,7 +8,8 @@ const readAsset = (file: string) => readFile(path.join(process.cwd(), 'public', 
 
 export async function GET(req: NextRequest) {
   const { searchParams } = req.nextUrl;
-  const postTitle = searchParams.get('title');
+  // Cap the length so a crafted URL can't make rendering expensive
+  const postTitle = searchParams.get('title')?.slice(0, 120);
   const [fontData, ogBgData] = await Promise.all([
     readAsset('fonts/Geist-SemiBold.otf'),
     readAsset('images/og-bg.png'),
