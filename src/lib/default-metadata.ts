@@ -8,7 +8,7 @@ import {
   SITE_NAME,
   SITE_URL,
   TWITTER_HANDLE,
-} from '@/libs/config/site';
+} from '@/lib/site';
 
 export const defaultMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),

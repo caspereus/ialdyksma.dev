@@ -2,9 +2,9 @@
 
 import { useEffect, useMemo, useState } from 'react';
 
-import { PreviewRail, type PreviewRailItem } from '@/components/motion/preview-rail';
+import { PreviewRail, type PreviewRailItem } from '@/components/preview-rail';
+import { getTocHeadings, TOC_SCROLL_OFFSET, type TocHeading } from '@/lib/headings';
 import { cn } from '@/lib/utils';
-import { getTocHeadings, TOC_SCROLL_OFFSET, type TocHeading } from '@/modules/blog/lib/headings';
 
 type BlogPostPreviewRailProps = {
   content: string;

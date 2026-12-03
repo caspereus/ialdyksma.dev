@@ -1,6 +1,6 @@
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/libs/config/site';
-import { getBlogPosts } from '@/modules/blog/posts';
-import { BLOG_POST_AUTHOR } from '@/modules/blog/utils';
+import { BLOG_POST_AUTHOR } from '@/lib/blog';
+import { getBlogPosts } from '@/lib/posts';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
 
 function escapeXml(value: string): string {
   return value

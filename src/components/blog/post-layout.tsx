@@ -3,10 +3,10 @@
 import { format } from 'date-fns';
 import { type ReactNode } from 'react';
 
+import { BlogPostList } from '@/components/blog/post-list';
+import { BlogPostPreviewRail } from '@/components/blog/post-preview-rail';
+import { type MDXPost } from '@/lib/blog';
 import { cn } from '@/lib/utils';
-import { BlogPostList } from '@/modules/blog/components/BlogPostListItem';
-import { BlogPostPreviewRail } from '@/modules/blog/components/BlogPostPreviewRail';
-import { type MDXPost } from '@/modules/blog/utils';
 
 export interface BlogPostAuthor {
   name: string;

@@ -3,12 +3,11 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata, Viewport } from 'next';
 import React from 'react';
 
-import BaseLayout from '@/libs/components/Layout/BaseLayout';
-import { SITE_URL } from '@/libs/config/site';
-import { averiaSerifLibre, geistSans } from '@/libs/fonts';
-import { cn } from '@/libs/utils/utils';
+import { averiaSerifLibre, geistSans } from '@/lib/fonts';
+import { SITE_URL } from '@/lib/site';
+import { cn } from '@/lib/utils';
 
-import '@/styles/globals.css';
+import '@/app/globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -36,7 +35,15 @@ export default function RootLayout({ children }: Props) {
       className={cn('dark', geistSans.variable, averiaSerifLibre.variable)}
     >
       <body className={cn('font-sans antialiased', geistSans.className)} suppressHydrationWarning>
-        <BaseLayout>{children}</BaseLayout>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-lg focus:ring-2 focus:ring-ring focus:ring-offset-2"
+        >
+          Skip to main content
+        </a>
+        <main id="main-content" className="min-w-0" tabIndex={-1}>
+          {children}
+        </main>
         <SpeedInsights />
         <Analytics />
       </body>

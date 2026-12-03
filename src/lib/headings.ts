@@ -59,10 +59,3 @@ export function getTocHeadings(content: string): TocHeading[] {
 
   return headings;
 }
-
-export function getTocIndentClass(depth: number): string {
-  if (depth <= 0) return '';
-  if (depth === 1) return 'pl-4';
-  if (depth === 2) return 'pl-7';
-  return 'pl-10';
-}

@@ -1,12 +1,12 @@
 import { type Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import { JsonLd } from '@/libs/components/JsonLd';
-import { createBlogPostingJsonLd } from '@/libs/utils/json-ld';
-import { createBlogPostMetadata } from '@/libs/utils/metadata';
-import BlogDetailPageClient from '@/modules/blog/BlogDetail';
-import { getBlogPosts } from '@/modules/blog/posts';
-import { type MDXPost } from '@/modules/blog/utils';
+import BlogDetailPageClient from '@/components/blog/blog-detail';
+import { JsonLd } from '@/components/json-ld';
+import { type MDXPost } from '@/lib/blog';
+import { createBlogPostingJsonLd } from '@/lib/json-ld';
+import { createBlogPostMetadata } from '@/lib/metadata';
+import { getBlogPosts } from '@/lib/posts';
 
 type BlogDetailPageProps = {
   params: Promise<{ slug: string }>;

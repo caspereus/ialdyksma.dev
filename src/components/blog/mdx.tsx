@@ -3,16 +3,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 
+import { CodeBlock, InlineCode } from '@/components/blog/code-block';
+import CloudinaryImage from '@/components/cloudinary-image';
+import { getTocHeadings, slugifyHeading, TOC_MAX_LEVEL, TOC_MIN_LEVEL } from '@/lib/headings';
 import { cn } from '@/lib/utils';
-import CloudinaryImage from '@/libs/components/CloudinaryImage/CloudinaryImage';
-import {
-  getTocHeadings,
-  slugifyHeading,
-  TOC_MAX_LEVEL,
-  TOC_MIN_LEVEL,
-} from '@/modules/blog/lib/headings';
-
-import { CodeBlock, InlineCode } from './CodeBlock';
 
 const OPTIMIZED_IMAGE_HOSTS = ['res.cloudinary.com', 'cdn-images-1.medium.com'];
 

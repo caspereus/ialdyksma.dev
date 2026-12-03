@@ -2,7 +2,7 @@ import { type Metadata } from 'next';
 import Link from 'next/link';
 import React from 'react';
 
-import { generateMetadata as buildMetadata } from '@/libs/utils/metadata';
+import { generateMetadata as buildMetadata } from '@/lib/metadata';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Page not found | ialdyksma.dev',

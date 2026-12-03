@@ -1,4 +1,4 @@
-import { type Contributions } from '../contributions';
+import { type Contributions } from '@/lib/contributions';
 
 const levelClassNames = [
   'bg-neutral-800',

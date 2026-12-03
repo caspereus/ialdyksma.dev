@@ -7,6 +7,21 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/books',
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/books/:slug',
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/rate-card',
+        destination: '/',
+        permanent: false,
+      },
+      {
         source: '/work',
         destination: '/',
         permanent: false,

@@ -3,7 +3,7 @@ import path from 'path';
 
 import readingDuration from 'reading-duration';
 
-import { type BaseMetadata, type BlogMetadata, type MDXPost } from './utils';
+import { type BaseMetadata, type BlogMetadata, type MDXPost } from '@/lib/blog';
 
 // ==============================================
 // MDX File Processing Core Functions
@@ -85,6 +85,6 @@ function getMDXData<T extends BaseMetadata>(dir: string): MDXPost<T>[] {
  * Gets all blog posts sorted by publish date
  */
 export function getBlogPosts(): MDXPost<BlogMetadata>[] {
-  const blogDir = path.join(process.cwd(), 'src', 'modules', 'blog', 'posts');
+  const blogDir = path.join(process.cwd(), 'src', 'content', 'posts');
   return getMDXData<BlogMetadata>(blogDir);
 }

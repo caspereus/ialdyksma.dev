@@ -1,3 +1,4 @@
+import { BLOG_POST_AUTHOR, type MDXPost } from '@/lib/blog';
 import {
   SITE_AUTHOR,
   SITE_AUTHOR_FULL,
@@ -6,8 +7,7 @@ import {
   SITE_NAME,
   SITE_URL,
   SOCIAL_PROFILES,
-} from '@/libs/config/site';
-import { BLOG_POST_AUTHOR, type MDXPost } from '@/modules/blog/utils';
+} from '@/lib/site';
 
 export function createWebsiteJsonLd() {
   return {

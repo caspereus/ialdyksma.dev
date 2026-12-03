@@ -1,12 +1,12 @@
 import { type Metadata } from 'next';
 import React from 'react';
 
-import { JsonLd } from '@/libs/components/JsonLd';
-import { createWebsiteJsonLd } from '@/libs/utils/json-ld';
-import { generateMetadata } from '@/libs/utils/metadata';
-import { getBlogPosts } from '@/modules/blog/posts';
-import { getContributions } from '@/modules/home/contributions';
-import HomePageClient from '@/modules/home/Home';
+import HomePageClient from '@/components/home/home';
+import { JsonLd } from '@/components/json-ld';
+import { getContributions } from '@/lib/contributions';
+import { createWebsiteJsonLd } from '@/lib/json-ld';
+import { generateMetadata } from '@/lib/metadata';
+import { getBlogPosts } from '@/lib/posts';
 
 export const metadata: Metadata = generateMetadata();
 

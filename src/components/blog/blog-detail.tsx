@@ -1,9 +1,8 @@
 import React from 'react';
 
-import { BlogPostLayout } from '@/modules/blog/components/BlogPostLayout';
-import PostContent from '@/modules/blog/components/PostContent';
-
-import { BLOG_POST_AUTHOR, type MDXPost } from './utils';
+import { CustomMDX } from '@/components/blog/mdx';
+import { BlogPostLayout } from '@/components/blog/post-layout';
+import { BLOG_POST_AUTHOR, type MDXPost } from '@/lib/blog';
 
 type BlogDetailPageProps = {
   post: MDXPost;
@@ -24,7 +23,7 @@ function BlogDetailPageClient(props: BlogDetailPageProps) {
         relatedPosts={relatedPosts}
       >
         <React.Suspense fallback={<p className="text-[15px] text-white">Loading…</p>}>
-          <PostContent content={post.content} />
+          <CustomMDX source={post.content} />
         </React.Suspense>
       </BlogPostLayout>
     </div>

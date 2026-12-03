@@ -1,9 +1,8 @@
 import { type Metadata } from 'next';
 
-import { type MDXPost } from '@/modules/blog/utils';
-
-import { defaultMetadata } from '../config/metadata';
-import { SITE_URL, TWITTER_HANDLE } from '../config/site';
+import { type MDXPost } from '@/lib/blog';
+import { defaultMetadata } from '@/lib/default-metadata';
+import { SITE_URL, TWITTER_HANDLE } from '@/lib/site';
 
 export function generateMetadata(customMetadata?: Partial<Metadata>): Metadata {
   if (!customMetadata) {

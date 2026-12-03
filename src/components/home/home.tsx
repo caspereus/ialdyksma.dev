@@ -4,12 +4,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 
-import { cn } from '@/libs/utils/utils';
-
-import { type MDXPost } from '../blog/utils';
-import { formatBookDate } from '../book-notes/format';
-import { ContributionHeatmap } from './components/ContributionHeatmap';
-import { type Contributions, GITHUB_USERNAMES } from './contributions';
+import { ContributionHeatmap } from '@/components/home/contribution-heatmap';
+import { formatDate, type MDXPost } from '@/lib/blog';
+import { type Contributions, GITHUB_USERNAMES } from '@/lib/contributions';
+import { cn } from '@/lib/utils';
 
 type HomePageClientProps = {
   year: number;
@@ -138,7 +136,7 @@ function HomePageClient(props: HomePageClientProps) {
                 key={post.slug}
                 href={`/blog/${post.slug}`}
                 title={post.metadata.title}
-                meta={formatBookDate(post.metadata.publishedAt)}
+                meta={formatDate(post.metadata.publishedAt)}
               />
             ))}
           </ul>

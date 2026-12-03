@@ -38,13 +38,13 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ```
 src/
-├── app/              # Next.js App Router pages and routes
-├── modules/          # Feature modules (home, blog, book notes, rates)
-├── libs/             # Shared components, utilities, and config
-└── styles/           # Global styles
+├── app/          # Routes, metadata files and global styles
+├── components/   # UI, grouped into home and blog
+├── content/      # Blog posts as MDX files
+└── lib/          # Data loading, metadata and helpers
 ```
 
-Blog posts live in `src/modules/blog/posts/` as MDX files.
+Add a post by creating an MDX file in `src/content/posts/`.
 
 ## License
 

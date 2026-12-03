@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 
-import { cn } from '@/libs/utils/utils';
-import { type MDXPost } from '@/modules/blog/utils';
+import { type MDXPost } from '@/lib/blog';
+import { cn } from '@/lib/utils';
 
 export const blogPostTitleClassName = cn(
   'text-white underline decoration-white underline-offset-[5px]',
