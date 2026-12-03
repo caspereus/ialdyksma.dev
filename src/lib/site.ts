@@ -16,6 +16,7 @@ export const TWITTER_HANDLE = '@ialdyksma';
 
 export const SOCIAL_PROFILES = [
   'https://github.com/caspereus',
+  'https://github.com/ialdyksma',
   'https://www.linkedin.com/in/iputualdy/',
   'https://medium.com/@ialdyksma',
   'https://x.com/ialdyksma',

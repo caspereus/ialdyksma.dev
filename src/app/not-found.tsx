@@ -7,6 +7,7 @@ import { generateMetadata as buildMetadata } from '@/lib/metadata';
 export const metadata: Metadata = buildMetadata({
   title: 'Page not found | ialdyksma.dev',
   description: 'The page you are looking for does not exist or has been moved.',
+  alternates: { canonical: null },
   robots: {
     index: false,
     follow: true,

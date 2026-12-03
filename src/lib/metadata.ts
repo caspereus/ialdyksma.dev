@@ -42,6 +42,9 @@ export function createBlogPostMetadata(post: MDXPost): Metadata {
       description: summary,
       type: 'article',
       publishedTime: publishedAt,
+      modifiedTime: publishedAt,
+      authors: [SITE_URL],
+      tags: topics,
       url,
       images: [
         {

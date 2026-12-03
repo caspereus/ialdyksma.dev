@@ -12,6 +12,10 @@ import '@/app/globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   icons: {
+    icon: [
+      { url: '/assets/favicon.ico', sizes: '48x48' },
+      { url: '/assets/images/icon.png', sizes: '512x512', type: 'image/png' },
+    ],
     shortcut: '/assets/favicon.ico',
     apple: '/assets/images/icon.png',
   },

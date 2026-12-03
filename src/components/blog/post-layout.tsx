@@ -1,6 +1,7 @@
 'use client';
 
 import { format } from 'date-fns';
+import Link from 'next/link';
 import { type ReactNode } from 'react';
 
 import { BlogPostList } from '@/components/blog/post-list';
@@ -42,6 +43,11 @@ export function BlogPostLayout({
       {content ? <BlogPostPreviewRail content={content} /> : null}
 
       <header className="mb-12 sm:mb-14">
+        <nav aria-label="Breadcrumb" className="mb-6 text-sm">
+          <Link href="/" className="text-neutral-400 transition-colors hover:text-white">
+            Aldy Kusuma
+          </Link>
+        </nav>
         <h1 className="text-2xl font-medium leading-snug tracking-tight text-white sm:text-3xl">
           {title}
         </h1>

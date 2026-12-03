@@ -9,7 +9,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: SITE_URL,
-      lastModified: new Date(),
+      // Posts are sorted newest first, so this only moves when something is published
+      lastModified: posts[0] ? new Date(posts[0].metadata.publishedAt) : undefined,
       changeFrequency: 'monthly',
       priority: 1,
     },
