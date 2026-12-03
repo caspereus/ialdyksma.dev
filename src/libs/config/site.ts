@@ -1,0 +1,23 @@
+// Prefer www to match Vercel primary domain redirect (apex to www).
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.ialdyksma.dev';
+
+export const SITE_NAME = 'ialdyksma.dev';
+
+export const SITE_HANDLE = 'ialdyksma';
+
+export const SITE_AUTHOR = 'Aldy Kusuma';
+
+export const SITE_AUTHOR_FULL = 'I Putu Aldy Cahyakusuma';
+
+export const SITE_DESCRIPTION =
+  'Personal site of Aldy Kusuma (ialdyksma). Software engineer at Pintu. Writing about React, TypeScript, web development, and software engineering.';
+
+export const TWITTER_HANDLE = '@ialdyksma';
+
+export const SOCIAL_PROFILES = [
+  'https://github.com/caspereus',
+  'https://www.linkedin.com/in/iputualdy/',
+  'https://medium.com/@ialdyksma',
+  'https://x.com/ialdyksma',
+  'https://www.tiktok.com/@ialdyksma',
+] as const;
