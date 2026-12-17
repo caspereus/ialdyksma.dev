@@ -21,7 +21,7 @@ If you push every WebSocket tick straight into your store, you are asking for pa
 
 Batching smooths out bursts and gives the UI a predictable rhythm. That matters a lot on weaker devices.
 
-![Batching Updates Example](https://cdn-images-1.medium.com/max/1600/1*OHyU6Jf0Qrz8lPB6C8v84A.png)
+<BatchingFigure />
 
 ## 2. Update only what matters
 
@@ -31,7 +31,7 @@ We focus on what users actually see: price, volume, percentage change. If an upd
 
 Blindly propagating every incoming message is one of the fastest ways to kill performance in a real time app.
 
-![Update Only What Matters](https://cdn-images-1.medium.com/max/1600/1*7asK0O59xd4PpsYpcC3SHg.png)
+<FilteringFigure />
 
 ## 3. Normalize before the UI sees data
 
@@ -39,7 +39,7 @@ Do the heavy lifting before render time.
 
 We normalize incoming data and pre format values (number formatting, rounding, precision) before it hits components. The UI should render, not transform data on every frame.
 
-![Normalize and Preprocess Data Before Rendering](https://cdn-images-1.medium.com/max/1600/1*EO2Y7UkgM4GpviKZ7IgUPA.png)
+<NormalizingFigure />
 
 ## 4. Use the right list patterns for your platform
 
@@ -59,27 +59,55 @@ With Zustand, we subscribe to exact slices. A price row component subscribes to 
 
 Combined with batching and selective updates, this cut render frequency and CPU usage noticeably on Android under heavy load.
 
+First, a store that takes one batch of updates at a time:
+
 ```ts
 // marketStore.ts
+import { create } from 'zustand';
+
 type Market = {
   price: number;
   volume: number;
 };
 
 type MarketState = {
-  markets: Record<string, Market>;
+  markets: Record<string, Market | undefined>;
+  applyBatch: (batch: Record<string, Market>) => void;
 };
 
-export const useMarketStore = create<MarketState>(() => ({
+export const useMarketStore = create<MarketState>()((set) => ({
   markets: {},
+  // One set() per batch, not one per tick
+  applyBatch: (batch) =>
+    set((state) => ({
+      markets: { ...state.markets, ...batch },
+    })),
 }));
+```
 
-// ❌ Bad: subscribes to all symbols
-const markets = useMarketStore((state) => state.markets);
-const price = markets[symbol].price;
+Then the difference is all in the selector:
 
-// ✅ Good: atomic subscription per symbol + field
-const price = useMarketStore((state) => state.markets[symbol]?.price);
+```tsx
+// PriceRow.tsx
+import { Text } from 'react-native';
+
+import { useMarketStore } from './marketStore';
+
+// Slow: Re-renders when any symbol changes
+export function SlowPriceRow({ symbol }: { symbol: string }) {
+  const markets = useMarketStore((state) => state.markets);
+
+  return <Text>{markets[symbol]?.price}</Text>;
+}
+
+// Fast: Re-renders only when this symbol's price changes
+export function PriceRow({ symbol }: { symbol: string }) {
+  const price = useMarketStore(
+    (state) => state.markets[symbol]?.price,
+  );
+
+  return <Text>{price}</Text>;
+}
 ```
 
 ## What I take away from this

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import React from 'react';
 
 import { CodeBlock, InlineCode } from '@/components/blog/code-block';
+import { POST_FIGURES } from '@/components/blog/post-illustration';
 import CloudinaryImage from '@/components/cloudinary-image';
 import { getTocHeadings, slugifyHeading, TOC_MAX_LEVEL, TOC_MIN_LEVEL } from '@/lib/headings';
 import { cn } from '@/lib/utils';
@@ -218,6 +219,7 @@ function createMdxComponents(content: string) {
     pre: Pre,
     Table,
     CloudinaryImage: CloudinaryImageWrapper,
+    ...POST_FIGURES,
   };
 }
 

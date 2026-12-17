@@ -19,6 +19,7 @@ export type BaseMetadata = {
   topics: string[];
   duration: string;
   language?: string; // 'en' | 'id'
+  new?: string; // 'true' shows the "New" mark
 };
 
 export type BlogMetadata = BaseMetadata & {

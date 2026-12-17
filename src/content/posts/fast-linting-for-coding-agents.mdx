@@ -1,0 +1,134 @@
+---
+title: 'Fast linting matters more when agents write code'
+publishedAt: '2026-12-17'
+topics: 'engineering'
+language: 'en'
+summary: 'A linter that takes half a minute gets run once. One that takes half a second gets run after every edit. Here is how Oxlint and Oxfmt compare with ESLint and Prettier, and why it matters for coding agents.'
+thumbnail: ''
+new: 'true'
+---
+
+Nobody thinks about linter speed until it is slow. Then you stop running it on save, move it to a pre-commit hook, and eventually leave it to CI.
+
+Each step pushes the feedback further from the mistake. That was annoying when only humans wrote code. With coding agents, it costs a lot more.
+
+## Oxlint and Oxfmt
+
+Both come from the [Oxc project](https://oxc.rs) and are written in Rust. Oxlint is the linter, in the place of ESLint. Oxfmt is the formatter, in the place of Prettier.
+
+This site uses both. Setup is two packages and two scripts:
+
+```bash
+yarn add -D oxlint oxfmt
+```
+
+```json
+{
+  "scripts": {
+    "lint": "oxlint && oxfmt --check",
+    "format": "oxlint --fix && oxfmt"
+  }
+}
+```
+
+Oxlint reads a `.oxlintrc.json` that will look familiar if you have written ESLint config:
+
+```json
+{
+  "plugins": ["typescript", "react", "nextjs", "import"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "warn"
+  }
+}
+```
+
+On this site's code (45 files, about 3,900 lines, Apple M1 Pro, median of 10 runs), including process startup:
+
+<Table
+  data={{
+    headers: ['Command', 'Time'],
+    rows: [
+      ['oxlint src', '68\u00a0ms'],
+      ['oxfmt --check src', '102\u00a0ms'],
+      ['tsc --noEmit (TypeScript 7)', '138\u00a0ms'],
+    ],
+  }}
+/>
+
+That is a small project, so everything is quick. The gap shows up as the code grows.
+
+## Against ESLint
+
+I did not benchmark ESLint myself. These numbers come from the Oxc team's [linter benchmarks](https://github.com/oxc-project/bench-linter), so read them as the vendor's own.
+
+<LintSpeedFigure />
+
+<Table
+  data={{
+    headers: ['Codebase and machine', 'ESLint', 'Oxlint', 'Faster by'],
+    rows: [
+      ['VS Code, M2 Max', '31.0\u00a0s', '0.50\u00a0s', '62x'],
+      ['VS Code, M3 Air', '28.7\u00a0s', '0.48\u00a0s', '60x'],
+      ['VS Code, M4 Max', '21.0\u00a0s', '0.18\u00a0s', '118x'],
+      ['Sentry, type-aware rules, M2 Max', '55.1\u00a0s', '4.4\u00a0s', '12x'],
+      ['Vue core, type-aware rules, M2 Max', '20.8\u00a0s', '2.5\u00a0s', '8x'],
+    ],
+  }}
+/>
+
+Look at the last two rows. Rules that need type information cost far more, and the lead drops from around 60x to around 10x. Still large, but not the headline number.
+
+For formatting, the [formatter benchmarks](https://github.com/oxc-project/bench-formatter) compare Oxfmt with Prettier, on a 4 thread Linux ARM machine:
+
+<Table
+  data={{
+    headers: ['Codebase', 'Prettier', 'Oxfmt', 'Faster by'],
+    rows: [
+      ['One large TypeScript file', '854\u00a0ms', '51\u00a0ms', '17x'],
+      ['Outline, 2,686 files', '22.9\u00a0s', '0.36\u00a0s', '64x'],
+      ['VS Code, 19,878 files', '324\u00a0s', '3.4\u00a0s', '97x'],
+    ],
+  }}
+/>
+
+## Why this matters in agentic coding
+
+A coding agent works in a loop: edit, check, read the errors, fix, check again. The linter is one of the few things that tells it, without a human, that it got something wrong.
+
+That changes the math in three ways.
+
+**The check runs far more often.** You might lint a few times an hour. An agent can edit dozens of files in one task. Take the VS Code numbers above and check after 50 edits: ESLint adds about 26 minutes of waiting, Oxlint about 25 seconds. That is simple multiplication, not a measured session, but it shows the shape of the problem.
+
+**Cheap checks can be mandatory.** When a check is slow, you tell the agent to run it at the end, and it finds twenty problems built on top of each other. When it is instant, you can run it after every edit, so mistakes are fixed while the change is still small.
+
+**The agent does not have to remember.** A hook runs the check whether or not the model thinks of it. In Claude Code, this goes in `.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "yarn format >&2 || exit 2"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+`format` is the script from above. Exit code 2 sends the output back to the agent, so lint errors become its next task. The formatter fixes style on its own, which keeps the diff you review about behaviour instead of commas.
+
+## Before you switch
+
+Speed is not the only thing a linter does. Check that the rules you rely on exist in Oxlint, especially if you use less common ESLint plugins. Format the whole repo with Oxfmt in one separate commit, so the style changes do not hide real ones.
+
+And a linter is not a test. It catches a class of mistakes quickly. It does not tell you the feature works.
+
+Still, when an agent writes most of the diff, every fast and honest signal you can give it is worth having.

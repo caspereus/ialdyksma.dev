@@ -43,12 +43,19 @@ export async function getContributions(): Promise<Contributions | null> {
     );
 
     const days = Array.from(merged).sort(([a], [b]) => a.localeCompare(b));
-    const max = Math.max(1, ...days.map(([, count]) => count));
+    // Shade by quartile of the active days, so one very busy day doesn't flatten the rest
+    const active = days
+      .map(([, count]) => count)
+      .filter((count) => count > 0)
+      .sort((a, b) => a - b);
+    const quartiles = [0.25, 0.5, 0.75].map((q) => active[Math.floor(active.length * q)]);
+    const levelOf = (count: number) =>
+      count === 0 ? 0 : 1 + quartiles.filter((threshold) => count > threshold).length;
     const total = days.reduce((sum, [, count]) => sum + count, 0);
 
     return {
       total: total.toLocaleString('en-US'),
-      days: days.map(([date, count]) => ({ date, count, level: Math.ceil((count / max) * 4) })),
+      days: days.map(([date, count]) => ({ date, count, level: levelOf(count) })),
     };
   } catch (error) {
     console.error('Failed to load GitHub contributions:', error);

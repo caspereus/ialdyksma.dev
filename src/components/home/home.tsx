@@ -5,6 +5,8 @@ import Link from 'next/link';
 import React from 'react';
 
 import { ContributionHeatmap } from '@/components/home/contribution-heatmap';
+import { PlacesVisited } from '@/components/home/places-visited';
+import { columnClassName, Row, SectionLabel } from '@/components/list';
 import { formatDate, type MDXPost } from '@/lib/blog';
 import { type Contributions, GITHUB_USERNAMES } from '@/lib/contributions';
 import { cn } from '@/lib/utils';
@@ -25,8 +27,6 @@ const tools = [
 const linkClassName =
   'text-neutral-100 underline decoration-neutral-600 underline-offset-[5px] transition-colors hover:decoration-white';
 
-const columnClassName = 'mx-auto w-full max-w-[35rem] px-6';
-
 function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
   if (href.startsWith('http')) {
     return (
@@ -40,37 +40,6 @@ function TextLink({ href, children }: { href: string; children: React.ReactNode 
     <Link href={href} className={linkClassName}>
       {children}
     </Link>
-  );
-}
-
-function SectionLabel({
-  children,
-  action,
-}: {
-  children: React.ReactNode;
-  action?: React.ReactNode;
-}) {
-  return (
-    <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm text-neutral-400">
-      <h2>{children}</h2>
-      {action}
-    </div>
-  );
-}
-
-function Row({ href, title, meta }: { href: string; title: string; meta?: string }) {
-  return (
-    <li className="border-t border-neutral-800">
-      <Link
-        href={href}
-        className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-      >
-        <span className="font-medium text-neutral-100 underline-offset-[5px] group-hover:underline">
-          {title}
-        </span>
-        {meta && <span className="shrink-0 text-sm text-neutral-400">{meta}</span>}
-      </Link>
-    </li>
   );
 }
 
@@ -137,11 +106,15 @@ function HomePageClient(props: HomePageClientProps) {
                 href={`/blog/${post.slug}`}
                 title={post.metadata.title}
                 meta={formatDate(post.metadata.publishedAt)}
+                isNew={post.metadata.new === 'true'}
+                stacked
               />
             ))}
           </ul>
         </section>
       )}
+
+      <PlacesVisited className={cn(columnClassName, 'mt-24 sm:mt-32')} />
 
       <section className={cn(columnClassName, 'mt-24 sm:mt-32')}>
         <SectionLabel>Tools I use</SectionLabel>
