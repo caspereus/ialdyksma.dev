@@ -351,6 +351,26 @@ function toLayers(rows: string[]): Layer[] {
   return [...runs].map(([fill, d]) => ({ fill, d }));
 }
 
+// The bucket list page's header, drawn the same way
+export const BUCKET = toLayers([
+  '................',
+  '......GGGG......',
+  '....GG....GG....',
+  '...G........G...',
+  '..G..........G..',
+  '..G..........G..',
+  '.wwwwwwwwwwwwww.',
+  '.GbbbbbbbbbbbbG.',
+  '.WWBBBBBBBBBBWg.',
+  '..wwWWWWWWWWgg..',
+  '..rrrrrrrrrrRR..',
+  '..wwWWWWWWWggg..',
+  '...wWWWWWWWgg...',
+  '...wWWWWWWggg...',
+  '....gggggggg....',
+  '................',
+]);
+
 export const LANDMARKS = Object.fromEntries(
   Object.entries(SPRITES).map(([id, rows]) => [id, toLayers(rows)]),
 ) as Record<PlaceId, Layer[]>;

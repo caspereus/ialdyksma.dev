@@ -25,7 +25,7 @@ const tools = [
 ];
 
 const linkClassName =
-  'text-neutral-100 underline decoration-neutral-600 underline-offset-[5px] transition-colors hover:decoration-white';
+  'text-neutral-900 underline decoration-neutral-300 underline-offset-[5px] transition-colors hover:decoration-neutral-900';
 
 function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
   if (href.startsWith('http')) {
@@ -47,7 +47,7 @@ function HomePageClient(props: HomePageClientProps) {
   const { year, contributions, posts = [] } = props;
 
   return (
-    <div className="min-h-screen pt-16 pb-8 text-neutral-400 sm:pt-28">
+    <div className="min-h-screen pt-16 pb-8 text-neutral-600 sm:pt-28">
       <div className={columnClassName}>
         <header className="flex items-center gap-4">
           <Image
@@ -56,10 +56,10 @@ function HomePageClient(props: HomePageClientProps) {
             width={52}
             height={52}
             priority
-            className="size-[52px] rounded-2xl object-cover shadow-md"
+            className="size-[52px] rounded-2xl border border-neutral-200 object-cover"
           />
           <div>
-            <h1 className="font-medium text-neutral-100">Aldy Kusuma</h1>
+            <h1 className="font-medium text-neutral-900">Aldy Kusuma</h1>
             <p className="text-sm">Software Engineer</p>
           </div>
         </header>

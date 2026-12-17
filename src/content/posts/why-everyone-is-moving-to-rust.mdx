@@ -1,0 +1,79 @@
+---
+title: 'Why is everyone moving to Rust?'
+publishedAt: '2026-12-17'
+topics: 'engineering'
+language: 'en'
+summary: 'Bundlers, linters, package managers, parts of Linux and now even Laravel. A look at what has moved to Rust, why, and why it is not the answer to everything.'
+thumbnail: ''
+new: 'true'
+---
+
+A few years ago "written in Rust" was a curiosity. Now it is on the label of half the tools I touch, and this month it reached [Laravel](https://github.com/laravel/rust-framework).
+
+I went looking for what has actually moved. This is not every Rust project, only the ones that change what many developers use every day.
+
+## Laravel
+
+Taylor Otwell published [Laravel for Rust](https://crates.io/crates/laravel-rust) at the end of November 2026. It is a full stack web framework, MIT licensed and still before 1.0. It is not a tool that speeds up your PHP app. You write Rust.
+
+Laravel's [benchmark](https://github.com/laravel/laravel-framework-benchmarking-2026) has been widely reported as 1,774 requests per second for the Rust version against 97 for PHP, [about 18 times more](https://pasqualepillitteri.it/en/news/38329/laravel-rust-framework-18x-faster-than-php). It is their own benchmark of a small app on an early version, so treat it as a direction rather than a promise.
+
+Laravel is not alone on the PHP side:
+
+- [Spatie](https://github.com/orgs/spatie/repositories?language=rust&type=all) has Rust versions of packages such as media library, permissions and backups.
+- [Mago](https://github.com/carthage-software/mago) is a PHP linter, formatter and static analyzer written in Rust.
+
+PHP itself is not going anywhere. Laravel also released a [Go version](https://github.com/laravel/go-framework), which says something too.
+
+## JavaScript and frontend
+
+This is where the change is most complete.
+
+<Table
+  data={{
+    headers: ['Tool', 'What it does', 'What changed'],
+    rows: [
+      ['Vite 8 (Rolldown)', 'Bundler', 'One Rust bundler replaced two'],
+      ['Turbopack', 'Bundler', 'Default in Next.js 16'],
+      ['Oxlint and Oxfmt', 'Lint and format', 'Alternatives to ESLint and Prettier'],
+      ['Biome', 'Lint and format', 'One tool for both'],
+      ['SWC', 'Compiler', 'Alternative to Babel'],
+      ['Tailwind CSS 4', 'CSS engine', 'Parts rewritten in Rust'],
+      ['Bun', 'Runtime', 'Moved from Zig to Rust'],
+    ],
+  }}
+/>
+
+The [Vite team](https://vite.dev/blog/announcing-vite8) reports builds up to 10 to 30 times faster than with Rollup in benchmarks. [Bun's port](https://bun.com/blog/bun-in-rust) is the one I keep thinking about: more than 500,000 lines of Zig moved in 11 days, using Claude Code.
+
+I wrote about the linting side in [Fast linting matters more when agents write code](/blog/fast-linting-for-coding-agents).
+
+## Python and Ruby
+
+- [uv](https://docs.astral.sh/uv/) manages Python packages and projects, and describes itself as 10 to 100 times faster than pip.
+- [Ruff](https://docs.astral.sh/ruff/) lints and formats Python, with a similar claim against Flake8 and Black.
+- [rv](https://github.com/spinel-coop/rv) brings the same idea to Ruby versions and gems.
+
+## Operating systems and core tools
+
+- **Android.** Google [reports](https://blog.google/security/rust-in-android-move-fast-fix-things) about 1,000 times fewer memory safety bugs per line in its Rust code than in C and C++. It calls this a conservative estimate, and it rests on a small number of Rust bugs.
+- **Linux.** The kernel accepts Rust code, and Ubuntu has been replacing the GNU core utilities with [uutils](https://github.com/uutils/coreutils), a Rust rewrite.
+- **Git.** Rust is planned to become [required to build Git](https://git-scm.com/docs/BreakingChanges), with no date yet for that release.
+
+## So why the rush?
+
+**Speed without a garbage collector.** Tools that parse thousands of files spend their time exactly where JavaScript, Python and PHP are weakest. Rust compiles to native code and can use every core.
+
+**Memory safety.** You get performance close to C and C++ without a whole class of crashes and security bugs. The compiler rejects them before the program runs.
+
+**Easy to ship.** One binary, no runtime to install first. That is a large part of why uv feels so good.
+
+**Agents changed the cost.** This is my own reading. The hard parts of Rust were learning it and satisfying the compiler. An agent is patient with both, and a strict compiler gives it precise errors to work from. Rewrites that used to take years now look possible.
+
+## It is not always Rust
+
+Microsoft rewrote the TypeScript compiler in Go, not Rust. [TypeScript 7](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) is about 8 to 12 times faster on full builds. Go was the closer match for how the old code was written.
+
+So the real story is bigger than one language: people are no longer accepting slow tools.
+
+That does not mean you should rewrite your app. Most web apps wait on the database and the network, not on the language. Use the faster tools, because that costs you little. Rewrite your own code only when you have measured a problem that the language is causing.

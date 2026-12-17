@@ -12,7 +12,7 @@ export function NewMark({ className }: { className?: string }) {
       strokeWidth="2.75"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={cn('h-7 w-[2.625rem] shrink-0 text-blue-400', className)}
+      className={cn('h-7 w-[2.625rem] shrink-0 text-blue-600', className)}
     >
       {/* N */}
       <path d="M5 25C7 19 8 13 10.5 9C13 12 15 20 18 23C19 17 20.500 10 23 5" />

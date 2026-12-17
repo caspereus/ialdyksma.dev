@@ -7,16 +7,16 @@
     --pintu-blue: #0a68f4;
     --pintu-green: #3dffb9;
 
-    --sh-keyword: #c792ea;
-    --sh-string: #c3e88d;
-    --sh-class: #ffcb6b;
-    --sh-sign: #89ddff;
-    --sh-identifier: #82aaff;
-    --sh-comment: #676e95;
+    --sh-keyword: #8250df;
+    --sh-string: #0a6b31;
+    --sh-class: #953800;
+    --sh-sign: #57606a;
+    --sh-identifier: #0550ae;
+    --sh-comment: #6e7781;
     --sh-space: transparent;
-    --sh-property: #ffcb6b;
-    --sh-jsxliterals: #f07178;
-    --sh-numeric: #f78c6c;
+    --sh-property: #953800;
+    --sh-jsxliterals: #24292f;
+    --sh-numeric: #b3261e;
     --static-light: 0 0% 100%;
     --static-dark: 180 20% 1%;
 
@@ -164,11 +164,11 @@
 /* Utilities */
 @layer utilities {
   .blog-surface {
-    @apply rounded-xl bg-neutral-900/90;
+    @apply rounded-xl bg-neutral-100;
   }
 
   .blog-content {
-    @apply min-w-0 max-w-full text-[15px] leading-[1.75] text-white sm:text-base;
+    @apply min-w-0 max-w-full text-[15px] leading-[1.75] text-neutral-800 sm:text-base;
   }
 
   .blog-content p {
@@ -176,7 +176,7 @@
   }
 
   .blog-content strong {
-    @apply font-normal text-white;
+    @apply font-normal text-neutral-900;
   }
 
   .blog-content ul,
@@ -197,11 +197,11 @@
   }
 
   .blog-content blockquote {
-    @apply my-4 border-l border-neutral-800 pl-4 text-white;
+    @apply my-4 border-l border-neutral-200 pl-4 text-neutral-900;
   }
 
   .blog-content hr {
-    @apply my-8 border-neutral-800;
+    @apply my-8 border-neutral-200;
   }
 
   .blog-content pre {
@@ -209,7 +209,7 @@
   }
 
   .blog-content code {
-    @apply rounded bg-neutral-900 px-1 py-0.5 text-white;
+    @apply rounded bg-neutral-100 px-1 py-0.5 text-neutral-900;
   }
 
   .blog-content pre code {
@@ -411,102 +411,102 @@ span {
 
 /* Enhanced Sugar High Syntax Highlighting Colors */
 .sh__token--keyword {
-  color: #c792ea !important;
+  color: #8250df !important;
   font-weight: 500;
 }
 
 .sh__token--string {
-  color: #c3e88d !important;
+  color: #0a6b31 !important;
 }
 
 .sh__token--numeric {
-  color: #f78c6c !important;
+  color: #b3261e !important;
 }
 
 .sh__token--comment {
-  color: #676e95 !important;
+  color: #6e7781 !important;
   font-style: italic;
 }
 
 .sh__token--identifier {
-  color: #82aaff !important;
+  color: #0550ae !important;
 }
 
 .sh__token--operator {
-  color: #89ddff !important;
+  color: #57606a !important;
 }
 
 .sh__token--property {
-  color: #ffcb6b !important;
+  color: #953800 !important;
 }
 
 .sh__token--jsxliterals {
-  color: #f07178 !important;
+  color: #24292f !important;
 }
 
 .sh__token--class {
-  color: #ffcb6b !important;
+  color: #953800 !important;
 }
 
 .sh__token--variable {
-  color: #eeffff !important;
+  color: #24292f !important;
 }
 
 .sh__token--punctuation {
-  color: #89ddff !important;
+  color: #57606a !important;
 }
 
 .sh__token--type {
-  color: #ffcb6b !important;
+  color: #953800 !important;
   font-weight: 500;
 }
 
 /* Fallback classes for different highlighting patterns */
 code[class*='language-'] .sh__keyword,
 .syntax-highlighted .sh__keyword {
-  color: #c792ea !important;
+  color: #8250df !important;
   font-weight: 500;
 }
 
 code[class*='language-'] .sh__string,
 .syntax-highlighted .sh__string {
-  color: #c3e88d !important;
+  color: #0a6b31 !important;
 }
 
 code[class*='language-'] .sh__numeric,
 .syntax-highlighted .sh__numeric {
-  color: #f78c6c !important;
+  color: #b3261e !important;
 }
 
 code[class*='language-'] .sh__comment,
 .syntax-highlighted .sh__comment {
-  color: #676e95 !important;
+  color: #6e7781 !important;
   font-style: italic;
 }
 
 code[class*='language-'] .sh__identifier,
 .syntax-highlighted .sh__identifier {
-  color: #82aaff !important;
+  color: #0550ae !important;
 }
 
 code[class*='language-'] .sh__operator,
 .syntax-highlighted .sh__operator {
-  color: #89ddff !important;
+  color: #57606a !important;
 }
 
 code[class*='language-'] .sh__property,
 .syntax-highlighted .sh__property {
-  color: #ffcb6b !important;
+  color: #953800 !important;
 }
 
 code[class*='language-'] .sh__jsxliterals,
 .syntax-highlighted .sh__jsxliterals {
-  color: #f07178 !important;
+  color: #24292f !important;
 }
 
 /* Additional highlighting improvements */
 .syntax-highlighted {
-  color: #e5e7eb;
+  color: #24292f;
   font-family:
     'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
 }

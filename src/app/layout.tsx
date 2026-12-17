@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#121212',
+  themeColor: '#ffffff',
 };
 
 type Props = {
@@ -37,7 +37,7 @@ export default function RootLayout({ children }: Props) {
     <html
       suppressHydrationWarning
       lang="en"
-      className={cn('dark', geistSans.variable, averiaSerifLibre.variable)}
+      className={cn(geistSans.variable, averiaSerifLibre.variable)}
     >
       <body className={cn('font-sans antialiased', geistSans.className)} suppressHydrationWarning>
         <a

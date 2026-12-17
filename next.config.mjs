@@ -82,8 +82,13 @@ const nextConfig = {
       },
       {
         source: '/blog/why-ask-to-ask',
-        destination: '/blog/dont-ask-to-ask-just-ask',
-        permanent: true,
+        destination: '/#writing',
+        permanent: false,
+      },
+      {
+        source: '/blog/dont-ask-to-ask-just-ask',
+        destination: '/#writing',
+        permanent: false,
       },
       {
         source: '/blog/my-experience-as-frontend-engineer-in-crypto',

@@ -40,17 +40,20 @@ export default async function BookNotePage({ params }: Props) {
     <article className={cn(columnClassName, 'min-h-screen pt-16 pb-10 sm:pt-28')}>
       <header className="mb-10">
         <nav aria-label="Breadcrumb" className="mb-6 text-sm">
-          <Link href="/book-notes" className="text-neutral-400 transition-colors hover:text-white">
+          <Link
+            href="/book-notes"
+            className="text-neutral-600 transition-colors hover:text-neutral-900"
+          >
             Book notes
           </Link>
         </nav>
         <div className="mb-6">
           <BookDrawing rating={book.rating} />
         </div>
-        <h1 className="text-2xl font-medium leading-snug tracking-tight text-white sm:text-3xl">
+        <h1 className="text-2xl font-medium leading-snug tracking-tight text-neutral-900 sm:text-3xl">
           {book.title}
         </h1>
-        <p className="mt-4 text-[15px] leading-[1.75] text-neutral-400 sm:text-base">
+        <p className="mt-4 text-[15px] leading-[1.75] text-neutral-600 sm:text-base">
           {book.author} · Finished {formatDate(book.finishedAt)} · {book.rating}/5
         </p>
       </header>

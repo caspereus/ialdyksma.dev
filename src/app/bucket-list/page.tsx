@@ -1,7 +1,7 @@
 import { type Metadata } from 'next';
 import Link from 'next/link';
 
-import { BucketDrawing } from '@/components/blog/post-illustration';
+import { BUCKET, SPRITE_SIZE } from '@/components/home/landmarks';
 import { columnClassName } from '@/components/list';
 import { BUCKET_LIST } from '@/lib/bucket-list';
 import { generateMetadata } from '@/lib/metadata';
@@ -23,15 +23,25 @@ const doneCount = items.filter((item) => item.done).length;
 
 export default function BucketListPage() {
   return (
-    <main className={cn(columnClassName, 'min-h-screen pt-16 pb-16 text-neutral-400 sm:pt-28')}>
+    <main className={cn(columnClassName, 'min-h-screen pt-16 pb-16 text-neutral-600 sm:pt-28')}>
       <nav className="mb-6 text-sm">
-        <Link href="/" className="transition-colors hover:text-white">
+        <Link href="/" className="transition-colors hover:text-neutral-900">
           Aldy Kusuma
         </Link>
       </nav>
 
-      <BucketDrawing />
-      <h1 className="text-2xl font-medium text-white">Bucket list</h1>
+      {/* One unit of margin all round for the outline, at a whole number of pixels per unit */}
+      <svg
+        aria-hidden="true"
+        viewBox={`-1 -1 ${SPRITE_SIZE + 2} ${SPRITE_SIZE + 2}`}
+        shapeRendering="crispEdges"
+        className="mb-8 size-[7.875rem]"
+      >
+        {BUCKET.map((layer) => (
+          <path key={layer.fill} fill={layer.fill} d={layer.d} />
+        ))}
+      </svg>
+      <h1 className="text-2xl font-medium text-neutral-900">Bucket list</h1>
       <p className="mt-3">Things I want to do at least once. These entries are sample data.</p>
       <p className="mt-2 text-sm tabular-nums">
         {doneCount} of {items.length} done
@@ -44,7 +54,7 @@ export default function BucketListPage() {
               aria-hidden="true"
               className={cn(
                 'mt-1 flex size-4 shrink-0 items-center justify-center rounded border',
-                item.done ? 'border-blue-400 bg-blue-400 text-neutral-950' : 'border-neutral-700',
+                item.done ? 'border-blue-600 bg-blue-600 text-white' : 'border-neutral-300',
               )}
             >
               {item.done && (
@@ -59,7 +69,7 @@ export default function BucketListPage() {
               )}
             </div>
             <div>
-              <h2 className="font-medium text-neutral-100">
+              <h2 className="font-medium text-neutral-900">
                 {item.title}
                 <span className="sr-only">, {item.done ? 'done' : 'not done yet'}</span>
               </h2>

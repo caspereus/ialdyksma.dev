@@ -17,11 +17,11 @@ const STYLE = `
   .book-iso {
     --surface: hsl(var(--background));
     --ink: hsl(var(--foreground));
-    --top: color-mix(in srgb, var(--surface), var(--ink) 9%);
-    --left: color-mix(in srgb, var(--surface), var(--ink) 6%);
-    --right: color-mix(in srgb, var(--surface), var(--ink) 3%);
-    --edge: color-mix(in srgb, var(--surface), var(--ink) 34%);
-    --etch: color-mix(in srgb, var(--surface), var(--ink) 20%);
+    --top: color-mix(in srgb, var(--surface), var(--ink) 3%);
+    --left: color-mix(in srgb, var(--surface), var(--ink) 9%);
+    --right: color-mix(in srgb, var(--surface), var(--ink) 15%);
+    --edge: color-mix(in srgb, var(--surface), var(--ink) 55%);
+    --etch: color-mix(in srgb, var(--surface), var(--ink) 34%);
     stroke-width: 1;
     stroke-linecap: round;
   }

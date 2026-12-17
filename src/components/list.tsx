@@ -14,7 +14,7 @@ export function SectionLabel({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm text-neutral-400">
+    <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm text-neutral-600">
       <h2>{children}</h2>
       {action}
     </div>
@@ -33,7 +33,7 @@ export function Row({ href, title, meta, isNew, stacked }: RowProps) {
   const heading = (
     <span
       className={cn(
-        'font-medium text-neutral-100',
+        'font-medium text-neutral-900',
         !stacked && 'underline-offset-[5px] group-hover:underline',
       )}
     >
@@ -44,16 +44,16 @@ export function Row({ href, title, meta, isNew, stacked }: RowProps) {
 
   return (
     // Stacked rows are separated by space alone
-    <li className={stacked ? undefined : 'border-t border-neutral-800'}>
+    <li className={stacked ? undefined : 'border-t border-neutral-200'}>
       {stacked ? (
         // Title over meta, with the "New" mark at the right edge. The whole item highlights
         <Link
           href={href}
-          className="-mx-3 flex items-center justify-between gap-6 rounded-lg px-3 py-3 transition-colors hover:bg-neutral-800/60 focus-visible:bg-neutral-800/60"
+          className="-mx-3 flex items-center justify-between gap-6 rounded-lg px-3 py-3 transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100"
         >
           <div className="flex flex-col gap-1">
             {heading}
-            {meta && <span className="text-sm text-neutral-400">{meta}</span>}
+            {meta && <span className="text-sm text-neutral-600">{meta}</span>}
           </div>
           {newMark}
         </Link>
@@ -64,7 +64,7 @@ export function Row({ href, title, meta, isNew, stacked }: RowProps) {
         >
           {heading}
           {(isNew || meta) && (
-            <span className="flex shrink-0 items-baseline gap-3 text-sm text-neutral-400">
+            <span className="flex shrink-0 items-baseline gap-3 text-sm text-neutral-600">
               {newMark}
               {meta}
             </span>

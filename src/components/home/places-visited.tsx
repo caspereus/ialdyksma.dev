@@ -6,14 +6,14 @@ import { cn } from '@/lib/utils';
 const visitedCount = PLACES.filter((place) => place.visited).length;
 
 // Not visited yet: the same sprite as one flat silhouette
-const STYLE = `.landmark.unvisited path { fill: #2e2e2e; }`;
+const STYLE = `.landmark.unvisited path { fill: #e5e5e5; }`;
 
 function Progress({ value, total }: { value: number; total: number }) {
   return (
     <span className="flex items-center gap-2 tabular-nums">
       {value}/{total}
       <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4 -rotate-90">
-        <circle cx="10" cy="10" r="8" fill="none" strokeWidth="3" className="stroke-neutral-800" />
+        <circle cx="10" cy="10" r="8" fill="none" strokeWidth="3" className="stroke-neutral-200" />
         <circle
           cx="10"
           cy="10"
@@ -23,7 +23,7 @@ function Progress({ value, total }: { value: number; total: number }) {
           strokeLinecap="round"
           pathLength={total}
           strokeDasharray={`${value} ${total}`}
-          className="stroke-blue-400"
+          className="stroke-blue-600"
         />
       </svg>
     </span>
@@ -43,7 +43,7 @@ export function PlacesVisited({ className }: { className?: string }) {
           <li
             key={place.id}
             tabIndex={0}
-            className="group relative flex rounded-md max-sm:[&:nth-child(4n)>div]:right-0 max-sm:[&:nth-child(4n)>div]:left-auto max-sm:[&:nth-child(4n)>div]:translate-x-0 max-sm:[&:nth-child(4n+1)>div]:left-0 max-sm:[&:nth-child(4n+1)>div]:translate-x-0 outline-none focus-visible:ring-2 focus-visible:ring-neutral-600"
+            className="group relative flex rounded-md max-sm:[&:nth-child(4n)>div]:right-0 max-sm:[&:nth-child(4n)>div]:left-auto max-sm:[&:nth-child(4n)>div]:translate-x-0 max-sm:[&:nth-child(4n+1)>div]:left-0 max-sm:[&:nth-child(4n+1)>div]:translate-x-0 outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
           >
             <svg
               role="img"
@@ -61,7 +61,7 @@ export function PlacesVisited({ className }: { className?: string }) {
             {/* A div, not a span: globals.css animates every span, which overrides opacity-0 */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-full left-1/2 mb-1 -translate-x-1/2 translate-y-1 rounded-md bg-neutral-800 px-2 py-1 text-xs whitespace-nowrap text-neutral-100 opacity-0 transition duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus:translate-y-0 group-focus:opacity-100 motion-reduce:transition-none"
+              className="pointer-events-none absolute bottom-full left-1/2 mb-1 -translate-x-1/2 translate-y-1 rounded-md bg-neutral-900 px-2 py-1 text-xs whitespace-nowrap text-white opacity-0 transition duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus:translate-y-0 group-focus:opacity-100 motion-reduce:transition-none"
             >
               {place.name}
             </div>

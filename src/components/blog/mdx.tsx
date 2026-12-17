@@ -83,7 +83,7 @@ interface CustomLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> 
 }
 
 const mdxLinkClassName =
-  'text-white underline decoration-white underline-offset-[5px] transition-opacity hover:opacity-80';
+  'text-neutral-900 underline decoration-neutral-900 underline-offset-[5px] transition-opacity hover:opacity-80';
 
 function CustomLink(props: CustomLinkProps): React.JSX.Element {
   const { href, className, children, ...rest } = props;
@@ -183,12 +183,12 @@ function createMdxComponents(content: string) {
       if (isInToc) tocIndex += 1;
 
       const headingClasses = {
-        1: 'mt-10 mb-4 text-lg font-medium leading-snug text-white sm:text-xl scroll-mt-20',
-        2: 'mt-10 mb-4 text-base font-medium leading-snug text-white sm:text-lg scroll-mt-20',
-        3: 'mt-8 mb-3 text-[15px] font-medium leading-[1.75] text-neutral-200 sm:text-base scroll-mt-20',
-        4: 'mt-6 mb-2 text-[15px] font-normal leading-[1.75] text-neutral-300 sm:text-base scroll-mt-20',
-        5: 'mt-6 mb-2 text-[15px] font-normal leading-[1.75] text-neutral-300 sm:text-base scroll-mt-20',
-        6: 'mt-6 mb-2 text-[15px] font-normal leading-[1.75] text-neutral-300 sm:text-base scroll-mt-20',
+        1: 'mt-10 mb-4 text-lg font-medium leading-snug text-neutral-900 sm:text-xl scroll-mt-20',
+        2: 'mt-10 mb-4 text-base font-medium leading-snug text-neutral-900 sm:text-lg scroll-mt-20',
+        3: 'mt-8 mb-3 text-[15px] font-medium leading-[1.75] text-neutral-800 sm:text-base scroll-mt-20',
+        4: 'mt-6 mb-2 text-[15px] font-normal leading-[1.75] text-neutral-700 sm:text-base scroll-mt-20',
+        5: 'mt-6 mb-2 text-[15px] font-normal leading-[1.75] text-neutral-700 sm:text-base scroll-mt-20',
+        6: 'mt-6 mb-2 text-[15px] font-normal leading-[1.75] text-neutral-700 sm:text-base scroll-mt-20',
       };
 
       return React.createElement(

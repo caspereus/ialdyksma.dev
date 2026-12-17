@@ -1,6 +1,6 @@
 import { createIso, fit } from '@/lib/isometric';
 
-// Isometric drawings: the figures inside posts and the bucket list header. Parts are listed back to front.
+// Isometric drawings: the figures inside posts. Parts are listed back to front.
 
 type Box = { x: number; y: number; z: number; w: number; d: number; h: number };
 type Projection = ReturnType<typeof createIso>;
@@ -16,11 +16,11 @@ const STYLE = `
   .post-iso {
     --surface: hsl(var(--background));
     --ink: hsl(var(--foreground));
-    --top: color-mix(in srgb, var(--surface), var(--ink) 24%);
-    --left: color-mix(in srgb, var(--surface), var(--ink) 16%);
-    --right: color-mix(in srgb, var(--surface), var(--ink) 10%);
-    --edge: color-mix(in srgb, var(--surface), var(--ink) 72%);
-    --etch: color-mix(in srgb, var(--surface), var(--ink) 46%);
+    --top: color-mix(in srgb, var(--surface), var(--ink) 3%);
+    --left: color-mix(in srgb, var(--surface), var(--ink) 9%);
+    --right: color-mix(in srgb, var(--surface), var(--ink) 15%);
+    --edge: color-mix(in srgb, var(--surface), var(--ink) 60%);
+    --etch: color-mix(in srgb, var(--surface), var(--ink) 34%);
     stroke-width: 1.25;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -142,34 +142,6 @@ const normalizing: Scene = {
   ),
 };
 
-// ---- A bucket with its handle up ----
-const bucket: Scene = {
-  label: 'A bucket',
-  bounds: [{ x: -36, y: -36, z: 0, w: 72, d: 72, h: 100 }],
-  draw: (k) => {
-    // The handle runs across the screen, from one side of the rim to the other
-    const handle = Array.from({ length: 13 }, (_, i): World => {
-      const angle = (i * Math.PI) / 12;
-      const out = (Math.cos(angle) * 36) / Math.SQRT2;
-      return [out, -out, 56 + Math.sin(angle) * 40];
-    });
-    return (
-      <>
-        <Solid faces={k.cylinder({ x: 0, y: 0, z: 0, radius: 36, h: 56 })} />
-        <path className="edges" d={k.ring('z', [0, 0, 56], 31)} />
-        <path className="etch" d={k.ring('z', [0, 0, 56], 24)} />
-        <path
-          className="bright"
-          d={handle
-            .slice(1)
-            .map((p, i) => line(k, handle[i], p))
-            .join('')}
-        />
-      </>
-    );
-  },
-};
-
 function Drawing({ scene, width, className }: { scene: Scene; width: number; className: string }) {
   const frame = fit(scene.bounds, { width, pad: 2 });
   const k = createIso({ scale: frame.scale, origin: frame.origin });
@@ -188,20 +160,16 @@ function Drawing({ scene, width, className }: { scene: Scene; width: number; cla
   );
 }
 
-export function BucketDrawing() {
-  return <Drawing scene={bucket} width={140} className="mb-8 h-auto w-32" />;
-}
-
 /** An illustration inside a post's text, labelled where it starts and where it ends. */
 function Figure({ scene, from, to }: { scene: Scene; from: string; to: string }) {
   return (
     <figure className="my-8">
       <Drawing scene={scene} width={480} className="mx-auto h-auto w-full max-w-[30rem]" />
-      <figcaption className="mt-4 flex items-center justify-between gap-3 text-sm text-neutral-300">
+      <figcaption className="mt-4 flex items-center justify-between gap-3 text-sm text-neutral-700">
         <span>{from}</span>
-        <span aria-hidden="true" className="h-px flex-1 bg-neutral-700" />
+        <span aria-hidden="true" className="h-px flex-1 bg-neutral-300" />
         <span className="sr-only">to</span>
-        <span className="text-white">{to}</span>
+        <span className="text-neutral-900">{to}</span>
       </figcaption>
     </figure>
   );
@@ -210,15 +178,15 @@ function Figure({ scene, from, to }: { scene: Scene; from: string; to: string })
 /** Bars drawn to scale: the time to lint VS Code on an M2 Max. */
 function LintSpeedFigure() {
   const runs = [
-    { name: 'ESLint', time: '31.0 s', seconds: 31.025, color: '#737373' },
-    { name: 'Oxlint', time: '0.50 s', seconds: 0.4996, color: '#ffffff' },
+    { name: 'ESLint', time: '31.0 s', seconds: 31.025, color: '#a3a3a3' },
+    { name: 'Oxlint', time: '0.50 s', seconds: 0.4996, color: '#171717' },
   ];
 
   return (
     <figure className="my-8 text-sm">
       {runs.map((run) => (
         <div key={run.name} className="mb-4">
-          <div className="mb-1.5 flex justify-between text-neutral-300">
+          <div className="mb-1.5 flex justify-between text-neutral-700">
             <div>{run.name}</div>
             <div className="tabular-nums">{run.time}</div>
           </div>
@@ -233,7 +201,7 @@ function LintSpeedFigure() {
           />
         </div>
       ))}
-      <figcaption className="text-neutral-400">
+      <figcaption className="text-neutral-600">
         Linting VS Code on an M2 Max, bars to scale
       </figcaption>
     </figure>

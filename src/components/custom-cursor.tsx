@@ -77,7 +77,7 @@ function Cursor() {
           width="20"
           height="22"
           viewBox="0 0 20 22"
-          className="block overflow-visible fill-white"
+          className="block overflow-visible fill-neutral-900"
           style={{ originX: 0, originY: 0 }}
           animate={{ rotate: interactive ? -18 : 0, scale: pressed ? 0.85 : 1 }}
           transition={{ duration: reduce ? 0 : 0.18 }}

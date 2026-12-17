@@ -21,8 +21,9 @@ function BlogDetailPageClient(props: BlogDetailPageProps) {
         pubDate={post.metadata.publishedAt}
         content={post.content}
         relatedPosts={relatedPosts}
+        isNew={post.metadata.new === 'true'}
       >
-        <React.Suspense fallback={<p className="text-[15px] text-white">Loading…</p>}>
+        <React.Suspense fallback={<p className="text-[15px] text-neutral-900">Loading…</p>}>
           <CustomMDX source={post.content} />
         </React.Suspense>
       </BlogPostLayout>

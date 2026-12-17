@@ -8,11 +8,11 @@ import { type Contributions } from '@/lib/contributions';
 type Day = Contributions['days'][number];
 
 const levelClassNames = [
-  'bg-neutral-800/60',
-  'bg-emerald-900',
-  'bg-emerald-700',
-  'bg-emerald-500',
-  'bg-emerald-300',
+  'bg-neutral-100',
+  'bg-emerald-200',
+  'bg-emerald-400',
+  'bg-emerald-600',
+  'bg-emerald-800',
 ];
 
 // A month label needs about this many columns before the next one can start
@@ -92,7 +92,7 @@ export function ContributionHeatmap({ total, days }: Contributions) {
               <div
                 key={day.date}
                 onPointerEnter={() => setActiveDay(day)}
-                className={`aspect-square rounded-[3px] ring-white/70 transition-shadow hover:ring-1 ${levelClassNames[day.level]}`}
+                className={`aspect-square rounded-[3px] ring-neutral-900/60 transition-shadow hover:ring-1 ${levelClassNames[day.level]}`}
                 style={index === 0 ? { gridRowStart: offset + 1 } : undefined}
               />
             ))}
