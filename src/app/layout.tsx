@@ -3,6 +3,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata, Viewport } from 'next';
 import React from 'react';
 
+import { CustomCursor } from '@/components/custom-cursor';
 import { averiaSerifLibre, geistSans } from '@/lib/fonts';
 import { SITE_URL } from '@/lib/site';
 import { cn } from '@/lib/utils';
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: Props) {
         <main id="main-content" className="min-w-0" tabIndex={-1}>
           {children}
         </main>
+        <CustomCursor />
         <SpeedInsights />
         <Analytics />
       </body>

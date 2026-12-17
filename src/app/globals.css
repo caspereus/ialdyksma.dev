@@ -255,6 +255,16 @@
   }
 }
 
+/* Set by <CustomCursor /> only while its replacement cursor is on screen */
+.custom-cursor,
+.custom-cursor * {
+  cursor: none !important;
+}
+
+.custom-cursor :is(input, textarea, [contenteditable='true']) {
+  cursor: text !important;
+}
+
 .prose .anchor {
   @apply absolute invisible no-underline;
 
