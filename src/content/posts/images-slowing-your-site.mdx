@@ -7,132 +7,88 @@ summary: 'I kept seeing sites tank their Core Web Vitals because of images. Thes
 thumbnail: 'thumbnail/ks2cvo3nm8oggzm7h8sy'
 ---
 
-Every site has images. And almost every site I have audited handles them badly.
+Every site has images. And almost every site I've audited handles them badly.
 
-That matters more than people think. Images are tied directly to Core Web Vitals, and search engines use those metrics when ranking pages. Bad images mean slower loads, worse UX, and lower visibility. Not great for users or business.
+It's an easy thing to miss. The page looks fine on your laptop, on your fast connection, with everything already cached. Then someone opens it on their phone and sits there watching it load.
 
-I have been down this rabbit hole enough times that I now have a short checklist. Here is what actually moves the needle.
+It's not only annoying for them. Images are tied directly to Core Web Vitals, and search engines use those when ranking pages. So heavy images cost you speed, UX and visibility, all at once.
 
-## 1. Lazy loading (only load what people see)
+I've been down this rabbit hole enough times to have a short checklist. Five fixes, in the order I reach for them.
 
-Lazy loading means you do not load every image on the page at once. You load what is in the viewport first, and defer the rest until the user scrolls near them.
+## Stop loading what nobody sees
 
-Think about an e commerce product grid. Hundreds of product photos, but the user might only scroll halfway. Why load images they will never see?
+Picture a product grid with hundreds of photos. Most people scroll halfway, maybe. So why is the browser downloading all of them?
 
-<CloudinaryImage
-  className="bg-gray-500"
-  publicId="blog/lpnmszjulisxsj5sqt62"
-  alt="Compare Installation"
-  width={672}
-  height={386}
-/>
+That's what lazy loading fixes. Load what's on screen, and leave the rest until the user scrolls near it.
 
-In HTML, it is one attribute:
+<LazyLoadingFigure />
+
+The nice part is that it's one attribute:
 
 ```html
 <img src="images/image.jpg" loading="lazy" width="300" height="300" />
 ```
 
-The `loading` attribute options:
+`lazy` waits until the image is close to the viewport. The other option, `eager`, loads it right away no matter where it is, which is also what you get if you leave the attribute out.
 
-- **auto**: Default browser behavior. Same as omitting the attribute.
-- **lazy**: Defer until the image is near the viewport.
-- **eager**: Load immediately, regardless of position.
+And no, you don't need a library for this anymore. Browser support is solid:
 
-Browser support is solid now:
+<LazySupportFigure />
 
-<CloudinaryImage
-  className="bg-gray-500"
-  publicId="blog/ehcfleocwt4lye0cgdja"
-  alt="Compare Installation"
-  width={672}
-  height={158}
-/>
+## Load the important one first
 
-## 2. Preload what actually matters
+Okay, so some images can wait. Others really can't, like the big hero at the top of your page.
 
-Preload tells the browser: "Hey, load this critical resource early."
+The problem is that the browser can't load what it hasn't found yet. If your hero is a CSS background, or a script adds it, the browser only finds out about it late. Same story with fonts hiding in a stylesheet.
 
-Useful for things that are hard to discover in HTML, like fonts in stylesheets, hero background images, or assets loaded from scripts.
-
-Example:
+Preload is how you say "hey, you're going to need this one, start now":
 
 ```html
 <link rel="preload" as="image" href="wolf_1600.jpg" />
 ```
 
-Before
+Here's what that changes:
 
-<CloudinaryImage
-  className="bg-gray-500"
-  publicId="blog/cnbksbeflrcuv4zvo6rg"
-  alt="Compare Installation"
-  width={672}
-  height={386}
-/>
-After
-<CloudinaryImage
-  className="bg-gray-500"
-  publicId="blog/cpxf2bcjppkkcgtro9sj"
-  alt="Compare Installation"
-  width={672}
-  height={386}
-/>
+<PreloadFigure />
 
-Notice how the image loads before other assets. That is the point.
+Same files, but the image no longer waits for the script. That's the whole point. Just don't preload everything, because if everything is important, nothing is.
 
-## 3. Pick the right format
+## Send a smaller file
 
-Format choice matters more than people admit.
+Now the images load at the right time. But how big are they?
 
-For vector graphics, SVG is usually the move. It scales without losing quality, which is great for responsive layouts.
+Format matters more than people admit. For logos, icons and other vector graphics, SVG is usually the move. It scales to any size without losing quality.
 
-For raster images, WebP or AVIF are what I reach for. Google’s own numbers put WebP lossless compression around 26% smaller than PNG, and lossy around 25 to 34% smaller than JPEG. On image heavy sites, that adds up fast, especially on mobile.
+For photos and everything else, I reach for WebP or AVIF. Google's own numbers put lossless WebP around 26% smaller than PNG, and lossy WebP around 25 to 34% smaller than JPEG.
 
-The comparison:
+<ImageFormatFigure />
 
-<CloudinaryImage
-  className="bg-gray-500"
-  publicId="blog/cjoezmci17yy5tmqcrpq"
-  alt="Compare Installation"
-  width={672}
-  height={158}
-/>
+Same picture, smaller download. On an image-heavy site that adds up fast, especially on mobile. My go-to tool for converting is [Squoosh](https://squoosh.app).
 
-My go to tool for converting to WebP: https://squoosh.app
+## Save it a seat
 
-## 4. Always set width and height
+You know that feeling when you're reading an article and the whole page jumps because an image finally showed up? Or worse, you were about to tap something, and now you've tapped something else.
 
-You know that feeling when you are reading an article and the whole page jumps because an image finally loaded? That is layout shift, and it is annoying.
+That's layout shift. It happens because the browser had no idea how big the image would be, so it left no room for it.
 
-Fix it by always setting width and height on images and videos. Or reserve space with a CSS aspect ratio box. The browser can then allocate space before the image arrives, which helps your Cumulative Layout Shift score.
+So tell it. Always set width and height on images and videos, or reserve the space with a CSS aspect ratio. The browser saves the spot, the image drops in, and nothing moves. Your Cumulative Layout Shift score gets better too.
 
-<CloudinaryImage
-  className="bg-gray-500"
-  publicId="blog/bxilwdcww3wuqnjfzyki"
-  alt="Compare Installation"
-  width={672}
-  height={386}
-/>
+<LayoutShiftFigure />
 
-## 5. Do not skip alt text
+## Describe it
 
-Alt text helps accessibility when images fail to load, and it helps SEO when people search for images on Google.
+Last one, and it's the one everybody skips: alt text.
 
-Example:
+It's what a screen reader reads out, and what people see when the image fails to load. It also helps your images show up when someone searches on Google.
 
 ```html
-<img src="images/persia_cat.jpg" alt="A Persia Cat" width="300" height="300" />
+<img src="images/persian_cat.jpg" alt="A Persian cat" width="300" height="300" />
 ```
 
 Small thing. Easy win.
 
 ## The short version
 
-Images are not just decoration. They affect speed, rankings, and whether users stick around.
+Lazy load what's off screen. Preload what's critical. Use a modern format. Set the dimensions. Write the alt text.
 
-My usual order: lazy load what is off screen, preload what is critical, use modern formats, set dimensions, and write alt text.
-
-None of this is revolutionary. But I still see sites skip all five. Do not be that site.
-
-Thanks for reading!
+None of this is revolutionary. But I still see sites skip all five. Don't be that site.
