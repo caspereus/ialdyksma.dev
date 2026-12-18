@@ -6,7 +6,7 @@ import { JsonLd } from '@/components/json-ld';
 import { getContributions } from '@/lib/contributions';
 import { createWebsiteJsonLd } from '@/lib/json-ld';
 import { generateMetadata } from '@/lib/metadata';
-import { getBlogPosts } from '@/lib/posts';
+import { getBlogPosts, getCaseStudies } from '@/lib/posts';
 
 export const metadata: Metadata = generateMetadata();
 
@@ -15,11 +15,17 @@ const CURRENT_YEAR = new Date().getFullYear();
 export default async function HomePage() {
   const contributions = await getContributions();
   const posts = getBlogPosts();
+  const caseStudies = getCaseStudies();
 
   return (
     <>
       <JsonLd data={createWebsiteJsonLd()} />
-      <HomePageClient contributions={contributions} year={CURRENT_YEAR} posts={posts} />
+      <HomePageClient
+        contributions={contributions}
+        year={CURRENT_YEAR}
+        posts={posts}
+        caseStudies={caseStudies}
+      />
     </>
   );
 }
