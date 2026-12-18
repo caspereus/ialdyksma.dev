@@ -1,19 +1,23 @@
-import { LANDMARKS, SPRITE_SIZE } from '@/components/home/landmarks';
+import { LANDMARK_SIZE, LANDMARKS } from '@/components/home/landmarks';
 import { SectionLabel } from '@/components/list';
 import { PLACES } from '@/lib/places';
 import { cn } from '@/lib/utils';
 
 const visitedCount = PLACES.filter((place) => place.visited).length;
 
-// Not visited yet: the same sprite as one flat silhouette
-const STYLE = `.landmark.unvisited path { fill: #e5e5e5; }`;
-
 function Progress({ value, total }: { value: number; total: number }) {
   return (
     <span className="flex items-center gap-2 tabular-nums">
       {value}/{total}
       <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4 -rotate-90">
-        <circle cx="10" cy="10" r="8" fill="none" strokeWidth="3" className="stroke-neutral-200" />
+        <circle
+          cx="10"
+          cy="10"
+          r="8"
+          fill="none"
+          strokeWidth="3"
+          className="stroke-neutral-200 dark:stroke-neutral-800"
+        />
         <circle
           cx="10"
           cy="10"
@@ -33,7 +37,6 @@ function Progress({ value, total }: { value: number; total: number }) {
 export function PlacesVisited({ className }: { className?: string }) {
   return (
     <section className={cn(className)}>
-      <style>{STYLE}</style>
       <SectionLabel action={<Progress value={visitedCount} total={PLACES.length} />}>
         Places visited
       </SectionLabel>
@@ -48,10 +51,10 @@ export function PlacesVisited({ className }: { className?: string }) {
             <svg
               role="img"
               aria-label={`${place.name}, ${place.visited ? 'visited' : 'not visited yet'}`}
-              // One unit of margin all round for the outline
-              viewBox={`-1 -1 ${SPRITE_SIZE + 2} ${SPRITE_SIZE + 2}`}
+              // One unit of margin all round for the outline, at 1.5 screen pixels per unit
+              viewBox={`-1 -1 ${LANDMARK_SIZE + 2} ${LANDMARK_SIZE + 2}`}
               shapeRendering="crispEdges"
-              className={cn('landmark size-12', !place.visited && 'unvisited')}
+              className={cn('size-[51px]', !place.visited && 'opacity-30 grayscale')}
             >
               {LANDMARKS[place.id].map((layer) => (
                 <path key={layer.fill} fill={layer.fill} d={layer.d} />
@@ -61,7 +64,7 @@ export function PlacesVisited({ className }: { className?: string }) {
             {/* A div, not a span: globals.css animates every span, which overrides opacity-0 */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-full left-1/2 mb-1 -translate-x-1/2 translate-y-1 rounded-md bg-neutral-900 px-2 py-1 text-xs whitespace-nowrap text-white opacity-0 transition duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus:translate-y-0 group-focus:opacity-100 motion-reduce:transition-none"
+              className="pointer-events-none absolute bottom-full left-1/2 mb-1 -translate-x-1/2 translate-y-1 rounded-md bg-neutral-900 px-2 py-1 text-xs whitespace-nowrap text-white dark:bg-neutral-100 dark:text-neutral-900 opacity-0 transition duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus:translate-y-0 group-focus:opacity-100 motion-reduce:transition-none"
             >
               {place.name}
             </div>
