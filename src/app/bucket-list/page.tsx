@@ -23,9 +23,17 @@ const doneCount = items.filter((item) => item.done).length;
 
 export default function BucketListPage() {
   return (
-    <main className={cn(columnClassName, 'min-h-screen pt-16 pb-16 text-neutral-600 sm:pt-28')}>
+    <main
+      className={cn(
+        columnClassName,
+        'min-h-screen pt-16 pb-16 text-neutral-600 dark:text-neutral-400 sm:pt-28',
+      )}
+    >
       <nav className="mb-6 text-sm">
-        <Link href="/" className="transition-colors hover:text-neutral-900">
+        <Link
+          href="/"
+          className="transition-colors hover:text-neutral-900 dark:hover:text-neutral-100"
+        >
           Aldy Kusuma
         </Link>
       </nav>
@@ -41,7 +49,7 @@ export default function BucketListPage() {
           <path key={layer.fill} fill={layer.fill} d={layer.d} />
         ))}
       </svg>
-      <h1 className="text-2xl font-medium text-neutral-900">Bucket list</h1>
+      <h1 className="text-2xl font-medium text-neutral-900 dark:text-neutral-100">Bucket list</h1>
       <p className="mt-3">Things I want to do at least once. These entries are sample data.</p>
       <p className="mt-2 text-sm tabular-nums">
         {doneCount} of {items.length} done
@@ -54,7 +62,9 @@ export default function BucketListPage() {
               aria-hidden="true"
               className={cn(
                 'mt-1 flex size-4 shrink-0 items-center justify-center rounded border',
-                item.done ? 'border-blue-600 bg-blue-600 text-white' : 'border-neutral-300',
+                item.done
+                  ? 'border-blue-600 bg-blue-600 text-white'
+                  : 'border-neutral-300 dark:border-neutral-700',
               )}
             >
               {item.done && (
@@ -69,7 +79,7 @@ export default function BucketListPage() {
               )}
             </div>
             <div>
-              <h2 className="font-medium text-neutral-900">
+              <h2 className="font-medium text-neutral-900 dark:text-neutral-100">
                 {item.title}
                 <span className="sr-only">, {item.done ? 'done' : 'not done yet'}</span>
               </h2>

@@ -21,7 +21,7 @@ function addVariablesForColors({ addBase, theme }: AddVariablesForColorsParams) 
 }
 
 const config = {
-  darkMode: ['class'],
+  darkMode: 'media',
   content: ['./src/**/*.{ts,tsx}'],
   theme: {
     container: {

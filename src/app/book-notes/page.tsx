@@ -23,17 +23,25 @@ const SHELVES = [
 
 export default function BookNotesPage() {
   return (
-    <div className={cn(columnClassName, 'min-h-screen pt-16 pb-10 text-neutral-600 sm:pt-28')}>
+    <div
+      className={cn(
+        columnClassName,
+        'min-h-screen pt-16 pb-10 text-neutral-600 dark:text-neutral-400 sm:pt-28',
+      )}
+    >
       <header>
         <nav aria-label="Breadcrumb" className="mb-6 text-sm">
-          <Link href="/" className="transition-colors hover:text-neutral-900">
+          <Link
+            href="/"
+            className="transition-colors hover:text-neutral-900 dark:hover:text-neutral-100"
+          >
             Aldy Kusuma
           </Link>
         </nav>
         <div className="mb-6">
           <BookDrawing />
         </div>
-        <h1 className="text-2xl font-medium tracking-tight text-neutral-900 sm:text-3xl">
+        <h1 className="text-2xl font-medium tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-3xl">
           Book notes
         </h1>
         <p className="mt-4 leading-[1.75]">
