@@ -1,0 +1,68 @@
+---
+title: 'A universal frontend at Ruangguru'
+publishedAt: '2026-12-18'
+topics: 'frontend architecture'
+language: 'en'
+company: 'Ruangguru'
+role: 'Software engineer'
+summary: 'How a small team used Next.js, React Native Web, Solito and Tamagui to share frontend work across web and mobile.'
+---
+
+## Two platforms, one small team
+
+At Ruangguru, we had web and mobile to take care of, and not many people to do it. Treating them as two separate frontends meant facing the same work twice: the same screen, the same button, the same states, built once for each side.
+
+A small team cannot grow its way out of that. So the question we cared about was a simple one: how do we write it once and stay productive?
+
+<DuplicatedWorkFigure />
+
+There was a second reason to care. Ruangguru has several products, and their features are relatively similar. Anything built well for one was likely to be needed by another.
+
+## Weighing the options
+
+Before settling, we compared our direction with two other ways to build a universal frontend: **Flutter** and **Dripsy**. They answer different questions. Flutter replaces the stack, while Dripsy is a styling choice inside React Native.
+
+<Table
+  data={{
+    headers: ['Option', 'What it is', 'Trade-off for us'],
+    rows: [
+      ['Flutter', 'A Dart toolkit with its own renderer', 'A new language, and it sits apart from Next.js'],
+      ['Dripsy', 'Themed, responsive styling for React Native and web', 'Stays in React, but is mainly a styling layer'],
+      ['Tamagui', 'Styling, UI components and an optimizing compiler', 'More setup, and more of the UI layer covered'],
+    ],
+  }}
+/>
+
+## Meeting in the middle
+
+We went with Tamagui. We kept **Next.js** for the web and brought React Native into the browser with **React Native Web**, so both sides could speak in the same components.
+
+Sharing components is only part of the story, because people also move between screens. **Solito** covered that, connecting navigation in Next.js with navigation in React Native.
+
+## Proving it on the homepage
+
+A proof of concept put the idea to work on a real screen: moving the native Android and iOS homepages to React Native. It rendered from a JSON file shaped like the backend response, so we could judge the interface before wiring up the network. The result looked close to the native version, and Lottie animations ran well.
+
+<UniversalFrontendFigure />
+
+## Building the shared pieces
+
+With that foundation, I built the frontend of a universal Syllabus Design System with Tamagui. It grew to more than 20 components, each one meant to be used on web and mobile alike.
+
+## The hard parts
+
+**Libraries that did not work everywhere.** Some libraries did not work in a universal setup, so we had to add polyfills.
+
+<PolyfillFigure />
+
+**Performance.** We measured frame rates on a modest Android phone, on both the JavaScript and UI threads, including while scrolling. They were within an acceptable range, though a brief blank space still showed while the app booted, something a splash screen or loading state could cover.
+
+**Living next to native code.** Only the homepage moved. Pop-ups and in-app notifications stayed native, navigation back into native screens needed deep links, and after login the homepage had to refresh its state and fetch fresh data. That meant work with the Android and iOS teams, not only within ours.
+
+## What changed
+
+<ReuseFigure />
+
+Because the products shared so many similar features, we could reuse them through the universal frontend instead of rebuilding them, and that really cut development work. The shared design system alone cut UI duplication by about 30%.
+
+What I take from it is that productivity did not come from typing faster. It came from deciding which problems to solve only once, across platforms and across products.

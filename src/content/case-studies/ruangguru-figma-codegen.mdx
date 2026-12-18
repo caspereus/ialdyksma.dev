@@ -1,0 +1,62 @@
+---
+title: 'Letting Figma write the styling code'
+publishedAt: '2026-12-18'
+topics: 'design systems | tooling'
+language: 'en'
+company: 'Ruangguru'
+role: 'Software engineer'
+summary: 'One design system, several brands, and engineers copying colors by hand. A small tool made Figma the source of the code instead.'
+---
+
+## One system, many brands
+
+Ruangguru is not a single product. There are several products and sub-brands, each with its own look, and all of them sit on one design system.
+
+That is a good place to be. It means a button is the same button everywhere, and a brand is mostly a set of decisions on top: these colors, this type, this spacing. The designers kept those decisions in Figma.
+
+## The copy that goes stale
+
+The code needed the same decisions, and the way they got there was us. An engineer opened Figma, read a value, and typed it into the codebase. When a designer changed a color, someone had to notice, find every place it belonged, and type it again.
+
+<ManualSyncFigure />
+
+Nobody does that perfectly. With one brand it is a chore. With several, small differences build up, and after a while nobody is sure whether the design or the app is right.
+
+The work was not difficult. It was repetitive, easy to get wrong, and never finished, which makes it a poor job for a person.
+
+## Generating instead of copying
+
+Since everything came from a single design system, the values already existed in one place. We did not need a better way to copy them. We needed to stop copying.
+
+I built a tool that pulls the styling from Figma and generates TypeScript from it. Designers keep working where they already work, and the code follows.
+
+<CodegenFigure />
+
+The output looks something like this, simplified and with made-up values:
+
+```ts
+// Generated from Figma. Do not edit by hand.
+export const brandA = {
+  color: {
+    primary: '#1F6FEB',
+    surface: '#FFFFFF',
+  },
+  radius: { card: 12 },
+} as const;
+
+export type ColorToken = keyof typeof brandA.color;
+```
+
+Generating TypeScript, and not only a list of values, matters. The names become types, so the editor can suggest them, and if a token is removed the compiler points to the code that still uses it.
+
+## A brand becomes data
+
+Once styling is generated, a brand stops being something an engineer maintains. The components stay the same, and each brand brings its own values.
+
+<BrandThemesFigure />
+
+## What changed
+
+The tool cut manual component work by about 40%. Colors and styling could keep up with the designers, without an engineer in the middle passing values along.
+
+It also settled the question of who is right. If the app and the design disagree, the answer is in Figma, and the fix is to run the tool again.

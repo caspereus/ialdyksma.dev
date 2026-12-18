@@ -1,0 +1,60 @@
+---
+title: 'Making a trading app lighter'
+publishedAt: '2026-12-18'
+topics: 'performance | tooling'
+language: 'en'
+company: 'Pintu'
+role: 'Software engineer'
+summary: 'Up to 33% smaller, 25% off the initial load and about 30% better frame rate. Almost all of it came from removing things.'
+---
+
+## Weight nobody decided to add
+
+An app does not become heavy in one day. Someone adds a library for one screen, an image goes in at full size, a feature is removed and its text stays behind. Each is reasonable on its own, and nobody is asked to look at the sum.
+
+On Pintu, we looked at the sum. I ran several proofs of concept on our frontend infrastructure, to learn which changes were worth making before we committed to them.
+
+## A smaller download
+
+Two things reduced the app size: compressing assets, and removing around 16 libraries.
+
+<AppSizeFigure />
+
+Together they cut it by up to 33%. The libraries are the more interesting part. Removing one does not only save space. It is also one less thing to update, and one less thing that can break on the next upgrade.
+
+## Text nobody could see
+
+Every translated sentence in an app has a key. When a screen is deleted or rewritten, its keys tend to stay, because unused text causes no error. It just gets loaded, every time.
+
+<TranslationKeysFigure />
+
+Pruning the unused keys reduced the initial load by 25%. I like this one because nothing was made faster. We only stopped doing work that had no result.
+
+## Smoother under pressure
+
+A trading app is busiest exactly when people need it most. When the market moves, updates arrive faster and every screen with a price has more to do.
+
+We improved the frame rate by about 30% under real-time data loads. The techniques are in [Keeping crypto apps from melting phones](/blog/keep-crypto-apps-fast-real-time), and they follow the same idea: fewer updates, fewer fields, fewer components waking up.
+
+## Making the next change safer
+
+Removing things is only comfortable when something tells you what you broke. We raised test coverage to more than 50%.
+
+We also moved from ESLint to Oxlint, which improved linting performance by 50%. I have written about [why a fast linter matters](/blog/fast-linting-for-coding-agents): a check that is quick gets run, and one that is slow gets skipped.
+
+## What changed
+
+<Table
+  data={{
+    headers: ['Area', 'Result', 'How'],
+    rows: [
+      ['App size', 'Up to 33% smaller', 'Asset compression, about 16 libraries removed'],
+      ['Initial load', '25% lower', 'Unused translation keys pruned'],
+      ['Frame rate', 'About 30% better', 'Less work per price update'],
+      ['Linting', '50% better', 'ESLint to Oxlint'],
+      ['Test coverage', 'Over 50%', 'More tests'],
+    ],
+  }}
+/>
+
+The work was rarely clever. Most of it was noticing what the app carried and asking whether it still needed to.

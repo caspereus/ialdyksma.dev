@@ -1,0 +1,43 @@
+---
+title: 'Updating 1,000 vending machines without visiting them'
+publishedAt: '2026-12-18'
+topics: 'android | iot'
+language: 'en'
+company: 'ReCharge'
+role: 'Software engineer'
+summary: 'Every new screen meant someone travelling to a machine to install an APK. Splitting one app into two, with an SDK underneath, made that trip unnecessary.'
+---
+
+## The person carrying the APK
+
+At [ReCharge](https://www.recharge.id), a vending machine is an Android device bolted to hardware. Its screen is an app, and apps need updates.
+
+Updating it meant going there. Someone from operations would travel to a machine, install the new APK by hand, and move on to the next one. I kept thinking about how tiring that must be, and it only gets worse with every machine you add.
+
+<ManualUpdateFigure />
+
+## Two reasons to change one app
+
+The screen and the machine change for different reasons. The interface changes often: a new layout, a new promotion, a clearer flow. The code that drives the hardware should change rarely, because a mistake there can stop a machine from working.
+
+If both live in one app, every small visual change carries the risk of the whole machine.
+
+## Splitting it apart
+
+So I made two apps. One only displays the screen. The other is an updater, and its job is to keep the first one up to date. The updater stays in place, and the interface can be replaced as often as we like.
+
+Underneath, I built an Android SDK that handles machine control on top of **AWS IoT Core**. The interface asks the SDK to do something and does not need to know how the hardware does it.
+
+<TwoAppsFigure />
+
+## Hearing back from the machines
+
+The connection works in both directions. Machines could receive updates and commands remotely, and they could also send telemetry back in real time. Before, learning how a machine was doing could mean going to look at it.
+
+<FleetFigure />
+
+## What changed
+
+Interface updates and telemetry now worked remotely across more than 1,000 machines. A new screen no longer needed a trip.
+
+It started from a question about someone's working day, not about architecture. The technical answer, separating what changes often from what should not, came from taking that question seriously.

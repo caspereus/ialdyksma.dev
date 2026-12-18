@@ -3,7 +3,12 @@ import path from 'path';
 
 import readingDuration from 'reading-duration';
 
-import { type BaseMetadata, type BlogMetadata, type MDXPost } from '@/lib/blog';
+import {
+  type BaseMetadata,
+  type BlogMetadata,
+  type CaseStudyMetadata,
+  type MDXPost,
+} from '@/lib/blog';
 
 // ==============================================
 // MDX File Processing Core Functions
@@ -87,4 +92,12 @@ function getMDXData<T extends BaseMetadata>(dir: string): MDXPost<T>[] {
 export function getBlogPosts(): MDXPost<BlogMetadata>[] {
   const blogDir = path.join(process.cwd(), 'src', 'content', 'posts');
   return getMDXData<BlogMetadata>(blogDir);
+}
+
+/**
+ * Gets all case studies sorted by publish date
+ */
+export function getCaseStudies(): MDXPost<CaseStudyMetadata>[] {
+  const caseStudyDir = path.join(process.cwd(), 'src', 'content', 'case-studies');
+  return getMDXData<CaseStudyMetadata>(caseStudyDir);
 }

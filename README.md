@@ -30,6 +30,10 @@ summary: 'One or two sentences about the post.'
 Content starts here.
 ```
 
+## Writing a case study
+
+Add an `.mdx` file to `src/content/case-studies/`. The file name becomes the URL under `/case-studies`. The front matter is the same as a post, plus `role` and `company`, which groups the lists. The years and the order of the companies are in `src/lib/companies.ts`.
+
 ## License
 
 All rights reserved.

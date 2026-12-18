@@ -1,0 +1,55 @@
+---
+title: 'Putting Flutter 1.0 inside two native apps'
+publishedAt: '2026-12-18'
+topics: 'mobile architecture | flutter | offline first'
+language: 'en'
+company: 'Bahaso'
+role: 'Software engineer'
+summary: 'Bahaso had two native apps and two new features to build. We wrote Talk and Quiz once in Flutter, when it had only just reached 1.0, and made lessons work without a good connection.'
+---
+
+## Learning a language on a weak signal
+
+Bahaso is an Indonesian app for learning languages, used by more than 100,000 people. Many of them were not sitting next to fast Wi-Fi. They were in tier 3 areas, where a connection can be slow, expensive or gone.
+
+That shaped everything. A lesson is something you do in small moments, on the way somewhere or before bed. If it only works when the signal does, people stop doing it.
+
+## Starting native
+
+I shipped the interactive English lessons for the first edition in native Kotlin, with Dagger for dependency injection. Native was the obvious choice then, and it served us well.
+
+It also had the usual price. There was an Android app and an iOS app, so every new feature meant building the same thing twice.
+
+## Betting on something new
+
+The next two features were Talk and Quiz. Both were interactive, both had to behave the same on each platform, and neither needed much from the operating system. They were good candidates for being written once.
+
+Flutter had only just reached 1.0. It was promising, but rewriting two working apps in it would have been a large risk for a small gain. So we did not rewrite anything. Talk and Quiz became standalone Flutter modules, and the native apps stayed as they were.
+
+<FlutterModulesFigure />
+
+## The part nobody had documented
+
+Writing the features in Flutter was the easier half. Getting them into apps that already existed was the real work.
+
+Most of what you could read at the time assumed that your whole app was Flutter. Ours was not. Official support for adding Flutter to an existing app only came about a year after 1.0, so I drove the R&D to find out how to do it ourselves, on both platforms.
+
+A module does not arrive alone. It brings the Flutter engine with it, and that has to live inside an app with its own screens, its own navigation and its own build. For the person using it, none of this should show. Opening a quiz should feel like opening any other screen.
+
+<HostAppFigure />
+
+## Offline first, not offline as well
+
+The connection was the other half of the problem. It is tempting to build for a good network and handle the bad one as an error. For our users, the bad one was normal.
+
+So we turned it around. Lessons read from data stored on the phone, and the network is only there to keep that data current. With a signal, the app syncs. Without one, the lesson carries on.
+
+<OfflineFirstFigure />
+
+Later I moved the offline sync to Realm, which made it perform better.
+
+## What changed
+
+Talk and Quiz shipped in both native apps from one codebase, and the app served more than 100,000 users with lessons that did not depend on the signal.
+
+What stayed with me is that adopting something new does not have to mean replacing what works. We let Flutter prove itself on two features first, in a place where being wrong would have been affordable.
