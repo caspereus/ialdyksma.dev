@@ -1,0 +1,43 @@
+---
+title: 'Updating one feature without shipping the whole app'
+publishedAt: '2026-12-18'
+topics: 'mobile architecture | infrastructure | OTA updates'
+language: 'en'
+company: 'Ruangguru'
+role: 'Software engineer'
+summary: 'On the infra team at Ruangguru, we split OTA updates into several bundles, so each one touches only the feature it is for. Our own service keeps a short history and deletes the rest.'
+---
+
+## A small fix, a big update
+
+Code push is a way to do over-the-air (**OTA**) updates. It sends new JavaScript to a React Native app that is already installed, without a new version in the store. It is a quick way to get a change to people.
+
+With a single bundle, though, every OTA update is an update to everything. A fix in one feature ships the code of all the others with it, and if something goes wrong, it can go wrong anywhere.
+
+## One bundle per part of the app
+
+On the infra team, we split the app into several bundles that can be pushed separately. An update now reaches only the features in its bundle. The rest of the app keeps running the code it already had.
+
+<MultiBundleFigure />
+
+That makes a release easier to reason about. The question is no longer whether the whole app still works, but whether this one part does.
+
+## A history that cleans up after itself
+
+Every push leaves a bundle behind on the server. With several bundles, each released often, those old versions add up, and almost nobody asks for them again.
+
+So our custom code push deletes old history. It keeps only the last few versions of a bundle, which reduces the storage we use for it.
+
+<ShortHistoryFigure />
+
+## What we gave up
+
+Rolling back works only within the versions we keep. We can return to a recent release, but not to any release we ever made.
+
+We were comfortable with that. When a release is bad, the version you want is usually the one just before it. For anything older, the way out is to push a new fix.
+
+## A bet on fast releases
+
+Both decisions rest on the same bet: that we would release quickly and often. Small bundles make each push less risky, and a short history is enough when the next fix is only a push away.
+
+The bet has a condition. If releases were slow, a short history would be a real limit. It works because moving forward is as easy as going back.

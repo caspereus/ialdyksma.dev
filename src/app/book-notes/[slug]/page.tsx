@@ -42,7 +42,7 @@ export default async function BookNotePage({ params }: Props) {
         <nav aria-label="Breadcrumb" className="mb-6 text-sm">
           <Link
             href="/book-notes"
-            className="text-neutral-600 transition-colors hover:text-neutral-900"
+            className="text-neutral-600 dark:text-neutral-400 transition-colors hover:text-neutral-900 dark:hover:text-neutral-100"
           >
             Book notes
           </Link>
@@ -50,10 +50,10 @@ export default async function BookNotePage({ params }: Props) {
         <div className="mb-6">
           <BookDrawing rating={book.rating} />
         </div>
-        <h1 className="text-2xl font-medium leading-snug tracking-tight text-neutral-900 sm:text-3xl">
+        <h1 className="text-2xl font-medium leading-snug tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-3xl">
           {book.title}
         </h1>
-        <p className="mt-4 text-[15px] leading-[1.75] text-neutral-600 sm:text-base">
+        <p className="mt-4 text-[15px] leading-[1.75] text-neutral-600 dark:text-neutral-400 sm:text-base">
           {book.author} · Finished {formatDate(book.finishedAt)} · {book.rating}/5
         </p>
       </header>

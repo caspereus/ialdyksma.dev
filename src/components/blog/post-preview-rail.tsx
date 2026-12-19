@@ -78,8 +78,10 @@ export function BlogPostPreviewRail({ content, className }: BlogPostPreviewRailP
           railClassName="w-10"
           previewClassName="w-56 max-w-[14rem]"
           renderPreview={(item) => (
-            <div className="rounded-xl border border-neutral-200 bg-white/95 px-3.5 py-3 shadow-lg backdrop-blur-sm">
-              <p className="text-sm font-medium leading-snug text-neutral-900">{item.label}</p>
+            <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-900/95 px-3.5 py-3 shadow-lg backdrop-blur-sm">
+              <p className="text-sm font-medium leading-snug text-neutral-900 dark:text-neutral-100">
+                {item.label}
+              </p>
             </div>
           )}
         />

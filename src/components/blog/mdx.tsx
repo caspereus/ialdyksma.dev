@@ -3,8 +3,19 @@ import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 
+import { AI_TERMS_FIGURES } from '@/components/blog/ai-terms-illustration';
+import { BAHASO_FIGURES } from '@/components/blog/bahaso-illustration';
+import { BATIK_FIGURES } from '@/components/blog/batik-illustration';
 import { CodeBlock, InlineCode } from '@/components/blog/code-block';
+import { CODE_PUSH_FIGURES } from '@/components/blog/code-push-illustration';
+import { CODEGEN_FIGURES } from '@/components/blog/codegen-illustration';
+import { CRYPTO_FIGURES } from '@/components/blog/crypto-illustration';
+import { PINTU_FIGURES } from '@/components/blog/pintu-illustration';
+import { POCK_FIGURES } from '@/components/blog/pock-illustration';
 import { POST_FIGURES } from '@/components/blog/post-illustration';
+import { RECHARGE_FIGURES } from '@/components/blog/recharge-illustration';
+import { UNIVERSAL_FIGURES } from '@/components/blog/universal-illustration';
+import { WEB_IMAGE_FIGURES } from '@/components/blog/web-images-illustration';
 import CloudinaryImage from '@/components/cloudinary-image';
 import { getTocHeadings, slugifyHeading, TOC_MAX_LEVEL, TOC_MIN_LEVEL } from '@/lib/headings';
 import { cn } from '@/lib/utils';
@@ -83,7 +94,7 @@ interface CustomLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> 
 }
 
 const mdxLinkClassName =
-  'text-neutral-900 underline decoration-neutral-900 underline-offset-[5px] transition-opacity hover:opacity-80';
+  'text-neutral-900 dark:text-neutral-100 underline decoration-neutral-900 dark:decoration-neutral-100 underline-offset-[5px] transition-opacity hover:opacity-80';
 
 function CustomLink(props: CustomLinkProps): React.JSX.Element {
   const { href, className, children, ...rest } = props;
@@ -183,12 +194,12 @@ function createMdxComponents(content: string) {
       if (isInToc) tocIndex += 1;
 
       const headingClasses = {
-        1: 'mt-10 mb-4 text-lg font-medium leading-snug text-neutral-900 sm:text-xl scroll-mt-20',
-        2: 'mt-10 mb-4 text-base font-medium leading-snug text-neutral-900 sm:text-lg scroll-mt-20',
-        3: 'mt-8 mb-3 text-[15px] font-medium leading-[1.75] text-neutral-800 sm:text-base scroll-mt-20',
-        4: 'mt-6 mb-2 text-[15px] font-normal leading-[1.75] text-neutral-700 sm:text-base scroll-mt-20',
-        5: 'mt-6 mb-2 text-[15px] font-normal leading-[1.75] text-neutral-700 sm:text-base scroll-mt-20',
-        6: 'mt-6 mb-2 text-[15px] font-normal leading-[1.75] text-neutral-700 sm:text-base scroll-mt-20',
+        1: 'mt-10 mb-4 text-lg font-medium leading-snug text-neutral-900 dark:text-neutral-100 sm:text-xl scroll-mt-20',
+        2: 'mt-10 mb-4 text-base font-medium leading-snug text-neutral-900 dark:text-neutral-100 sm:text-lg scroll-mt-20',
+        3: 'mt-8 mb-3 text-[15px] font-medium leading-[1.75] text-neutral-800 dark:text-neutral-200 sm:text-base scroll-mt-20',
+        4: 'mt-6 mb-2 text-[15px] font-normal leading-[1.75] text-neutral-700 dark:text-neutral-300 sm:text-base scroll-mt-20',
+        5: 'mt-6 mb-2 text-[15px] font-normal leading-[1.75] text-neutral-700 dark:text-neutral-300 sm:text-base scroll-mt-20',
+        6: 'mt-6 mb-2 text-[15px] font-normal leading-[1.75] text-neutral-700 dark:text-neutral-300 sm:text-base scroll-mt-20',
       };
 
       return React.createElement(
@@ -220,6 +231,17 @@ function createMdxComponents(content: string) {
     Table,
     CloudinaryImage: CloudinaryImageWrapper,
     ...POST_FIGURES,
+    ...CRYPTO_FIGURES,
+    ...UNIVERSAL_FIGURES,
+    ...RECHARGE_FIGURES,
+    ...CODEGEN_FIGURES,
+    ...WEB_IMAGE_FIGURES,
+    ...BAHASO_FIGURES,
+    ...CODE_PUSH_FIGURES,
+    ...PINTU_FIGURES,
+    ...POCK_FIGURES,
+    ...BATIK_FIGURES,
+    ...AI_TERMS_FIGURES,
   };
 }
 

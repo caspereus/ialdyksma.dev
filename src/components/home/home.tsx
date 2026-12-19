@@ -4,10 +4,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 
-import { ContributionHeatmap } from '@/components/home/contribution-heatmap';
+import { CaseStudyGroups } from '@/components/case-study-groups';
+import { ContributionSkyline } from '@/components/home/contribution-skyline';
 import { PlacesVisited } from '@/components/home/places-visited';
 import { columnClassName, Row, SectionLabel } from '@/components/list';
-import { formatDate, type MDXPost } from '@/lib/blog';
+import { type CaseStudyMetadata, formatDate, type MDXPost } from '@/lib/blog';
 import { type Contributions, GITHUB_USERNAMES } from '@/lib/contributions';
 import { cn } from '@/lib/utils';
 
@@ -15,6 +16,7 @@ type HomePageClientProps = {
   year: number;
   contributions: Contributions | null;
   posts?: MDXPost[];
+  caseStudies?: MDXPost<CaseStudyMetadata>[];
 };
 
 const tools = [
@@ -22,10 +24,14 @@ const tools = [
   { name: 'Grok Bot', href: 'https://grok.com/' },
   { name: 'Figma', href: 'https://www.figma.com/' },
   { name: 'Ghostty', href: 'https://ghostty.org/' },
+  { name: 'Raycast', href: 'https://www.raycast.com/' },
+  { name: 'CleanShot X', href: 'https://cleanshot.com/' },
+  { name: 'Orca', href: 'https://orca.dev/' },
+  { name: 'Tailscale', href: 'https://tailscale.com/' },
 ];
 
 const linkClassName =
-  'text-neutral-900 underline decoration-neutral-300 underline-offset-[5px] transition-colors hover:decoration-neutral-900';
+  'text-neutral-900 dark:text-neutral-100 underline decoration-neutral-300 dark:decoration-neutral-700 underline-offset-[5px] transition-colors hover:decoration-neutral-900 dark:hover:decoration-neutral-100';
 
 function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
   if (href.startsWith('http')) {
@@ -44,10 +50,10 @@ function TextLink({ href, children }: { href: string; children: React.ReactNode 
 }
 
 function HomePageClient(props: HomePageClientProps) {
-  const { year, contributions, posts = [] } = props;
+  const { year, contributions, posts = [], caseStudies = [] } = props;
 
   return (
-    <div className="min-h-screen pt-16 pb-8 text-neutral-600 sm:pt-28">
+    <div className="min-h-screen pt-16 pb-8 text-neutral-600 dark:text-neutral-400 sm:pt-28">
       <div className={columnClassName}>
         <header className="flex items-center gap-4">
           <Image
@@ -56,10 +62,10 @@ function HomePageClient(props: HomePageClientProps) {
             width={52}
             height={52}
             priority
-            className="size-[52px] rounded-2xl border border-neutral-200 object-cover"
+            className="size-[52px] rounded-2xl border border-neutral-200 dark:border-neutral-800 object-cover"
           />
           <div>
-            <h1 className="font-medium text-neutral-900">Aldy Kusuma</h1>
+            <h1 className="font-medium text-neutral-900 dark:text-neutral-100">Aldy Kusuma</h1>
             <p className="text-sm">Software Engineer</p>
           </div>
         </header>
@@ -78,7 +84,7 @@ function HomePageClient(props: HomePageClientProps) {
       </div>
 
       {contributions && (
-        <section className="mx-auto mt-24 w-full max-w-[55rem] px-6 sm:mt-32">
+        <section className={cn(columnClassName, 'mt-16 sm:mt-20')}>
           <SectionLabel
             action={
               <span className="flex gap-3">
@@ -92,12 +98,21 @@ function HomePageClient(props: HomePageClientProps) {
           >
             {contributions.total} contributions in the last year
           </SectionLabel>
-          <ContributionHeatmap {...contributions} />
+          <ContributionSkyline {...contributions} />
+        </section>
+      )}
+
+      {caseStudies.length > 0 && (
+        <section id="case-studies" className={cn(columnClassName, 'mt-16 sm:mt-20')}>
+          <SectionLabel action={<TextLink href="/case-studies">All case studies</TextLink>}>
+            Case studies
+          </SectionLabel>
+          <CaseStudyGroups studies={caseStudies} heading="h3" />
         </section>
       )}
 
       {posts.length > 0 && (
-        <section id="writing" className={cn(columnClassName, 'mt-24 sm:mt-32')}>
+        <section id="writing" className={cn(columnClassName, 'mt-16 sm:mt-20')}>
           <SectionLabel>Writing</SectionLabel>
           <ul>
             {posts.map((post) => (
@@ -114,9 +129,9 @@ function HomePageClient(props: HomePageClientProps) {
         </section>
       )}
 
-      <PlacesVisited className={cn(columnClassName, 'mt-24 sm:mt-32')} />
+      <PlacesVisited className={cn(columnClassName, 'mt-16 sm:mt-20')} />
 
-      <section className={cn(columnClassName, 'mt-24 sm:mt-32')}>
+      <section className={cn(columnClassName, 'mt-16 sm:mt-20')}>
         <SectionLabel>Tools I use</SectionLabel>
         <ul className="flex flex-wrap gap-y-2">
           {tools.map((tool) => (

@@ -3,63 +3,55 @@ title: 'Keeping crypto apps from melting phones'
 publishedAt: '2025-02-01'
 topics: 'performance'
 language: 'en'
-summary: 'Real time crypto data wrecked performance on Android until we changed how we batch, filter, and subscribe to state. Here is what worked.'
+summary: 'Live market data wrecked performance on Android until we got picky about what the phone actually has to do. Here is what worked.'
 thumbnail: ''
 ---
 
-If you work frontend in crypto, you know the vibe. Security constraints, real time data, users on everything from ancient Android phones to the latest flagships. And prices that change multiple times per second.
+If you work frontend in crypto, you know the vibe. Prices change multiple times per second, and your users are on everything from the latest flagship to an ancient Android phone.
 
-That last part is the killer. Handle updates wrong and your app chokes, especially on lower end Android devices. In my experience, iOS users rarely complain about performance. Android users do, and almost always on screens that render live market data.
+Guess which ones complain. In my experience, iOS users rarely say anything about performance. Android users do, and it's almost always the same screens: the ones with live market data.
 
-So what actually helped us? A few patterns we learned the hard way.
+So what actually helped? Not one big trick. We followed a price update from the moment it lands to the moment it's drawn, and kept asking the same annoying question: does the phone really need to do this?
 
-## 1. Batch updates instead of reacting to every tick
+Usually, no.
 
-First question: how often does your UI actually need to change?
+## Not every tick deserves a render
 
-If you push every WebSocket tick straight into your store, you are asking for pain. Instead, batch updates over a short interval and apply them in one cycle. Fewer re renders, fewer state updates, especially when prices are moving aggressively.
+The obvious move is to push every WebSocket tick straight into your store. It's also how you ask for pain. Every tick is a state update, every state update can be a render, and when the market goes crazy they all show up at once.
 
-Batching smooths out bursts and gives the UI a predictable rhythm. That matters a lot on weaker devices.
+But how often does your UI actually need to change? Way less often than the data does.
+
+So we batch. Collect updates over a short interval, then apply them in one go. Bursts get smoothed out, the UI gets a predictable rhythm, and weaker devices get to breathe.
 
 <BatchingFigure />
 
-## 2. Update only what matters
+## Not every field does either
 
-Not every field in a WebSocket payload deserves a store update.
+Okay, fewer updates. Now, what's in them?
 
-We focus on what users actually see: price, volume, percentage change. If an update does not touch those, we often skip pushing it to the store. Less CPU, snappier UI.
+A WebSocket message carries way more than your screen shows. People look at the price, the volume and the percentage change. If an update doesn't touch any of those, we often just skip the store.
 
-Blindly propagating every incoming message is one of the fastest ways to kill performance in a real time app.
+Blindly passing everything along is one of the fastest ways to kill a real-time app. Be picky.
 
 <FilteringFigure />
 
-## 3. Normalize before the UI sees data
+## Do the math before the render
 
-Do the heavy lifting before render time.
+What's left still isn't ready to show. Numbers need rounding, precision, formatting, all the boring stuff.
 
-We normalize incoming data and pre format values (number formatting, rounding, precision) before it hits components. The UI should render, not transform data on every frame.
+Do that inside a component and you're doing it again on every render. So we do it earlier. By the time a value reaches the UI, it's already formatted. The component's only job is to put it on the screen.
 
 <NormalizingFigure />
 
-## 4. Use the right list patterns for your platform
+## Only wake the row that changed
 
-Obvious but often skipped.
+Now we have fewer updates, and they're smaller. You can still ruin it, though, and global state is where a lot of real-time apps do.
 
-For lists, use the right component, enable virtualization, avoid rendering off screen items, and lazy load heavy screens when you can. On Android, one badly configured list can undo every other optimization you made.
+Classic mistake: a component subscribes to more than it needs. One price moves, and every row in the list re-renders. For nothing.
 
-[FlatList rendering and scroll performance (React Native)](https://reactnative.dev/docs/performance#flatlist-rendering-is-too-slow-or-scroll-performance-is-bad-for-large-lists)
+We use Zustand, so we subscribe to exact slices. A price row listens to its own symbol's price, not the entire market object.
 
-## 5. Subscribe atomically with Zustand
-
-Global state is where a lot of real time apps bleed performance.
-
-Classic mistake: a component subscribes to more state than it needs. Unrelated changes trigger re renders everywhere.
-
-With Zustand, we subscribe to exact slices. A price row component subscribes to that symbol's price field, not the entire market object. It re renders only when that value changes.
-
-Combined with batching and selective updates, this cut render frequency and CPU usage noticeably on Android under heavy load.
-
-First, a store that takes one batch of updates at a time:
+First, a store that takes one batch at a time:
 
 ```ts
 // marketStore.ts
@@ -110,10 +102,16 @@ export function PriceRow({ symbol }: { symbol: string }) {
 }
 ```
 
+Yep, that's it. They look almost the same. But together with batching and filtering, going with the second one noticeably cut render frequency and CPU usage on Android under heavy load.
+
+## Your list can still undo all of it
+
+Obvious but often skipped: check your list. On Android, one badly configured list can undo every other optimization you made.
+
+Use the right component, turn on virtualization, don't render what's off screen, and lazy load heavy screens when you can. The React Native docs have a [good guide on slow lists](https://reactnative.dev/docs/performance#flatlist-rendering-is-too-slow-or-scroll-performance-is-bad-for-large-lists).
+
 ## What I take away from this
 
-Real time crypto apps are demanding by nature. You are not going to fix performance with one trick.
+You're not going to fix performance with one trick. For us it was a bunch of small, deliberate choices stacked together, and most of them came down to doing less. Fewer updates, fewer fields, less work per render, fewer components waking up.
 
-For us, the wins came from controlling update frequency, being picky about what hits the store, preprocessing data early, rendering lists properly, and keeping subscriptions atomic.
-
-Performance is not a single optimization. It is a bunch of small, deliberate choices stacked together. Boring? Maybe. But your Android users will thank you.
+Boring? Maybe. But your Android users will thank you.

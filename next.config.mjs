@@ -15,6 +15,7 @@ const contentSecurityPolicy = [
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
+  "script-src-attr 'none'",
 ].join('; ');
 
 const securityHeaders = [
@@ -102,8 +103,9 @@ const nextConfig = {
       },
       {
         source: '/blog/what-ive-learned-about-under-vs-over-engineering',
-        destination: '/blog/under-engineered-notification-system',
-        permanent: true,
+        // The post it moved to has since been removed
+        destination: '/#writing',
+        permanent: false,
       },
       {
         source: '/blog/reading-the-duolingo-handbook-as-a-software-engineer',

@@ -1,0 +1,55 @@
+---
+title: 'Building Pintu Futures from zero'
+publishedAt: '2026-12-18'
+topics: 'crypto | trading'
+language: 'en'
+company: 'Pintu'
+role: 'Early engineer, person in charge'
+summary: 'Pintu had never offered derivatives. I was one of the first engineers on Futures and its person in charge, from an empty screen to a product people trade on.'
+---
+
+## A product with no previous version
+
+[Pintu](https://pintu.co.id/) is a crypto app from Indonesia. When Futures started, there was nothing to migrate and no old screen to improve. It was the company's first step into crypto derivatives.
+
+I joined it as an early engineer and became the person in charge. Going from 0 to 1 is a different kind of work. Nobody can tell you what the old version got wrong, so you have to decide what right looks like first.
+
+## Why futures is harder than buying
+
+When you buy a coin, you own it. The price can fall, but the coin is still yours.
+
+A futures position is different. You put down part of its value, called margin, and the rest is leverage. Gains and losses grow with it, and if the price moves too far against you, the position is closed for you. That is liquidation.
+
+So the screen carries more weight. It has to say what you are opening, what it could cost you, and how it is doing right now.
+
+## Three things that must agree
+
+The first version had to bring together real-time order execution, portfolio management and live market data.
+
+Each is a problem of its own, but people see them as one screen. If the price has moved and the position has not, or an order has gone through and the portfolio does not show it, the app looks wrong, even when every part is working.
+
+Keeping live data smooth on an ordinary phone is its own story, and I wrote about it in [Keeping crypto apps from melting phones](/blog/keep-crypto-apps-fast-real-time).
+
+## Guarding against surprises
+
+In a fast market, the price you tap and the price you get can differ. That gap is called slippage. I built several ways to keep it under control:
+
+- **Price protection** guards an order from being filled too far from the price the user expected.
+- **Stop-limit** orders wait for one price, then place an order at a limit the user chose.
+- **Reduce-only** orders can make a position smaller, but can never open or grow one by accident.
+
+<OrderGuardsFigure />
+
+None of these make trading safe. They make it predictable, so the result is the one the user asked for.
+
+## Making it simpler
+
+Perpetual futures were designed by traders, for traders. For many people in Indonesia, the standard screen is a wall of unfamiliar words.
+
+I also defined the trading mechanics for simplified perps, a new trading experience for Indonesian users. Simplifying is not only hiding fields. Every choice you take off the screen is one the product now makes for the user, so each default needs a reason.
+
+## What changed
+
+Pintu went from no derivatives to a live futures product, with both margin modes, advanced orders and live positions.
+
+What I take from it is that the hard part of 0 to 1 is not the amount of code. It is deciding how things should behave when there is nothing to copy. The clearest example is the math: what a position costs and where it ends.

@@ -1,0 +1,136 @@
+---
+title: 'AI words, explained with a bookshop'
+publishedAt: '2026-12-19'
+topics: 'ai'
+language: 'en'
+summary: 'LLM, token, context, vector, RAG, MCP, agent. A beginner guide to the words everyone uses, with one story and a drawing for each big idea.'
+thumbnail: ''
+new: 'true'
+---
+
+Read anything about AI and you soon hit a wall of short words. MCP. RAG. Vector. Agent. People use them as if everyone already knows, and it feels too late to ask.
+
+Most of them are simple ideas with intimidating names. You don't need maths or code to understand them, so here they are in plain words, each one building on the last.
+
+We'll use one story. Imagine you run a small bookshop, and you've just hired a new colleague. They've read almost everything ever written. But they started this morning, so they know nothing about your shop.
+
+That colleague is the AI.
+
+## LLM: the colleague who has read everything
+
+**LLM** stands for large language model. It's the part that reads and writes, behind apps like ChatGPT, Claude and Gemini.
+
+It learned by going through a huge amount of text and practising one thing: guessing what comes next. Give it "The cat sat on the" and it works out which words are likely to follow.
+
+<NextWordFigure />
+
+Do that again and again, one piece at a time, and you get an answer, an email or a poem. To guess well, the model had to pick up a lot about how language and the world work. But it's still guessing, which matters later.
+
+The text you give it is called a **prompt**. It's what you say to your colleague when you ask for something.
+
+## Token: the pieces it reads
+
+A model doesn't read whole words. It cuts text into pieces called **tokens**. A short word is often one token, and a longer word can be several. In English, a token is about three quarters of a word.
+
+You'll see tokens in two places: prices, because you often pay per token, and limits, which brings us to the next word.
+
+## Context window: the desk
+
+Your colleague works at a desk. To help you, they can only use what's on it: your question, the conversation so far, and any pages you've handed over.
+
+The **context window** is the size of that desk, counted in tokens.
+
+<ContextWindowFigure />
+
+Desks have become very big, but they still fill up. When that happens, something has to be removed or summed up. That's why a long chat can seem to forget how it started.
+
+And a full desk isn't always a better one. Five useful pages usually beat five hundred you threw on just in case.
+
+## Hallucination: the confident wrong answer
+
+Ask your colleague what time your shop opens on Sunday. They've never seen your opening hours. A person would say "I don't know". A model may say "10 am", because that's what shops often do.
+
+That's a **hallucination**: an answer that sounds right and isn't. It's not lying. It's the same guessing as before, without the facts it needed.
+
+The fix is mostly to put the right page on the desk. But your shop has thousands of pages. How do you find the right one?
+
+## Vector: a place on a map of meaning
+
+Say a customer asks for "something about making bread". None of your books has that exact phrase in the title. One is called "Baking at home", and that's the one they want. Searching for matching words would miss it.
+
+So we turn each text into a **vector**: a list of numbers that works like coordinates on a map. Texts with a similar meaning land close together. Texts about different things land far apart.
+
+<MeaningMapFigure />
+
+My drawing has two directions. Real ones have hundreds or thousands, which nobody can picture, but the idea is the same: near means similar.
+
+Two words you'll see next to it:
+
+- An **embedding** is a vector made this way, from text, an image or a sound. People often use the two words for the same thing.
+- A **vector database** stores many of them, and quickly finds the ones closest to your question.
+
+## RAG: look it up, then answer
+
+Now put those together. Before your colleague answers, they walk to the filing cabinet, find the right page, put it on the desk, and only then reply.
+
+That's **RAG**, or retrieval-augmented generation. It's a long name for an open-book exam:
+
+1. **Retrieve:** find the pages that match the question, often with vectors.
+2. **Augment:** add them to the prompt.
+3. **Generate:** write the answer using them.
+
+<RagFigure />
+
+This is how a chatbot can answer from your company's documents, even though the model never learned them. Update a page, and the next answer can use the new one.
+
+It isn't magic. If the search brings back the wrong page, you get a well-written answer based on the wrong page.
+
+People often mix this up with **fine-tuning**, which means training the model further on your own examples. RAG hands your colleague a page. Fine-tuning sends them on a course. For facts that change, the page is usually the better choice.
+
+## Tool: letting it do something
+
+So far, your colleague can only talk. They can tell you how to order a book, but they can't order it.
+
+A **tool** is something you allow them to use: search the web, check the calendar, look in the stock list, place an order. The model doesn't touch those things itself. It asks for one, "check the stock for this title", the app does it, and the result goes back on the desk.
+
+You may also see this called **function calling** or **tool use**.
+
+## MCP: one plug for every tool
+
+Here's a problem. Your calendar, your files and your order system all connect in their own way. With three AI apps and three tools, someone could end up building nine different connections.
+
+**MCP**, the Model Context Protocol, is a shared way to connect them. Think of USB-C: one shape of plug, and it doesn't matter who made the laptop or the charger. A tool that speaks MCP can work with any AI app that speaks it too.
+
+<McpFigure />
+
+[MCP](https://modelcontextprotocol.io) is an open standard that Anthropic introduced in 2024, and many other companies have adopted it since. When someone says "MCP server", they mean the small program that offers a tool through this plug.
+
+MCP doesn't make the model smarter. It makes it easier to connect. And as with any plug, be careful what you connect: a tool that can read your files can read your files.
+
+## Agent: from answering to doing
+
+A chatbot answers and waits. An **agent** gets a goal and keeps working until it's done.
+
+Tell your colleague, "We're low on cookbooks, sort it out." They check the stock, see what's missing, compare two suppliers, find that one is sold out, and try the other. You gave them a goal, not a list of steps.
+
+Underneath, it's the same model with tools, going round in a loop:
+
+<AgentLoopFigure />
+
+That loop is the whole idea. It's also where things can go wrong, because a small mistake in one round is carried into the next. So good agents have limits: what they may touch, how long they may run, and when they must stop and ask you. Paying for the order is a good time to ask.
+
+## All of them in one sentence
+
+You give an **agent** a goal. Its **LLM** reads the **tokens** in its **context window**, uses **RAG** and **vectors** to find the right page, and uses **tools**, connected through **MCP**, to get the job done.
+
+If that sentence makes sense now, you know enough to follow most conversations about AI. And if you forget one, go back to the bookshop:
+
+- **LLM:** the colleague who has read everything
+- **Token:** a piece of a word
+- **Context window:** the desk
+- **Hallucination:** a confident guess
+- **Vector:** a place on a map of meaning
+- **RAG:** look it up, then answer
+- **Tool:** something they're allowed to use
+- **MCP:** one plug for every tool
+- **Agent:** give it a goal, and it keeps going

@@ -27,6 +27,12 @@ export type BlogMetadata = BaseMetadata & {
   thumbnail?: string;
 };
 
+export type CaseStudyMetadata = BlogMetadata & {
+  company: string; // Groups the case study lists
+  role: string;
+  period?: string; // When it differs from the company's, as for personal projects
+};
+
 export type MDXPost<T extends BaseMetadata = BlogMetadata> = {
   metadata: T;
   slug: string;

@@ -1,0 +1,100 @@
+---
+title: 'A money app that keeps nothing on a server'
+publishedAt: '2026-12-19'
+topics: 'product | ios | privacy'
+language: 'en'
+company: 'Personal projects'
+role: 'Pock, an iPhone app'
+period: '2026'
+summary: 'I could never keep track of what I spent. So I built Pock, an app simple enough for me to keep using: no server, no noise, and security before features.'
+---
+
+## I didn't know where my money went
+
+I had a problem with tracking my spending. At the end of the month I could see how much was gone, but I couldn't say where it went. Nothing big had happened. It was coffee, lunch, a ride, something small I'd already forgotten.
+
+<WhereDidItGoFigure />
+
+I knew the answer was to write things down. I'd start, and it would go well for a few days. Then I'd miss one. Then I'd miss a few, the total would stop matching, and there was no point in carrying on with numbers I didn't trust.
+
+For a while I thought the problem was discipline. Then I looked at what I was asking myself to do. Every small purchase came with a small piece of admin: open the app, find the right screen, fill in a form. It wasn't hard. It was just enough work to put off until later, and later I'd forget.
+
+So I built [Pock](https://github.com/caspereus/pock-ios), an iPhone app for writing spending down and seeing what's left. The first person it had to work for was me.
+
+## Three decisions before the first screen
+
+Finance apps tend to grow. A chart is added, then a score, then a feed of tips, until an app that was meant to make money feel simpler needs a manual of its own. I didn't need any of that. I needed to open it, write something down, and get on with my day. I think most people are the same.
+
+So I started from three decisions. Nothing goes on a server. The app has to be fast, with one clear purpose. And security comes before features.
+
+They sound easy to agree with. The interesting part was what happened when they got in the way.
+
+## The safest data is the data I don't have
+
+Once I was writing everything down, I could see how much it said about me: where I go, what I earn, who I send money to, what I worry about. It's closer to a diary than a spreadsheet. I wouldn't want a stranger to hold mine, so I shouldn't be the stranger holding yours.
+
+Pock has no account to create, and I don't store your records on a server. They're saved on your phone and backed up to your own iCloud, which you can turn off. There's no analytics and no third-party code in the app either.
+
+<NoServerFigure />
+
+This was the first decision with a price. Most apps can tell their maker which screen people leave and which button nobody presses. Pock tells me nothing. If I want to know how someone uses it, I have to ask them. I think that's a fair trade.
+
+## Removing the noise
+
+I'd always given up at the same point, between paying for something and writing it down. So that was the part to make short. What does the app really need from me at that moment?
+
+The amount. Adding an expense starts there, with the keypad ready. I pick a category and I can save. The name, the account, the date and the note can all wait, or never be filled in. I can also log an expense with a shortcut, without opening the app.
+
+Pock does more than that. There are budgets, goals and a recap of the month, for when I have time to sit down with them. But they're not allowed to stand between me and the amount. That was the test for every idea: does it help me write spending down, or see what's left? If not, it was noise, however nice it looked.
+
+## The feature that tested everything
+
+Even a fast form is still a form, and I know how I am with forms. The obvious next step was to let Pock read a receipt for me.
+
+It was also the first feature that pulled against the first decision. The easy way to read a receipt is to send the picture to a server and wait for an answer. I had already said there wouldn't be one.
+
+So Pock reads it on the phone. Apple's Vision framework turns a photo, a screenshot or a PDF into text, and from there Pock has to work out what the text means.
+
+## What a receipt doesn't tell you
+
+A receipt looks tidy until you ask a computer to read it. Say it shows a total of 35.000, cash of 100.000 and change of 65.000. Which one did I spend? The largest number is wrong. So is the last one. Pock has to weigh each amount by the words around it and where it sits on the page.
+
+Then there are the numbers that aren't money: dates, phone numbers, transaction IDs. And 30.000 is thirty thousand in rupiah, though it can look like thirty with some decimals.
+
+Words have traps too. In Indonesian, _air_ means water. Without care, a ticket from Air Asia gets filed as a water bill.
+
+The best help turned out to be the person using the app. Pock remembers how you named and sorted your own spending, and uses that the next time it sees the same shop. It works well because it only has to know the places you go, and it never has to leave your phone to learn them.
+
+## Letting a model help, but not with the numbers
+
+If your phone has Apple Intelligence, its on-device model can suggest a better name and category. Models are good at that. They're also good at being confidently wrong.
+
+A wrong category is a small annoyance. You notice it and fix it. A wrong amount is worse, because it looks like every other amount, and every total after it is wrong too.
+
+So the model doesn't get to decide the numbers. Pock checks each amount it suggests against the text of the receipt, and drops the ones that aren't there.
+
+<MarkedReceiptFigure />
+
+I did build another way. It was an optional helper that could send the text of a receipt, never the picture, to a server for a better label. It's still in the code, and it's switched off. Scanning in Pock today happens on your phone.
+
+## The parts nobody sees
+
+Security rarely looks like a feature. Mostly it's a list of bad days you hope nobody has.
+
+Someone picks up your unlocked phone. You can lock Pock with Face ID or a PIN. The PIN is never saved as it is, only in a scrambled form that stays on that iPhone and out of the iCloud backup.
+
+Then there's a quieter bad day. The app opens, can't read its saved data, and does what apps often do: start empty. You add one coffee, it saves, and months of records are replaced by one coffee. Nobody attacked you. The app did it by itself, trying to be helpful.
+
+Pock stops instead. If it can't read what's there, it stops writing, sets the original aside, and leaves everything in place so a backup can still bring it back. I hope no one ever sees that happen.
+
+<BadDayFigure />
+
+## What I took from it
+
+Three decisions like these can look like limits. Mostly they made the work lighter. With no server, there's less to protect. With less on the screen, there's less to explain. And when an idea came up, I already had the question to ask it.
+
+Most of the product work was deciding what Pock would not do.
+
+And the thing I used to call a lack of discipline was mostly a form that asked for too much. The answer wasn't to try harder. It was to ask for less.
+
+<ThereItIsFigure />

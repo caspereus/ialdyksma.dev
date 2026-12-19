@@ -1,4 +1,4 @@
-import { BLOG_POST_AUTHOR, type MDXPost } from '@/lib/blog';
+import { BLOG_POST_AUTHOR, type CaseStudyMetadata, type MDXPost } from '@/lib/blog';
 import {
   SITE_AUTHOR,
   SITE_AUTHOR_FULL,
@@ -114,6 +114,44 @@ export function createBlogPostingJsonLd(post: MDXPost) {
             item: url,
           },
         ],
+      },
+    ],
+  };
+}
+
+export function createCaseStudyJsonLd(study: MDXPost<CaseStudyMetadata>) {
+  const { title, summary, publishedAt, language = 'en' } = study.metadata;
+  const url = `${SITE_URL}/case-studies/${study.slug}`;
+  const author = {
+    '@type': 'Person',
+    '@id': `${SITE_URL}/#person`,
+    name: BLOG_POST_AUTHOR.name,
+    url: SITE_URL,
+  };
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        '@id': `${url}#article`,
+        headline: title,
+        description: summary,
+        datePublished: publishedAt,
+        url,
+        image: `${SITE_URL}/og?title=${encodeURIComponent(title)}`,
+        author,
+        publisher: author,
+        mainEntityOfPage: url,
+        inLanguage: language,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { name: 'Home', item: SITE_URL },
+          { name: 'Case studies', item: `${SITE_URL}/case-studies` },
+          { name: title, item: url },
+        ].map((entry, index) => ({ '@type': 'ListItem', position: index + 1, ...entry })),
       },
     ],
   };

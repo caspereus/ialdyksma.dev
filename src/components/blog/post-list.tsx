@@ -6,7 +6,7 @@ import { type MDXPost } from '@/lib/blog';
 import { cn } from '@/lib/utils';
 
 export const blogPostTitleClassName = cn(
-  'text-neutral-900 underline decoration-neutral-900 underline-offset-[5px]',
+  'text-neutral-900 dark:text-neutral-100 underline decoration-neutral-900 dark:decoration-neutral-100 underline-offset-[5px]',
   'transition-opacity hover:opacity-80',
 );
 
