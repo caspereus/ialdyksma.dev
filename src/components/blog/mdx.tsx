@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 
+import { AI_TERMS_FIGURES } from '@/components/blog/ai-terms-illustration';
 import { BAHASO_FIGURES } from '@/components/blog/bahaso-illustration';
 import { BATIK_FIGURES } from '@/components/blog/batik-illustration';
 import { CodeBlock, InlineCode } from '@/components/blog/code-block';
@@ -240,6 +241,7 @@ function createMdxComponents(content: string) {
     ...PINTU_FIGURES,
     ...POCK_FIGURES,
     ...BATIK_FIGURES,
+    ...AI_TERMS_FIGURES,
   };
 }
 
