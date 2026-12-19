@@ -6,9 +6,11 @@ import React from 'react';
 import { CustomMDX } from '@/components/blog/mdx';
 import { BlogPostPreviewRail } from '@/components/blog/post-preview-rail';
 import { CompanyLogo } from '@/components/company-logo';
+import { JsonLd } from '@/components/json-ld';
 import { columnClassName } from '@/components/list';
 import { ShareLinks } from '@/components/share-links';
 import { getPeriod } from '@/lib/companies';
+import { createCaseStudyJsonLd } from '@/lib/json-ld';
 import { generateMetadata as createMetadata } from '@/lib/metadata';
 import { getCaseStudies } from '@/lib/posts';
 import { SITE_URL } from '@/lib/site';
@@ -50,6 +52,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <div className={cn(columnClassName, 'relative min-h-screen pt-16 pb-10 sm:pt-28')}>
+      <JsonLd data={createCaseStudyJsonLd(study)} />
       <BlogPostPreviewRail content={study.content} />
       <header className="mb-14">
         <nav aria-label="Breadcrumb" className="mb-10 text-sm">

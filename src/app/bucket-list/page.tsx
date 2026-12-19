@@ -5,17 +5,16 @@ import { BUCKET, SPRITE_SIZE } from '@/components/home/landmarks';
 import { columnClassName } from '@/components/list';
 import { BUCKET_LIST } from '@/lib/bucket-list';
 import { generateMetadata } from '@/lib/metadata';
+import { SITE_URL } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
-export const metadata: Metadata = {
-  ...generateMetadata({
-    title: 'Bucket list',
-    description: 'Things I want to do at least once.',
-    alternates: { canonical: '/bucket-list' },
-  }),
+export const metadata: Metadata = generateMetadata({
+  title: 'Bucket list | ialdyksma.dev',
+  description: 'Things I want to do at least once.',
+  alternates: { canonical: `${SITE_URL}/bucket-list` },
   // Remove once the sample entries are replaced
   robots: { index: false },
-};
+});
 
 // Done items first, keeping the order they were written in
 const items = BUCKET_LIST.toSorted((a, b) => Number(b.done) - Number(a.done));
@@ -23,7 +22,7 @@ const doneCount = items.filter((item) => item.done).length;
 
 export default function BucketListPage() {
   return (
-    <main
+    <div
       className={cn(
         columnClassName,
         'min-h-screen pt-16 pb-16 text-neutral-600 dark:text-neutral-400 sm:pt-28',
@@ -88,6 +87,6 @@ export default function BucketListPage() {
           </li>
         ))}
       </ul>
-    </main>
+    </div>
   );
 }

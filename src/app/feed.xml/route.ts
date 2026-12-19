@@ -33,13 +33,13 @@ export function GET() {
       <guid>${url}</guid>
       <description>${escapeXml(post.metadata.summary)}</description>
       <pubDate>${pubDate}</pubDate>
-      <author>${escapeXml(BLOG_POST_AUTHOR.name)}</author>
+      <dc:creator>${escapeXml(BLOG_POST_AUTHOR.name)}</dc:creator>
     </item>`;
     })
     .join('');
 
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>${escapeXml(SITE_NAME)}</title>
     <link>${SITE_URL}</link>

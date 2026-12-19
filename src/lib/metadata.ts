@@ -9,15 +9,24 @@ export function generateMetadata(customMetadata?: Partial<Metadata>): Metadata {
     return defaultMetadata;
   }
 
+  // Share cards follow the page, not the homepage they would otherwise inherit from
+  const own = {
+    ...(customMetadata.title && { title: customMetadata.title as string }),
+    ...(customMetadata.description && { description: customMetadata.description }),
+  };
+
   return {
     ...defaultMetadata,
     ...customMetadata,
     openGraph: {
       ...defaultMetadata.openGraph,
+      ...own,
+      url: customMetadata.alternates?.canonical?.toString(),
       ...customMetadata.openGraph,
     },
     twitter: {
       ...defaultMetadata.twitter,
+      ...own,
       ...customMetadata.twitter,
     },
     alternates: {
