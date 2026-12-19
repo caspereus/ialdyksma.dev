@@ -81,10 +81,32 @@ const bahaso = createPixelArt(9, 18, (column, row) => {
   return isStem || isInCircle(4.5) ? { color: [76, 166, 220], depth: 3 } : undefined;
 });
 
+// A heart, for what I build on my own
+const PERSONAL = [
+  '..###...###..',
+  '.#####.#####.',
+  '#############',
+  '#############',
+  '#############',
+  '.###########.',
+  '..#########..',
+  '...#######...',
+  '....#####....',
+  '.....###.....',
+  '......#......',
+];
+
+const personal = createPixelArt(13, 11, (column, row) =>
+  PERSONAL[row][column] === '#'
+    ? { color: mix([255, 138, 120], [222, 62, 92], step(row / 10, 6)), depth: 3 }
+    : undefined,
+);
+
 // The accent colours the tile behind the logo
 export const COMPANY_BRANDS: Partial<Record<string, { logo: PixelArt; accent: string }>> = {
   Pintu: { logo: pintu, accent: '#2a62f0' },
   Ruangguru: { logo: ruangguru, accent: '#2fa3b3' },
   ReCharge: { logo: recharge, accent: '#7cb83a' },
   Bahaso: { logo: bahaso, accent: '#4ca6dc' },
+  'Personal projects': { logo: personal, accent: '#de3e5c' },
 };

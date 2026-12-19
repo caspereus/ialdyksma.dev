@@ -4,13 +4,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 
-import { COMPANY_BRANDS } from '@/components/home/company-logos';
+import { CaseStudyGroups } from '@/components/case-study-groups';
 import { ContributionSkyline } from '@/components/home/contribution-skyline';
-import { PixelLogo } from '@/components/home/pixel-logo';
 import { PlacesVisited } from '@/components/home/places-visited';
 import { columnClassName, Row, SectionLabel } from '@/components/list';
 import { type CaseStudyMetadata, formatDate, type MDXPost } from '@/lib/blog';
-import { groupByCompany } from '@/lib/companies';
 import { type Contributions, GITHUB_USERNAMES } from '@/lib/contributions';
 import { cn } from '@/lib/utils';
 
@@ -109,34 +107,7 @@ function HomePageClient(props: HomePageClientProps) {
           <SectionLabel action={<TextLink href="/case-studies">All case studies</TextLink>}>
             Case studies
           </SectionLabel>
-          <div className="space-y-6">
-            {groupByCompany(caseStudies).map(({ name, period, items }) => (
-              <section key={name}>
-                <div className="flex items-center gap-4 text-sm">
-                  {/* The same box for every company, so that the names line up */}
-                  <span className="h-8 w-10 shrink-0">
-                    {COMPANY_BRANDS[name] && (
-                      <PixelLogo logo={COMPANY_BRANDS[name].logo} className="size-full" />
-                    )}
-                  </span>
-                  <h3>{name}</h3>
-                  <span className="ml-auto tabular-nums">{period}</span>
-                </div>
-                {/* Indented to the company's name */}
-                <ul className="pl-14">
-                  {items.map((study) => (
-                    <Row
-                      key={study.slug}
-                      href={`/case-studies/${study.slug}`}
-                      title={study.metadata.title}
-                      isNew={study.metadata.new === 'true'}
-                      stacked
-                    />
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </div>
+          <CaseStudyGroups studies={caseStudies} heading="h3" />
         </section>
       )}
 

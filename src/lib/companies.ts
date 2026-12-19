@@ -1,6 +1,7 @@
 import { type CaseStudyMetadata, type MDXPost } from '@/lib/blog';
 
-// Where the work in the case studies happened, newest first. The lists follow this order.
+// Where the work in the case studies happened, newest first, then my own projects.
+// The lists follow this order.
 
 export const COMPANIES = [
   {
@@ -23,13 +24,21 @@ export const COMPANIES = [
     period: '2019',
     about: 'A language learning app. I built its lessons.',
   },
+  {
+    name: 'Personal projects',
+    period: '2018–now',
+    about: 'Apps I build on my own.',
+  },
 ];
 
 const getCompany = (name: string) => COMPANIES.find((company) => company.name === name);
 
 export const getPeriod = (name: string) => getCompany(name)?.period;
 
-/** Case studies under their company. A company missing from the list comes after the others. */
+/**
+ * Case studies under their company, the ones with a later period of their own first. A company
+ * missing from the list comes after the others.
+ */
 export function groupByCompany(studies: MDXPost<CaseStudyMetadata>[]) {
   const names = new Set([
     ...COMPANIES.map((company) => company.name),
@@ -41,7 +50,9 @@ export function groupByCompany(studies: MDXPost<CaseStudyMetadata>[]) {
       name,
       period: getPeriod(name),
       about: getCompany(name)?.about,
-      items: studies.filter((study) => study.metadata.company === name),
+      items: studies
+        .filter((study) => study.metadata.company === name)
+        .toSorted((a, b) => (b.metadata.period ?? '').localeCompare(a.metadata.period ?? '')),
     }))
     .filter((group) => group.items.length > 0);
 }

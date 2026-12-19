@@ -1,6 +1,6 @@
 import { GeistPixelSquare } from 'geist/font/pixel/square';
 import { GeistSans } from 'geist/font/sans';
-import { Averia_Serif_Libre } from 'next/font/google';
+import { Averia_Serif_Libre, Caveat } from 'next/font/google';
 
 export const geistSans = GeistSans;
 
@@ -13,3 +13,6 @@ export const averiaSerifLibre = Averia_Serif_Libre({
   style: ['normal', 'italic'],
   variable: '--font-averia-serif-libre',
 });
+
+// Notes in hand-drawn figures. Only loaded where one is shown
+export const handwriting = Caveat({ subsets: ['latin'], weight: '600', preload: false });

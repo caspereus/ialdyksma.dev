@@ -1,0 +1,54 @@
+---
+title: 'A money app that keeps nothing on a server'
+publishedAt: '2026-12-19'
+topics: 'product | ios | privacy'
+language: 'en'
+company: 'Personal projects'
+role: 'Pock, an iPhone app'
+period: '2026'
+summary: 'Most people want a simple way to write spending down, and no stranger looking at it. Pock is built on three decisions: no server, no noise, and security before features.'
+---
+
+## What people want from a money app
+
+[Pock](https://github.com/caspereus/pock-ios) is a personal finance app for iPhone. You write spending down and see what's left.
+
+Finance apps tend to grow until they need a manual. I think most people want something simpler: open it, write down what they spent, and get on with the day. So I started from three decisions, and used them to judge everything that came after.
+
+## Nothing on a server
+
+What you spend says a lot about you: where you go, what you earn, what you worry about. The safest way to look after that is to never have it.
+
+Pock has no account to create, and I don't store your records on a server. They're saved on your phone and backed up to your own iCloud, which you can turn off. There's no analytics and no third-party code in the app either.
+
+<NoServerFigure />
+
+That has a cost. I can't look up how people use Pock, so I have to ask them. I think it's a fair trade.
+
+## Fast, with one clear purpose
+
+You write down spending while standing at a counter, so it has to take seconds. The screen opens on the amount. An amount and a category are enough to save, and everything else is optional. You can also log an expense with a shortcut, without opening the app.
+
+Simple takes work to keep. Every extra feature is one more thing to look past on the way to the one you came for. If it didn't help someone write spending down or see what's left, it was noise.
+
+## Scanning, on the same terms
+
+Typing is still the part people give up on, so Pock can read a receipt, a screenshot or a PDF. It was the first real test of those decisions, because the easy way is to send the picture to a server.
+
+Pock reads it on the phone. Apple's Vision framework turns the image into text, and plain rules find the amount, the date and the merchant. If the phone has Apple Intelligence, the on-device model can suggest a better name and category.
+
+A wrong category is a small annoyance. A wrong amount is worse, because every total after it is wrong too. So Pock checks each amount the model suggests against the text of the receipt, and drops the ones that aren't there.
+
+<MarkedReceiptFigure />
+
+## Security first
+
+Security came before features, down to the small parts:
+
+- You can lock the app with Face ID or a PIN. The PIN is never saved as it is, only in a scrambled form that stays on that iPhone.
+- The PIN is left out of the iCloud backup.
+- If saved data can't be read, Pock stops writing. Otherwise, the app could start up empty and save that over your real records. It keeps the original, so a backup can still bring it back.
+
+## What I took from it
+
+Each decision made the others easier. With no server, there's less to protect. With fewer features, there's less to explain. Most of the product work was deciding what Pock would not do.

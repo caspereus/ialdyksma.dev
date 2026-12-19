@@ -4,11 +4,13 @@ import Link from 'next/link';
 import React from 'react';
 
 import { BAHASO_FIGURES } from '@/components/blog/bahaso-illustration';
+import { BATIK_FIGURES } from '@/components/blog/batik-illustration';
 import { CodeBlock, InlineCode } from '@/components/blog/code-block';
 import { CODE_PUSH_FIGURES } from '@/components/blog/code-push-illustration';
 import { CODEGEN_FIGURES } from '@/components/blog/codegen-illustration';
 import { CRYPTO_FIGURES } from '@/components/blog/crypto-illustration';
 import { PINTU_FIGURES } from '@/components/blog/pintu-illustration';
+import { POCK_FIGURES } from '@/components/blog/pock-illustration';
 import { POST_FIGURES } from '@/components/blog/post-illustration';
 import { RECHARGE_FIGURES } from '@/components/blog/recharge-illustration';
 import { UNIVERSAL_FIGURES } from '@/components/blog/universal-illustration';
@@ -236,6 +238,8 @@ function createMdxComponents(content: string) {
     ...BAHASO_FIGURES,
     ...CODE_PUSH_FIGURES,
     ...PINTU_FIGURES,
+    ...POCK_FIGURES,
+    ...BATIK_FIGURES,
   };
 }
 

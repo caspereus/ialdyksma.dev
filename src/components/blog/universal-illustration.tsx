@@ -212,7 +212,9 @@ export function Figure({ label, caption, bounds, width = FRAME, children }: Figu
         <style>{STYLE}</style>
         {children(k)}
       </svg>
-      <figcaption className="mt-5 text-center text-sm text-neutral-600">{caption}</figcaption>
+      <figcaption className="mt-5 text-center text-sm text-neutral-600 dark:text-neutral-400">
+        {caption}
+      </figcaption>
     </figure>
   );
 }
