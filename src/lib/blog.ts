@@ -6,7 +6,7 @@ export const BLOG_POST_AUTHOR = {
   name: BLOG_AUTHOR,
   website: SITE_URL,
   websiteName: SITE_NAME,
-  image: '/assets/images/profile.jpg',
+  image: '/assets/images/aldy-kusuma.jpg',
 };
 
 // ==============================================

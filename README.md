@@ -1,6 +1,6 @@
 # ialdyksma.dev
 
-The personal website and blog of [Aldy Kusuma](https://www.ialdyksma.dev).
+The personal website and blog of [Aldy Kusuma](https://ialdyksma.dev).
 
 ## Getting started
 

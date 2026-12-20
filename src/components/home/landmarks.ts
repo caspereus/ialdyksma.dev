@@ -31,28 +31,8 @@ const LANDMARK_PALETTE: Record<string, string> = {
   C: '#4a9484',
 };
 
-const BUCKET_PALETTE: Record<string, string> = {
-  r: '#e5533d', // red
-  R: '#a8322a',
-  w: '#f5f5f4', // white
-  W: '#c8c8d0',
-  g: '#8b8b99', // stone
-  G: '#5d5d6b',
-  n: '#86c25a', // green
-  N: '#4f8a3f',
-  b: '#7cc4f4', // blue
-  B: '#3f7fc4',
-  y: '#f6c945', // gold
-  o: '#e8893a', // orange
-  t: '#e0bd86', // sand
-  T: '#a9774a',
-  c: '#7fc8b0', // copper green
-  C: '#4a9484',
-};
-
 const OUTLINE = '#4a4658';
 
-export const SPRITE_SIZE = 16; // The bucket
 export const LANDMARK_SIZE = 32;
 
 const SPRITES: Record<PlaceId, string[]> = {
@@ -637,29 +617,6 @@ function toLayers(rows: string[], palette: Record<string, string>): Layer[] {
 
   return [...runs].map(([fill, d]) => ({ fill, d }));
 }
-
-// The bucket list page's header, drawn the same way
-export const BUCKET = toLayers(
-  [
-    '................',
-    '......GGGG......',
-    '....GG....GG....',
-    '...G........G...',
-    '..G..........G..',
-    '..G..........G..',
-    '.wwwwwwwwwwwwww.',
-    '.GbbbbbbbbbbbbG.',
-    '.WWBBBBBBBBBBWg.',
-    '..wwWWWWWWWWgg..',
-    '..rrrrrrrrrrRR..',
-    '..wwWWWWWWWggg..',
-    '...wWWWWWWWgg...',
-    '...wWWWWWWggg...',
-    '....gggggggg....',
-    '................',
-  ],
-  BUCKET_PALETTE,
-);
 
 export const LANDMARKS = Object.fromEntries(
   Object.entries(SPRITES).map(([id, rows]) => [id, toLayers(rows, LANDMARK_PALETTE)]),

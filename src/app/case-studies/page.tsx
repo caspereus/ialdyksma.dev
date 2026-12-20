@@ -39,7 +39,7 @@ export default function CaseStudiesPage() {
         </p>
       </header>
 
-      <CaseStudyGroups studies={getCaseStudies()} heading="h2" showRole />
+      <CaseStudyGroups studies={getCaseStudies()} />
     </div>
   );
 }

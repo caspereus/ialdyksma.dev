@@ -10,11 +10,14 @@ import { getBlogPosts, getCaseStudies } from '@/lib/posts';
 
 export const metadata: Metadata = generateMetadata();
 
+/** The rest are on /writing */
+const MAX_HOME_POSTS = 8;
+
 const CURRENT_YEAR = new Date().getFullYear();
 
 export default async function HomePage() {
   const contributions = await getContributions();
-  const posts = getBlogPosts();
+  const posts = getBlogPosts().slice(0, MAX_HOME_POSTS);
   const caseStudies = getCaseStudies();
 
   return (

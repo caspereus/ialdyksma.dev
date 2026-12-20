@@ -9,11 +9,12 @@ import { CompanyLogo } from '@/components/company-logo';
 import { JsonLd } from '@/components/json-ld';
 import { columnClassName } from '@/components/list';
 import { ShareLinks } from '@/components/share-links';
+import { TextLink } from '@/components/text-link';
 import { getPeriod } from '@/lib/companies';
 import { createCaseStudyJsonLd } from '@/lib/json-ld';
 import { generateMetadata as createMetadata } from '@/lib/metadata';
 import { getCaseStudies } from '@/lib/posts';
-import { SITE_URL } from '@/lib/site';
+import { CONTACT_EMAIL, SITE_URL } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
 type Props = {
@@ -82,6 +83,11 @@ export default async function CaseStudyPage({ params }: Props) {
       </header>
 
       <CustomMDX source={study.content} />
+
+      <p className="mt-12 text-[15px] leading-[1.75] text-neutral-600 dark:text-neutral-400 sm:text-base">
+        Working on something similar? Email me at{' '}
+        <TextLink href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</TextLink>.
+      </p>
 
       <ShareLinks path={`/case-studies/${study.slug}`} title={title} className="mt-12" />
     </div>
