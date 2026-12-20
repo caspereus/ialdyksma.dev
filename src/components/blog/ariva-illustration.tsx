@@ -1,7 +1,8 @@
 import Image from 'next/image';
 
+import { Bar, FaceText, On, standingWindow, Tick } from '@/components/blog/objects';
 import { block, floor, person, Scene } from '@/components/blog/story-illustration';
-import { Figure, Label, Name } from '@/components/blog/universal-illustration';
+import { Figure, Name } from '@/components/blog/universal-illustration';
 
 // Figures for the post on building Ariva: two screenshots of the site, and two drawings.
 
@@ -43,55 +44,48 @@ const ArivaQuestionBankFigure = () => (
 
 // ---- The same amount of work, divided differently ----
 function CheapCodeFigure() {
-  const size = { w: 40, d: 40 };
-  const apart = 60;
-  // Heights from the ground up: code, understanding, distribution
+  const size = { w: 76, d: 46 };
+  const apart = 82;
+  // Heights from the ground up
   const towers = [
-    { name: 'Before', x: 0, y: apart, heights: [68, 7, 5] },
-    { name: 'Now', x: apart, y: 0, heights: [6, 44, 30] },
+    { name: 'Before', x: 0, y: 62, heights: [62, 14, 14] },
+    { name: 'Now', x: apart, y: 0, heights: [14, 44, 32] },
   ];
-  const now = towers[1];
-  const middle = (layer: number) =>
-    now.heights.slice(0, layer).reduce((sum, h) => sum + h, 0) + now.heights[layer] / 2;
+  const layers = ['Code', 'Understanding', 'Distribution'];
 
   return (
     <Figure
-      label="Two towers of the same height, each made of three layers. In the first, the blue layer for code is almost the whole tower. In the second, code is a thin layer at the bottom, and understanding and distribution fill the rest"
+      label="Two towers of the same height, each made of the layers Code, Understanding and Distribution. Before, the blue layer for code is most of the tower. Now, code is a thin layer at the bottom, and understanding and distribution fill the rest"
       caption="Code shrank and the rest grew (an illustration, not real numbers)"
-      bounds={towers.map(({ x, y }) => ({ x, y, z: -14, ...size, h: 94 }))}
-      width={318}
+      bounds={towers.map(({ x, y }) => ({ x, y, z: -14, ...size, h: 104 }))}
+      width={420}
     >
       {(k) => (
-        <>
+        <g transform="translate(30 0)">
           {towers.map(({ name, x, y, heights }) => (
             <g key={name}>
               <Scene
                 k={k}
-                items={heights.map((h, i) =>
-                  block(
-                    [x, y, heights.slice(0, i).reduce((sum, below) => sum + below, 0)],
-                    [size.w, size.d, h],
-                    i === 0 ? 'accent' : undefined,
-                  ),
-                )}
+                items={heights.map((h, i) => {
+                  const z = heights.slice(0, i).reduce((sum, below) => sum + below, 0);
+                  return {
+                    ...block([x, y, z], [size.w, size.d, h], i === 0 ? 'accent' : undefined),
+                    detail: (scene) => (
+                      <On k={scene} at={[x, y + size.d, z + h]}>
+                        <FaceText x={size.w / 2} y={h / 2} size={h > 20 ? 11 : 9}>
+                          {layers[i]}
+                        </FaceText>
+                      </On>
+                    ),
+                  };
+                })}
               />
               <Name k={k} x={x + size.w} y={y + size.d}>
                 {name}
               </Name>
             </g>
           ))}
-          <Label
-            at={k.iso(now.x + size.w, now.y, middle(2))}
-            name="Distribution"
-            note="Getting it seen"
-          />
-          <Label
-            at={k.iso(now.x + size.w, now.y, middle(1))}
-            name="Understanding"
-            note="Domain and users"
-          />
-          <Label at={k.iso(now.x + size.w, now.y, middle(0))} name="Code" note="The cheap part" />
-        </>
+        </g>
       )}
     </Figure>
   );
@@ -99,28 +93,19 @@ function CheapCodeFigure() {
 
 // ---- The app is finished, and everyone walks past it ----
 function UnseenAppFigure() {
-  const ground = { w: 168, d: 64 };
-  const screen = { x: 12, y: 12, w: 4, d: 34, h: 36 };
-  const front = screen.x + screen.w;
-  const row = (y: number, length: number, up: number): [number, number, number][] => [
-    [front, y, up],
-    [front, y - length, up],
-    [front, y - length, up + 4],
-    [front, y, up + 4],
-  ];
+  const ground = { w: 176, d: 92 };
   const titles = [
-    { text: 'Ready to use', at: [14, 12, 36] },
-    { text: 'Everyone else', at: [118, 14, 40] },
+    { text: 'Ready to use', at: [20, 16, 68] },
+    { text: 'Everyone else', at: [166, 60, 42] },
   ] as const;
 
   return (
     <Figure
-      label="The builder stands next to a large blue screen and waves. On the other side of the floor, four people walk away without looking back"
+      label="A large app window shows a question with three answers, one of them ticked. Its builder stands next to it and waves. Four people walk past without looking at it"
       caption="A finished app does not bring its own users"
       bounds={[
         { x: 0, y: 0, z: -3, ...ground, h: 3 },
-        { x: 14, y: 12, z: 0, w: 1, d: 1, h: 58 },
-        { x: 118, y: 14, z: 0, w: 1, d: 1, h: 62 },
+        { x: 20, y: 16, z: 0, w: 1, d: 1, h: 84 },
       ]}
     >
       {(k) => (
@@ -129,21 +114,36 @@ function UnseenAppFigure() {
             k={k}
             items={[
               floor(ground.w, ground.d),
-              {
-                ...block([screen.x, screen.y, 0], [screen.w, screen.d, screen.h], 'accent'),
-                detail: (scene) => (
-                  <g className="shared">
-                    {[row(40, 22, 25), row(40, 14, 17), row(40, 18, 9)].map((corners, i) => (
-                      <path key={i} className="mark" d={scene.face(corners)} />
-                    ))}
-                  </g>
-                ),
-              },
-              ...person({ x: 50, y: 34, facing: 'x', arms: ['up', 'down'] }),
-              ...person({ x: 106, y: 46, facing: 'x', walking: true, hair: 'long' }),
-              ...person({ x: 118, y: 14, facing: 'x', walking: true }),
-              ...person({ x: 130, y: 50, facing: 'x', walking: true, hair: 'curly' }),
-              ...person({ x: 152, y: 18, facing: 'x', walking: true }),
+              standingWindow([10, 12, 0], [66, 64], () => (
+                <>
+                  <Bar x={6} y={6} w={46} />
+                  <Bar x={6} y={13} w={32} />
+                  {['A', 'B', 'C'].map((letter, i) => (
+                    <g key={letter} className={i === 1 ? 'shared' : undefined}>
+                      <path
+                        className={i === 1 ? 'top' : 'well'}
+                        d={`M6 ${21 + i * 11}h54v9h-54z`}
+                      />
+                      <FaceText x={12} y={25.5 + i * 11} size={7}>
+                        {letter}
+                      </FaceText>
+                      <Bar
+                        className={i === 1 ? 'mark' : 'ui'}
+                        x={18}
+                        y={24 + i * 11}
+                        w={24}
+                        h={3}
+                      />
+                      {i === 1 && <Tick x={53} y={25.5 + i * 11} size={3} />}
+                    </g>
+                  ))}
+                </>
+              )),
+              ...person({ x: 94, y: 18, facing: 'y', arms: ['up', 'down'], shirt: 'accent' }),
+              ...person({ x: 62, y: 70, facing: 'x', walking: true, hair: 'long' }),
+              ...person({ x: 96, y: 76, facing: 'x', walking: true, hair: 'curly' }),
+              ...person({ x: 130, y: 66, facing: 'x', walking: true }),
+              ...person({ x: 166, y: 60, facing: 'x', walking: true, hair: 'curly' }),
             ]}
           />
           {titles.map(({ text, at }) => {

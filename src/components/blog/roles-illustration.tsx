@@ -1,49 +1,32 @@
+import { Bar, FaceText, house, On, standingPhone } from '@/components/blog/objects';
 import { line } from '@/components/blog/post-illustration';
-import { block, floor, type Item, person, post, Scene } from '@/components/blog/story-illustration';
-import { Figure, Name, Phone, Plate } from '@/components/blog/universal-illustration';
+import { block, floor, person, post, Scene } from '@/components/blog/story-illustration';
+import { Figure, Name } from '@/components/blog/universal-illustration';
 
 // Figures for the post on product and platform engineers: the blue part is the one that role is
 // looking after.
 
-type PhoneItemProps = { x: number; y: number; z: number; w: number; d: number; lit?: boolean };
-
-/** A phone lying flat, with a reminder at the top of its screen. */
-const phone = ({ x, y, z, w, d, lit }: PhoneItemProps): Item => ({
-  box: { x, y, z, w, d, h: 7 },
-  draw: (k) => {
-    const card = { x: x + 4, y: y + 12, w: w - 8, d: d * 0.26 };
-    const row = (at: number) => k.outline(x + 5, y + d * at, w - 10, d * 0.1, 1.5, z + 4);
-    return (
-      <>
-        <Phone k={k} x={x} y={y} z={z} w={w} d={d} />
-        <g className={lit ? 'shared' : undefined}>
-          <Plate k={k} {...card} z={z + 4} h={3} r={2} />
-          <path
-            className={lit ? 'mark' : 'ui'}
-            d={k.outline(card.x + 3, card.y + card.d / 2 - 1.5, card.w * 0.6, 3, 1.5, z + 7)}
-          />
-        </g>
-        <path className="ui" d={row(0.66) + row(0.82)} />
-      </>
-    );
-  },
-});
-
 // ---- The same request, seen by each role ----
 function TwoReadingsFigure() {
-  const size = { w: 88, d: 88 };
-  const apart = 104;
-  const base = 10;
-  const platform = apart;
-  const grid = [0, 1].flatMap((row) => [0, 1, 2].map((column) => ({ row, column })));
+  const base = { x: 112, y: 0, w: 112, d: 44, h: 20 };
+  const left = { x: 0, y: 70, w: 84, d: 44 };
+  const bell = 'M-5 4c2 -2 1 -9 5 -9s3 7 5 9zM-1.5 5.5h3';
+  /** The reminder: a bell and a line of text. */
+  const reminder = (w: number, y: number, lit: boolean) => (
+    <g className={lit ? 'shared' : undefined} transform={`translate(0 ${y})`}>
+      <path className={lit ? 'top' : 'well'} d={`M4.5 0h${w - 9}v16h${9 - w}z`} />
+      <path className={lit ? 'bright' : 'edges'} d={bell} transform="translate(12 8)" />
+      <Bar className={lit ? 'mark' : 'ui'} x={20} y={6.5} w={w - 28} h={3} />
+    </g>
+  );
 
   return (
     <Figure
-      label="On the left, one person looks at one phone with a blue reminder on it. On the right, six phones with grey reminders all rest on the same blue base"
+      label="On the left, one person looks at one phone with a blue reminder on it. On the right, three phones each show a reminder, and all of them stand on the same blue base, marked Reminders"
       caption="Product looks at this reminder. Platform looks at what every reminder stands on"
       bounds={[
-        { x: 0, y: apart, z: -22, ...size, h: 62 },
-        { x: platform, y: 0, z: -22, ...size, h: 40 },
+        { ...left, z: -20, h: 94 },
+        { ...base, z: -20, h: 22 + 62 },
       ]}
     >
       {(k) => (
@@ -51,30 +34,42 @@ function TwoReadingsFigure() {
           <Scene
             k={k}
             items={[
-              block([0, apart, -3], [size.w, size.d, 3]),
-              ...person({ x: 18, y: apart + 42, facing: 'x', arms: ['out', 'down'] }),
-              phone({ x: 42, y: apart + 10, z: 0, w: 38, d: 68, lit: true }),
-            ]}
-          />
-          <Scene
-            k={k}
-            items={[
-              block([platform, 0, -3], [size.w, size.d, base], 'accent'),
-              ...grid.map(({ row, column }) =>
-                phone({
-                  x: platform + 6 + column * 27,
-                  y: 6 + row * 40,
-                  z: base - 3,
-                  w: 22,
-                  d: 36,
-                }),
+              block([base.x, base.y, 0], [base.w, base.d, base.h], 'accent'),
+              ...[0, 1, 2].map((i) =>
+                standingPhone([base.x + 5 + i * 35, 14, base.h], [32, 54], () => (
+                  <>
+                    {reminder(32, 10, false)}
+                    <Bar x={6} y={32} w={20} />
+                    <Bar x={6} y={40} w={14} />
+                  </>
+                )),
               ),
             ]}
           />
-          <Name k={k} x={size.w} y={apart + size.d}>
+          <On k={k} at={[base.x, base.y + base.d, base.h]}>
+            <FaceText x={base.w / 2} y={base.h / 2} size={11}>
+              Reminders
+            </FaceText>
+          </On>
+          <Scene
+            k={k}
+            items={[
+              block([left.x, left.y, -3], [left.w, left.d, 3]),
+              standingPhone([34, left.y + 10, 0], [42, 70], () => (
+                <>
+                  {reminder(42, 12, true)}
+                  <Bar x={7} y={36} w={26} />
+                  <Bar x={7} y={44} w={18} />
+                  <Bar x={7} y={54} w={28} h={8} />
+                </>
+              )),
+              ...person({ x: 18, y: left.y + 26, facing: 'x', arms: ['out', 'down'] }),
+            ]}
+          />
+          <Name k={k} x={left.w} y={left.y + left.d}>
             Product
           </Name>
-          <Name k={k} x={platform + size.w} y={size.d}>
+          <Name k={k} x={base.x + base.w} y={base.y + base.d}>
             Platform
           </Name>
         </>
@@ -140,23 +135,7 @@ function PlatformRoadFigure() {
           k={k}
           items={[
             floor(ground.w, ground.d),
-            ...houses.map(({ x, w, h }): Item => {
-              const door = x + w / 2;
-              return {
-                ...block([x, 6, 0], [w, 24, h]),
-                detail: (scene) => (
-                  <path
-                    className="ui"
-                    d={scene.face([
-                      [door - 4, 30, 0],
-                      [door + 4, 30, 0],
-                      [door + 4, 30, 13],
-                      [door - 4, 30, 13],
-                    ])}
-                  />
-                ),
-              };
-            }),
+            ...houses.map(({ x, w, h }) => house([x, 6, 0], [w, 24, h])),
             {
               ...block([0, road.y, 0], [ground.w, road.d, road.h], 'accent'),
               detail: (scene) => (
@@ -187,16 +166,16 @@ function AloneFigure() {
   const apart = 108;
   // Five small buildings, each with a base of its own
   const copies = [
-    { x: 4, y: 4, base: 12, h: 18 },
+    { x: 4, y: 4, base: 12, h: 24 },
     { x: 60, y: 4, base: 5, h: 26 },
-    { x: 32, y: 32, base: 16, h: 14 },
+    { x: 32, y: 32, base: 16, h: 22 },
     { x: 4, y: 60, base: 7, h: 22 },
-    { x: 60, y: 60, base: 10, h: 12 },
+    { x: 60, y: 60, base: 10, h: 20 },
   ];
 
   return (
     <Figure
-      label="On the left, five small buildings, each on its own blue base of a different height. On the right, one wide blue base with nothing on it"
+      label="On the left, five small buildings, each on its own blue foundation of a different height. On the right, one wide blue foundation with only the dashed outlines of where buildings would go"
       caption="Five foundations for five features, or one foundation and no features"
       bounds={[
         { x: 0, y: apart, z: -22, ...size, h: 52 },
@@ -211,11 +190,19 @@ function AloneFigure() {
               block([0, apart, -3], [size.w, size.d, 3]),
               ...copies.flatMap(({ x, y, base, h }) => [
                 block([x, apart + y, 0], [28, 28, base], 'accent'),
-                block([x + 4, apart + y + 4, base], [20, 20, h]),
+                house([x + 3, apart + y + 3, base], [22, 22, h]),
               ]),
             ]}
           />
           <Scene k={k} items={[block([apart, 0, -3], [size.w, size.d, 17], 'accent')]} />
+          {/* Where the buildings would go */}
+          <g className="shared">
+            {[6, 52].flatMap((x) =>
+              [6, 52].map((y) => (
+                <path key={`${x}-${y}`} className="guide" d={k.quad(apart + x, y, 34, 34, 14)} />
+              )),
+            )}
+          </g>
           <Name k={k} x={size.w} y={apart + size.d}>
             Only product
           </Name>

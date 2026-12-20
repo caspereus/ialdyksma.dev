@@ -1,12 +1,14 @@
+import { Bar, On } from '@/components/blog/objects';
 import { type Projection } from '@/components/blog/post-illustration';
 import {
   block,
   floor,
+  type Item,
   person,
   type PersonProps,
-  post,
   Scene,
   sheet,
+  type Tint,
 } from '@/components/blog/story-illustration';
 import { Figure, FlatText, Label, Plate } from '@/components/blog/universal-illustration';
 
@@ -91,7 +93,7 @@ function ContextWindowFigure() {
       caption="Only what fits on the desk can be used"
       bounds={[
         { x: 0, y: 0, z: -3, ...ground, h: 3 },
-        { x: 56, y: 22, z: 0, w: 1, d: 1, h: 43 },
+        { x: 52, y: 18, z: 0, w: 1, d: 1, h: 46 },
       ]}
       width={340}
     >
@@ -128,6 +130,20 @@ function ContextWindowFigure() {
   );
 }
 
+/** A book standing up, with a title on its cover. */
+const book = (x: number, y: number, tint?: Tint): Item => ({
+  ...block([x - 8, y - 2.5, 0], [16, 5, 22], tint),
+  detail: (k) => (
+    <On k={k} at={[x - 8, y + 2.5, 22]}>
+      <g className={tint && 'shared'}>
+        <path className="etch" d="M3 0v22" />
+        <Bar className={tint ? 'mark' : 'ui'} x={5.5} y={4} w={8} h={2.5} />
+        <Bar className={tint ? 'mark' : 'ui'} x={5.5} y={8.5} w={5} h={2.5} />
+      </g>
+    </On>
+  ),
+});
+
 // ---- Close together means close in meaning ----
 function MeaningMapFigure() {
   const ground = { w: 156, d: 108 };
@@ -137,16 +153,16 @@ function MeaningMapFigure() {
     { text: 'Recipes', x: 82, y: 42, near: true },
     { text: 'Cakes', x: 22, y: 66, near: true },
     { text: 'Engines', x: 112, y: 78 },
-    { text: 'Cars', x: 80, y: 94 },
+    { text: 'Cars', x: 92, y: 98 },
   ];
 
   return (
     <Figure
-      label="A map laid flat with a grid on it. A blue pin, making bread, stands close to the pins for baking, recipes and cakes, and is joined to them by lines. The pins for engines and cars are far away on the other side"
+      label="A map laid flat with a grid on it. A blue book, marked making bread, stands close to the books on baking, recipes and cakes, and is joined to them by lines. The books on engines and cars are far away on the other side"
       caption="Making bread lands next to baking, even though the words are different"
       bounds={[
         { x: 0, y: 0, z: -3, ...ground, h: 3 },
-        { ...question, z: 0, w: 1, d: 1, h: 32 },
+        { ...question, z: 0, w: 1, d: 1, h: 46 },
       ]}
     >
       {(k) => (
@@ -183,16 +199,16 @@ function MeaningMapFigure() {
                   </>
                 ),
               },
-              ...books.map(({ x, y }) => post([x, y, 0], 3, 14)),
-              post([question.x, question.y, 0], 3.5, 22, 'accent'),
+              ...books.map(({ x, y }) => book(x, y)),
+              book(question.x, question.y, 'accent'),
             ]}
           />
           {books.map(({ text, x, y }) => (
-            <FlatText key={text} k={k} x={x + 6} y={y + 3} z={0}>
+            <FlatText key={text} k={k} x={x + 10} y={y + 3} z={0}>
               {text}
             </FlatText>
           ))}
-          <Above k={k} at={[question.x, question.y, 22]}>
+          <Above k={k} at={[question.x - 8, question.y, 24]}>
             Making bread
           </Above>
         </>
@@ -283,8 +299,8 @@ function RagFigure() {
 function McpFigure() {
   const tile = { w: 48, d: 26 };
   const step = 56;
-  const bar = { x: 0, y: 46, w: 2 * step + tile.w, d: 18 };
-  const far = 84;
+  const bar = { x: 0, y: 49, w: 2 * step + tile.w, d: 18 };
+  const far = 90;
   const rows = [
     { y: 0, names: ['Chat app', 'Editor', 'Agent'] },
     { y: far, names: ['Calendar', 'Files', 'Orders'] },
@@ -296,43 +312,54 @@ function McpFigure() {
       caption="Every app and every tool needs only one connection"
       bounds={[{ x: 0, y: 0, z: 0, w: bar.w, d: far + tile.d, h: 10 }]}
     >
-      {(k) => (
-        <>
-          <path
-            className="edges"
-            d={[0, 1, 2]
-              .map((i) => {
-                const x = i * step + tile.w / 2;
-                return (
-                  k.seg(k.iso(x, tile.d, 0), k.iso(x, bar.y, 0)) +
-                  k.seg(k.iso(x, bar.y + bar.d, 0), k.iso(x, far, 0))
-                );
-              })
-              .join('')}
-          />
-          {rows.map(({ y, names }, row) => (
-            <g key={y}>
-              {names.map((name, i) => (
-                <g key={name}>
-                  <Plate k={k} x={i * step} y={y} z={0} {...tile} h={6} r={4} />
-                  <FlatText k={k} x={i * step + 6} y={y + 16} z={6}>
-                    {name}
-                  </FlatText>
-                </g>
-              ))}
-              {/* The bar goes between the two rows */}
-              {row === 0 && (
-                <g className="shared">
-                  <Plate k={k} {...bar} z={0} h={10} r={5} />
-                  <FlatText k={k} x={bar.w / 2 - 11} y={bar.y + 12.5} z={10}>
-                    MCP
-                  </FlatText>
-                </g>
-              )}
+      {(k) => {
+        /** The same plug on every cable, as with USB-C. */
+        const plugs = (y: number) =>
+          [0, 1, 2].map((i) => (
+            <g key={i} className="shared">
+              <Plate k={k} x={i * step + tile.w / 2 - 6} y={y} z={1} w={12} d={12} h={6} r={2.5} />
             </g>
-          ))}
-        </>
-      )}
+          ));
+        return (
+          <>
+            <path
+              className="edges"
+              d={[0, 1, 2]
+                .map((i) => {
+                  const x = i * step + tile.w / 2;
+                  return (
+                    k.seg(k.iso(x, tile.d, 0), k.iso(x, bar.y, 0)) +
+                    k.seg(k.iso(x, bar.y + bar.d, 0), k.iso(x, far, 0))
+                  );
+                })
+                .join('')}
+            />
+            {plugs(bar.y - 12)}
+            {rows.map(({ y, names }, row) => (
+              <g key={y}>
+                {names.map((name, i) => (
+                  <g key={name}>
+                    <Plate k={k} x={i * step} y={y} z={0} {...tile} h={6} r={4} />
+                    <FlatText k={k} x={i * step + 6} y={y + 16} z={6}>
+                      {name}
+                    </FlatText>
+                  </g>
+                ))}
+                {/* The bar goes between the two rows */}
+                {row === 0 && (
+                  <g className="shared">
+                    <Plate k={k} {...bar} z={0} h={10} r={5} />
+                    <FlatText k={k} x={bar.w / 2 - 11} y={bar.y + 12.5} z={10}>
+                      MCP
+                    </FlatText>
+                  </g>
+                )}
+                {row === 0 && plugs(bar.y + bar.d)}
+              </g>
+            ))}
+          </>
+        );
+      }}
     </Figure>
   );
 }

@@ -35,12 +35,17 @@ function BatchingFigure() {
   const left = { x: 0, y: apart };
   const right = { x: apart, y: 0 };
 
-  const name = (k: Projection, { x, y }: { x: number; y: number }, text: string) => {
+  const name = (k: Projection, { x, y }: { x: number; y: number }, text: string, note: string) => {
     const [px, py] = k.iso(x + SCREEN.w, y + SCREEN.d, 0);
     return (
-      <text x={px} y={py + 22} textAnchor="middle">
-        {text}
-      </text>
+      <>
+        <text x={px} y={py + 22} textAnchor="middle">
+          {text}
+        </text>
+        <text className="note" x={px} y={py + 40} textAnchor="middle">
+          {note}
+        </text>
+      </>
     );
   };
 
@@ -49,8 +54,8 @@ function BatchingFigure() {
       label="Two phones. Eight separate updates are stacked above the first. A single blue update hovers above the second"
       caption="The same ticks, drawn eight times or once"
       bounds={[
-        { ...left, z: -18, ...SCREEN, h: 22 },
-        { ...right, z: -18, ...SCREEN, h: 22 },
+        { ...left, z: -28, ...SCREEN, h: 32 },
+        { ...right, z: -28, ...SCREEN, h: 32 },
         { x: left.x + 4, y: left.y + 9, z: 0, ...SHEET, h: ticks[ticks.length - 1] + 2 },
       ]}
       width={440}
@@ -62,7 +67,7 @@ function BatchingFigure() {
             <Plate key={z} k={k} x={left.x + 4} y={left.y + 9} z={z} {...SHEET} h={1.5} r={3} />
           ))}
           {rows(k, left.x + 4, left.y + 9, ticks[ticks.length - 1] + 1.5, 'ui')}
-          {name(k, left, 'Every tick')}
+          {name(k, left, 'Every tick', '8 redraws')}
 
           <Phone k={k} {...right} z={0} {...SCREEN} />
           <path className="well" d={k.outline(right.x + 4, right.y + 9, SHEET.w, SHEET.d, 3, 4)} />
@@ -71,7 +76,7 @@ function BatchingFigure() {
             <Plate k={k} x={right.x + 4} y={right.y + 9} z={lift} {...SHEET} h={3} r={3} />
             {rows(k, right.x + 4, right.y + 9, lift + 3, 'mark')}
           </g>
-          {name(k, right, 'One batch')}
+          {name(k, right, 'One batch', '1 redraw')}
         </g>
       )}
     </Figure>
@@ -153,8 +158,8 @@ function NormalizingFigure() {
     { raw: '1203948571.2', width: 70, ready: '1.20B' },
   ];
   const lane = { d: 16, step: 24 };
-  const gate = { x: 92, y: 0, w: 22, d: 72, h: 14 };
-  const out = { x: 134, w: 54 };
+  const gate = { x: 88, y: 0, w: 44, d: 72, h: 18 };
+  const out = { x: 146, w: 54 };
   const belt = { x: 0, y: 0, w: out.x + out.w + 6, d: gate.d };
 
   return (
@@ -183,14 +188,10 @@ function NormalizingFigure() {
           })}
           <g className="shared">
             <Plate k={k} {...gate} z={0} r={3} />
-            {lanes.map(({ raw }, i) => (
-              <path
-                key={raw}
-                className="mark"
-                d={k.outline(gate.x + 5, 10.5 + i * lane.step, 12, 3, 1.5, gate.h)}
-              />
-            ))}
           </g>
+          <FlatText k={k} x={gate.x + 6} y={gate.d / 2 + 3} z={gate.h}>
+            Format
+          </FlatText>
           {lanes.map(({ ready }, i) => {
             const y = 4 + i * lane.step;
             return (

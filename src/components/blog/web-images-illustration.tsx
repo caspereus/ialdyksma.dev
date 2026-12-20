@@ -140,49 +140,54 @@ function LazySupportFigure() {
 
 // ---- The same three requests, with the image waiting and not waiting ----
 function PreloadFigure() {
-  const size = { w: 178, d: 60 };
-  const apart = 78;
-  const lane = (i: number) => 5 + i * 18;
+  const size = { w: 182, d: 62 };
+  const apart = 92;
+  const lane = (i: number) => 4 + i * 19;
+  const width = 72;
   const runs = [
-    { title: 'Before', y: 0, image: 104 },
-    { title: 'After', y: apart, image: 72 },
+    { title: 'Before', y: 0, image: 92 },
+    { title: 'After', y: apart, image: 46 },
   ];
 
   return (
     <Figure
-      label="Two request timelines. Before, the image starts only after the script finishes. After, it starts at the same time as the script"
+      label="Two request timelines, with the name of each file on its bar. Before, the image starts only after the script finishes. With preload, it starts at the same time as the script and is ready much sooner"
       caption="With preload, the image starts as soon as the HTML is read"
-      bounds={[{ x: 0, y: 0, z: 0, w: size.w, d: apart + size.d, h: 8 }]}
+      bounds={[{ x: 0, y: 0, z: 0, w: size.w, d: apart + size.d, h: 18 }]}
       width={430}
     >
-      {(k) => (
-        <g transform="translate(46 0)">
-          {runs.map(({ title, y, image }) => {
-            const [tx, ty] = k.iso(0, y + size.d / 2, 0);
-            return (
-              <g key={title}>
-                <Plate k={k} x={0} y={y} z={0} {...size} />
-                {['HTML', 'JS', 'image'].map((text, i) => (
-                  <FlatText key={text} k={k} x={6} y={y + lane(i) + 10} z={4}>
-                    {text}
-                  </FlatText>
-                ))}
-                {[0, 1, 2].map((i) => (
-                  <path key={i} className="ui" d={k.outline(40, y + lane(i), 132, 14, 3, 4)} />
-                ))}
-                <Plate k={k} x={40} y={y + lane(0)} z={4} w={28} d={14} h={4} r={3} />
-                <Plate k={k} x={72} y={y + lane(1)} z={4} w={30} d={14} h={4} r={3} />
-                <g className="shared">
-                  <Plate k={k} x={image} y={y + lane(2)} z={4} w={66} d={14} h={4} r={3} />
-                </g>
-                <text x={tx - 10} y={ty - 6} textAnchor="end">
-                  {title}
-                </text>
+      {(k) =>
+        runs.map(({ title, y, image }) => {
+          const ready = image + width;
+          const [tx, ty] = k.iso(0, y + size.d / 2, 0);
+          return (
+            <g key={title} transform="translate(48 0)">
+              <Plate k={k} x={0} y={y} z={0} {...size} />
+              <path className="guide" d={line(k, [ready, y + 2, 4], [ready, y + size.d - 2, 4])} />
+              <Plate k={k} x={6} y={y + lane(0)} z={4} w={38} d={16} h={4} r={3} />
+              <FlatText k={k} x={11} y={y + lane(0) + 11} z={8}>
+                HTML
+              </FlatText>
+              <Plate k={k} x={46} y={y + lane(1)} z={4} w={44} d={16} h={4} r={3} />
+              <FlatText k={k} x={51} y={y + lane(1) + 11} z={8}>
+                Script
+              </FlatText>
+              <g className="shared">
+                <Plate k={k} x={image} y={y + lane(2)} z={4} w={width} d={16} h={4} r={3} />
               </g>
-            );
-          })}
-        </g>
-      )}
+              <FlatText k={k} x={image + 5} y={y + lane(2) + 11} z={8}>
+                Image
+              </FlatText>
+              <FlatText k={k} x={ready - 30} y={y + lane(0) + 11} z={4}>
+                Ready
+              </FlatText>
+              <text x={tx - 10} y={ty - 6} textAnchor="end">
+                {title}
+              </text>
+            </g>
+          );
+        })
+      }
     </Figure>
   );
 }
