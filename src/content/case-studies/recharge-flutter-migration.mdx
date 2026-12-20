@@ -12,11 +12,11 @@ summary: 'We inherited two native apps that were hard to change and never in ste
 
 [ReCharge](https://www.recharge.id) rents out power banks in Indonesia. You find a station, scan its QR code, take a power bank and return it at another station. The app is how people use the service, so when the app struggles, the business does too.
 
-We had not written that app. The company had bought the code from an outside vendor and reskinned it for Indonesia. It was a fast way to get to market, and for a while that was enough.
+Our team had not written that app. We inherited it, already live and already in people's hands, and for a while keeping it running was enough.
 
-## When the shortcut ran out
+## Documentation we could not read
 
-Then we needed the app to grow. There was little documentation, so every change began with working out what the existing code was doing, and why. Adding a feature was slow, and it was hard to be sure what else it would touch.
+Then we needed the app to grow. The only documentation was in Mandarin, and nobody on the team understood it well enough to rely on it. So every change began with working out what the existing code was doing, and why. Adding a feature was slow, and it was hard to be sure what else it would touch.
 
 There were also two of everything. Android and iOS were separate native codebases, and iOS always lagged behind. A feature could be live on one and still missing on the other, which made our releases inconsistent.
 
@@ -26,7 +26,29 @@ Stability suffered too. The crash-free rate sat at around 90%, which is low for 
 
 ## Choosing to rebuild
 
-We could keep patching code that nobody on the team fully understood, or replace it with something we did. I led the migration to Flutter. One codebase for Android and iOS would remove the gap between them by design, instead of asking two codebases to keep up with each other.
+We could keep patching code that nobody on the team fully understood, or replace it with something we did. We chose to replace it, and I led the migration.
+
+## Why Flutter
+
+Rewriting both apps natively would have given us cleaner code, but still two of everything. The gap between Android and iOS would have been free to open again.
+
+Flutter removed that gap by design. A feature is written once and is ready for both platforms together. Flutter also draws its own interface, so a screen looks and behaves much the same on either phone, and there is one version to fix when something is wrong.
+
+It did not cut us off from the phone either. Where an app needs something only the platform can do, Flutter can call native Android and iOS code. The cost was a new language, Dart, and a full rewrite. We were going to rewrite the app anyway, so it made sense to do it once instead of twice.
+
+### Why not React Native?
+
+React Native was the closest alternative, and it would also have given us one codebase. The difference was in how it reached the screen. At the time, it ran JavaScript and talked to each platform's own components across a bridge. Those components do not always look or behave the same on Android and iOS, and differences between the two were exactly what we wanted to leave behind.
+
+Flutter compiles to native code and draws the same widgets on both. I had also already shipped it once, [inside two native apps at Bahaso](/case-studies/bahaso-flutter-modules), so I knew where the hard parts were.
+
+### Why not Kotlin Multiplatform?
+
+It was still young in 2020, and it was built to share logic, not screens. We would have kept writing the interface twice, and that was half of the problem.
+
+None of this makes Flutter the right answer everywhere. A team with a strong React codebase could fairly choose the other way. We were starting again, and being the same on both platforms mattered most.
+
+## Structure before screens
 
 A rewrite could have left us with the same problem in a new language, so the structure mattered as much as the framework. I built proofs of concept for a modular architecture first, to settle how features would be separated and how code would be shared between them. Those became the patterns the rest of the app followed.
 
@@ -42,4 +64,4 @@ I also mentored three Flutter engineers along the way. The old app had taught us
 
 The full revamp took about a year. Android and iOS now came from the same code, and the crash-free rate rose from about 90% to 99%.
 
-Buying the code had saved time at the start. What it could not give us was an understanding of our own product, and that was the part we had to build ourselves.
+The old app had worked without us understanding it, until we needed to change it. The rebuild gave us one codebase, but also a team that knew how its own product worked.
