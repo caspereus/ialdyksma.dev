@@ -1,0 +1,74 @@
+---
+title: 'Product engineer or platform engineer? I did both at Pintu'
+publishedAt: '2026-12-20'
+topics: 'career'
+language: 'en'
+summary: 'At Pintu I helped build Futures from zero, and I also worked on making the whole app lighter. Same company, same codebase, two very different jobs. Here is what each one asked of me.'
+thumbnail: ''
+new: 'true'
+---
+
+At [Pintu](https://pintu.co.id/), a crypto app from Indonesia, I have done two kinds of work that both go by the name "frontend engineer".
+
+In one, I was part of the team that built Futures, the company's first derivatives product. In the other, I worked on the app underneath every product: its size, its load time, its frame rate, its tooling.
+
+My title did not change between them. Almost everything else did: who I was building for, what a good week looked like, and the ways I could get it wrong.
+
+## Product: the problem behind Futures
+
+Before Futures, Pintu had no derivatives. You could buy a coin and hope it went up. If you thought the price would fall, the most you could do was sell what you had, or stay out.
+
+Futures opens the other direction. You can take a position on a price falling as well as rising, and leverage lets you do it with only part of the money. That was the gap we set out to fill.
+
+Filling it created a harder problem. With 10x leverage, a move of about 10% against you can take everything you put behind the position. When you own a coin, a 10% drop is a bad day. Here it can be the end of the trade.
+
+So the question was never only "how do we let people open a position?" It was **"how do we let people open one and understand what they just did?"**
+
+Take margin, the money you put down. Should each position have its own, so that one bad trade cannot reach the others? Or should one balance stand behind all of them?
+
+<MarginModesFigure />
+
+Futures supports both. But you cannot build that screen, or explain it to anyone, until you know what each choice does to a person's money when the market turns. I had to learn the domain before I could be useful in it.
+
+The same question followed us into every other part: how orders, prices and the portfolio stay in step, what happens when the market moves while you tap, and how to explain any of it to someone who has never traded. I wrote about those in [Building Pintu Futures from zero](/case-studies/pintu-futures).
+
+## Platform: the problem nobody reported
+
+Platform work started from the opposite place. With Futures, something was missing. Here, there was too much.
+
+An app gets heavy through a long list of small, sensible decisions. No user writes in to say you have 16 libraries you could live without. No product team has "look at the total" on its roadmap. So the first job was to go and find the problem, and the second was to prove it was worth solving.
+
+That took a different skill. I ran proofs of concept to learn which changes would pay off before we committed to them. The ones that did were not glamorous, and most of them were deletions. They made the app up to 33% smaller and took 25% off the initial load.
+
+There was no feature to announce at the end. The numbers, and how we got them, are in [Making a trading app lighter](/case-studies/pintu-lighter-app).
+
+At other companies, platform engineering means infrastructure, deployment and internal developer tools. This was the frontend version, but the idea is the same: your work reaches users through other people's work.
+
+## What feels different day to day
+
+**Feedback.** In product work, the feedback is people. They use the thing, or they get confused by it. In platform work, it is a number, and you often have to build the way to measure it first.
+
+**Saying no.** In product work, you say no to features, to keep the screen clear. In platform work, you say no to weight: one more library, one more exception to the rule.
+
+**Being wrong.** A wrong product decision confuses the people using that feature. A wrong platform decision reaches every screen at once, which is why more tests came with the clean-up.
+
+**Getting credit.** A launch has a date, and people remember it. A faster app does not. Write down the number before you start, or nobody will know what changed, including you.
+
+## Where the two meet
+
+They meet on a trading screen, on an ordinary Android phone.
+
+To the product side, that screen is a promise: what it shows about your money is true. To the platform side, it is a budget: so many updates each second, so much work for each one. When the market moves fast, both are tested in the same moment.
+
+Fixing it needs both views. You can [send fewer updates to the screen](/blog/keep-crypto-apps-fast-real-time), but only if you know which numbers a trader can accept a little late and which ones they cannot. The first half is platform knowledge. The second half is product knowledge.
+
+## Which one should you pick?
+
+Look at which problem you keep returning to when nobody asks you to.
+
+- If you keep asking **why a user would want this**, and you enjoy deciding with incomplete information, lean towards product.
+- If you keep asking **why this is slow, or why we do it five times**, and you are happy when your best work is invisible, lean towards platform.
+
+I would not treat it as a permanent choice. If you have only done product work, take one task that has no screen: remove a library, speed up a check. If you have only done platform work, own one small feature all the way to the people who use it.
+
+Product taught me to ask what we should build. Platform taught me to ask what it costs to keep. I want both questions in my head whenever I open the editor.

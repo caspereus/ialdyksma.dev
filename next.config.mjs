@@ -93,7 +93,12 @@ const nextConfig = {
       },
       {
         source: '/blog/my-experience-as-frontend-engineer-in-crypto',
-        destination: '/blog/working-frontend-in-crypto',
+        destination: '/blog/product-engineer-vs-platform-engineer',
+        permanent: true,
+      },
+      {
+        source: '/blog/working-frontend-in-crypto',
+        destination: '/blog/product-engineer-vs-platform-engineer',
         permanent: true,
       },
       {
