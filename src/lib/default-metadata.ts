@@ -48,7 +48,7 @@ export const defaultMetadata: Metadata = {
     siteName: SITE_NAME,
     images: [
       {
-        url: '/assets/images/og.png',
+        url: '/og',
         width: 1200,
         height: 630,
         alt: `${SITE_AUTHOR} (${SITE_HANDLE}), software engineer`,
@@ -61,7 +61,7 @@ export const defaultMetadata: Metadata = {
     description: SITE_DESCRIPTION,
     creator: TWITTER_HANDLE,
     site: TWITTER_HANDLE,
-    images: ['/assets/images/og.png'],
+    images: ['/og'],
   },
   robots: {
     index: true,
