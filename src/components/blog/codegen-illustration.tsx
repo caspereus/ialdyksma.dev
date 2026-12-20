@@ -8,12 +8,12 @@ import {
   type Size,
 } from '@/components/blog/universal-illustration';
 
-// Figures for the Figma codegen case study, in the same style: the dark part is the one the
+// Figures for the Figma codegen case study, in the same style: the blue part is the one the
 // story is about.
 
-/** A fill partway between the surface and the ink, standing in for a brand colour. */
-const tint = (ink: number) => ({
-  fill: `color-mix(in srgb, var(--surface), var(--ink) ${ink}%)`,
+/** A fill partway between a top face and the accent, standing in for a brand colour. */
+const tint = (amount: number) => ({
+  fill: `color-mix(in oklab, var(--top), var(--accent) ${amount}%)`,
   stroke: 'none',
 });
 
@@ -108,7 +108,7 @@ function CodegenFigure() {
 
   return (
     <Figure
-      label="A Figma canvas above a dark codegen layer, above a layer of generated TypeScript"
+      label="A Figma canvas above a blue codegen layer, above a layer of generated TypeScript"
       caption="After: the styling comes out of Figma as code"
       bounds={[{ x: 0, y: 0, z: 0, ...size, h: 2 * gap + 4 }]}
       width={318}
@@ -137,10 +137,7 @@ function CodegenFigure() {
 
           <g className="shared">
             <Plate k={k} x={0} y={0} z={gap} {...size} />
-            <text
-              style={{ fontSize: 15, fill: 'var(--surface)' }}
-              transform={k.onPlane('top', [9, 58, gap + 4])}
-            >
+            <text style={{ fontSize: 15 }} transform={k.onPlane('top', [9, 58, gap + 4])}>
               {'{ codegen }'}
             </text>
           </g>

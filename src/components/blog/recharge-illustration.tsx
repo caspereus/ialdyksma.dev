@@ -9,7 +9,7 @@ import {
   type Size,
 } from '@/components/blog/universal-illustration';
 
-// Figures for the two ReCharge case studies, in the same style: the dark part is the one the
+// Figures for the two ReCharge case studies, in the same style: the blue part is the one the
 // story is about.
 
 // ---- Two release tracks that fall out of step ----
@@ -118,7 +118,7 @@ function ModularAppFigure() {
 
 const MACHINE = { w: 24, d: 20, h: 46 };
 
-/** A vending machine: a screen and a tray on its front. `updated` gives it the new, dark screen. */
+/** A vending machine: a screen and a tray on its front. `updated` gives it the new, blue screen. */
 function Machine({ k, x, y, updated }: Omit<Part, 'z'> & { updated?: boolean }) {
   const front = y + MACHINE.d;
   const onFront = (x0: number, x1: number, z0: number, z1: number) =>

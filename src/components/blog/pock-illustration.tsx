@@ -20,13 +20,12 @@ import {
   Plate,
 } from '@/components/blog/universal-illustration';
 
-// Figures for the Pock case study. They follow one person, in the dark shirt, from a desk full of
-// receipts to the same desk without them. What matters is dark, and the rest is light.
+// Figures for the Pock case study. They follow one person, in the blue shirt, from a desk full of
+// receipts to the same desk without them. What matters is blue, and the rest is grey.
 
-type Cast = Omit<PersonProps, 'colors' | 'hair'>;
+type Cast = Omit<PersonProps, 'shirt' | 'hair'>;
 
-const hero = (props: Cast) =>
-  person({ ...props, hair: 'curly', colors: { shirt: 'ink', hair: 'ink' } });
+const hero = (props: Cast) => person({ ...props, hair: 'curly', shirt: 'accent' });
 
 const ROOM = { w: 124, d: 92 };
 const ME = { x: 62, y: 26 };
@@ -90,7 +89,7 @@ function WhereDidItGoFigure() {
 
   return (
     <Figure
-      label="Someone in a dark shirt stands at their desk, with receipts scattered over the desk and all over the floor. The words above them are: Where did it go?"
+      label="Someone in a blue shirt stands at their desk, with receipts scattered over the desk and all over the floor. The words above them are: Where did it go?"
       caption="The end of the month, before Pock"
       bounds={ROOM_BOUNDS}
       width={440}
@@ -144,7 +143,7 @@ function NoServerFigure() {
 
   return (
     <Figure
-      label="The person in the dark shirt walks along with their phone. A dark cloud floats above them, joined to the phone. They walk towards a server, and nothing joins them to it"
+      label="The person in the blue shirt walks along with their phone. A blue cloud floats above them, joined to the phone. They walk towards a server, and nothing joins them to it"
       caption="Your records go where you go. The server gets nothing."
       bounds={[
         { x: 0, y: 0, z: -3, ...ground, h: 3 },
@@ -159,7 +158,7 @@ function NoServerFigure() {
             items={[
               floor(ground.w, ground.d),
               ...hero({ x: 46, y: 20, facing: 'x', arms: ['down', 'out'], walking: true }),
-              block([56, 11, 19], [1.5, 7, 11], 'ink'),
+              block([56, 11, 19], [1.5, 7, 11], 'accent'),
               {
                 box: { ...server, z: 0 },
                 detail: (scene) =>
@@ -183,12 +182,12 @@ function NoServerFigure() {
           <path
             className="guide"
             d={k.seg(k.iso(57, 14, 31), k.iso(57, 14, cloud.z))}
-            style={{ stroke: 'var(--ink)' }}
+            style={{ stroke: 'var(--accent)' }}
           />
           <g className="shared">
             <Solid faces={k.extrude(cloudOutline(cloud.x, cloud.y), cloud.z, 6)} />
           </g>
-          <FlatText k={k} x={cloud.x - 14} y={cloud.y + 4} z={cloud.z + 6} light>
+          <FlatText k={k} x={cloud.x - 14} y={cloud.y + 4} z={cloud.z + 6}>
             iCloud
           </FlatText>
           <Label
@@ -219,7 +218,7 @@ function MarkedReceiptFigure() {
 
   return (
     <Figure
-      label="The person in the dark shirt stands on a giant receipt, looking at two dark amounts that hover over the lines they match. A third amount, 81.000, floats beside the receipt as a dashed outline, with no line under it"
+      label="The person in the blue shirt stands on a giant receipt, looking at two blue amounts that hover over the lines they match. A third amount, 81.000, floats beside the receipt as a dashed outline, with no line under it"
       caption="The model can suggest a name and a category. The amount has to be on the paper."
       bounds={[
         { x: 0, y: 0, z: 0, ...receipt, h: 4 },
@@ -239,7 +238,7 @@ function MarkedReceiptFigure() {
               <Guides k={k} x={column} y={y} {...tile} from={lift} to={4} />
               <g className="shared">
                 <Plate k={k} x={column} y={y} z={lift} {...tile} r={3} />
-                <FlatText k={k} x={column + 8} y={y + 13} z={lift + 4} light>
+                <FlatText k={k} x={column + 8} y={y + 13} z={lift + 4}>
                   {amount}
                 </FlatText>
               </g>
@@ -268,7 +267,7 @@ function BadDayFigure() {
 
   return (
     <Figure
-      label="The person in the dark shirt lowers a page that can't be read into an open box, to keep it. On the floor beside them is the dashed outline of an empty page that was never started"
+      label="The person in the blue shirt lowers a page that can't be read into an open box, to keep it. On the floor beside them is the dashed outline of an empty page that was never started"
       caption="When a page can't be read, Pock puts it away safely. It doesn't start a new one over the top."
       bounds={[
         { ...box },
@@ -286,13 +285,13 @@ function BadDayFigure() {
               crate(box),
               {
                 box: { ...page, z: 24.5, h: 2 },
-                tint: 'ink',
+                tint: 'accent',
                 detail: (scene) => (
                   <path
                     d="M6 10c8-12 20-4 14 6s-16 8-8-4s26-8 22 4s-20 12-16 0s20-10 22 2s-12 10-18 6"
                     transform={scene.onPlane('top', [page.x, page.y, top])}
                     fill="none"
-                    stroke="var(--surface)"
+                    stroke="var(--accent)"
                     strokeWidth="1.5"
                   />
                 ),
@@ -325,7 +324,7 @@ function ThereItIsFigure() {
 
   return (
     <Figure
-      label="The same desk, with the receipts gone. A dark phone lies on it with a short list on the screen, next to a cup. The words above the person are: There it is"
+      label="The same desk, with the receipts gone. A blue phone lies on it with a short list on the screen, next to a cup. The words above the person are: There it is"
       caption="The same desk, with everything in one place"
       bounds={ROOM_BOUNDS}
       width={440}
@@ -339,7 +338,7 @@ function ThereItIsFigure() {
               ...hero({ ...ME, facing: 'y', arms: ['down', 'out'] }),
               {
                 box: { ...phone, z: DESK.h, h: 1.5 },
-                tint: 'ink',
+                tint: 'accent',
                 detail: (scene) => (
                   <g className="shared">
                     {[3, 7, 11, 15].map((dy, i) => (

@@ -8,61 +8,53 @@ import {
   type PersonProps,
   post,
   Scene,
+  type Tint,
   Tinted,
 } from '@/components/blog/story-illustration';
 import { Figure, Phone, Plate } from '@/components/blog/universal-illustration';
 
-// Figures for the plastic waste case study: the isometric style of the others, with the dyes of
-// Javanese cloth for what the story is about. They follow one person, a bottle and a flower. The
-// pattern is kawung, four petals around a point.
+// Figures for the plastic waste case study, in the same style: the blue part is the one the story is
+// about, here the plastic, the flower and the batik they become. They follow one person. The pattern
+// is kawung, four petals around a point.
 
-const INDIGO = '#34539a';
-const CREAM = '#f4e7c9';
-const SOGA = '#b5692f'; // The brown of batik, from tree bark
-const PLASTIC = '#8fc3d6';
-const LEAF = '#6f9f6b';
-
-const OUTLINE = 'stroke-neutral-400 dark:stroke-neutral-600';
-
-const hero = (props: Omit<PersonProps, 'colors' | 'hair'>) =>
-  person({
-    ...props,
-    hair: 'curly',
-    colors: { shirt: INDIGO, hair: '#3a2c28', skin: '#b97a4e', legs: SOGA },
-  });
+const hero = (props: Omit<PersonProps, 'shirt' | 'hair'>) =>
+  person({ ...props, hair: 'curly', shirt: 'accent' });
 
 const CELL = 44;
 
 /** One repeat of kawung. Before it is printed, only its outline shows. */
 function Kawung({ x, y, printed }: { x: number; y: number; printed: boolean }) {
+  const angles = [45, 135, 225, 315];
+  const petals = angles.map((angle) => (
+    <g key={angle} transform={`rotate(${angle})`}>
+      <ellipse cx="15.5" rx="12.5" ry="7.5" className={printed ? 'top' : 'guide'} />
+      {printed && (
+        <>
+          <circle cx="11.5" r="1.8" fill="var(--edge)" />
+          <circle cx="19" r="1.8" fill="var(--edge)" />
+        </>
+      )}
+    </g>
+  ));
   return (
     <g transform={`translate(${x + CELL / 2} ${y + CELL / 2})`}>
-      {printed && (
-        <rect x={-CELL / 2} y={-CELL / 2} width={CELL + 0.5} height={CELL + 0.5} fill={INDIGO} />
-      )}
-      {[45, 135, 225, 315].map((angle) => (
-        <g key={angle} transform={`rotate(${angle})`}>
-          <ellipse
-            cx="15.5"
-            rx="12.5"
-            ry="7.5"
-            fill={printed ? CREAM : 'none'}
-            className={printed ? undefined : OUTLINE}
-            strokeDasharray={printed ? undefined : '2 3'}
+      {printed ? (
+        <g className="shared">
+          <rect
+            x={-CELL / 2}
+            y={-CELL / 2}
+            width={CELL + 0.5}
+            height={CELL + 0.5}
+            fill="var(--right)"
           />
-          {printed && (
-            <>
-              <circle cx="11.5" r="1.8" fill={SOGA} />
-              <circle cx="19" r="1.8" fill={SOGA} />
-            </>
-          )}
+          {petals}
+          <path
+            d="M0 -20.500l3 3l-3 3l-3-3zM0 14.500l3 3l-3 3l-3-3zM-17.5-3l3 3l-3 3l-3-3zM17.5-3l3 3l-3 3l-3-3z"
+            fill="var(--edge)"
+          />
         </g>
-      ))}
-      {printed && (
-        <path
-          d="M0 -20.500l3 3l-3 3l-3-3zM0 14.500l3 3l-3 3l-3-3zM-17.5-3l3 3l-3 3l-3-3zM17.5-3l3 3l-3 3l-3-3z"
-          fill={SOGA}
-        />
+      ) : (
+        petals
       )}
     </g>
   );
@@ -73,61 +65,59 @@ const petal = 'M0 -8C-19 -22 -17 -50 0 -62C17 -50 19 -22 0 -8Z';
 
 /** The flower as it grows. */
 const Flower = () => (
-  <>
+  <g className="shared">
     {PETALS.map((angle) => (
-      <path key={angle} d={petal} transform={`rotate(${angle})`} fill="#e0685a" />
+      <path key={angle} className="top" d={petal} transform={`rotate(${angle})`} />
     ))}
-    <circle r="13" fill="#f0bd4f" />
-  </>
+    <circle r="13" fill="var(--right)" stroke="var(--edge)" />
+  </g>
 );
 
 /** The same flower as batik. */
 const FlowerMotif = () => (
-  <>
+  <g className="shared">
     {PETALS.map((angle) => (
       <g key={angle} transform={`rotate(${angle})`}>
-        <path d={petal} fill={CREAM} />
-        <path
-          d="M0 -18V-50M-6 -24V-42M6 -24V-42"
-          stroke={SOGA}
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
+        <path className="top" d={petal} />
+        <path className="etch" d="M0 -18V-50M-6 -24V-42M6 -24V-42" />
         {/* Dots between the petals */}
-        <g transform="rotate(30)" fill={CREAM}>
+        <g transform="rotate(30)" fill="var(--edge)">
           <circle cy="-36" r="2.6" />
           <circle cy="-47" r="2.6" />
           <circle cy="-58" r="2.6" />
         </g>
       </g>
     ))}
-    <circle r="12" fill={SOGA} />
+    <circle r="12" fill="var(--edge)" />
     {PETALS.map((angle) => (
-      <circle key={angle} cy="-6.5" r="1.8" fill={CREAM} transform={`rotate(${angle})`} />
+      <circle key={angle} cy="-6.5" r="1.8" fill="var(--top)" transform={`rotate(${angle})`} />
     ))}
-    <circle r="1.8" fill={CREAM} />
-  </>
+    <circle r="1.8" fill="var(--top)" />
+  </g>
 );
 
 type Spot = { x: number; y: number; z: number };
 
 /** A plastic bottle, 16 tall at scale 1. */
 function Bottle({ k, x, y, z, scale = 1 }: Spot & { k: Projection; scale?: number }) {
-  const parts: [radius: number, from: number, h: number, tint: string][] = [
-    [3, 0, 4, PLASTIC],
-    [3, 4, 3, INDIGO],
-    [3, 7, 3, PLASTIC],
-    [2, 10, 2, PLASTIC],
-    [1.1, 12, 2, PLASTIC],
-    [1.5, 14, 2, SOGA],
+  const parts: [radius: number, from: number, h: number][] = [
+    [3, 0, 4],
+    [3, 4, 3],
+    [3, 7, 3],
+    [2, 10, 2],
+    [1.1, 12, 2],
+    [1.5, 14, 2],
   ];
-  return parts.map(([radius, from, h, tint]) => (
-    <Tinted key={from} tint={tint}>
-      <Solid
-        faces={k.cylinder({ x, y, z: z + from * scale, radius: radius * scale, h: h * scale })}
-      />
+  return (
+    <Tinted tint="accent">
+      {parts.map(([radius, from, h]) => (
+        <Solid
+          key={from}
+          faces={k.cylinder({ x, y, z: z + from * scale, radius: radius * scale, h: h * scale })}
+        />
+      ))}
     </Tinted>
-  ));
+  );
 }
 
 const bottle = ({ scale = 1, ...at }: Spot & { scale?: number }): Item => ({
@@ -143,12 +133,12 @@ const bottle = ({ scale = 1, ...at }: Spot & { scale?: number }): Item => ({
 });
 
 /** A folded cloth, with dots along the edge that shows. */
-const folded = ([x, y, z]: [number, number, number], tint: string, dots: string): Item => ({
+const folded = ([x, y, z]: [number, number, number], tint?: Tint): Item => ({
   ...block([x, y, z], [17, 10, 4], tint),
   detail: (k) => (
     <path
       d={[3, 6.7, 10.4, 14.1].map((dx) => k.ring('y', [x + dx, y + 10, z + 2], 0.9)).join('')}
-      fill={dots}
+      fill="var(--accent)"
     />
   ),
 });
@@ -166,7 +156,7 @@ function ThrowAndKeepFigure() {
 
   return (
     <Figure
-      label="Someone throws an empty plastic bottle towards a bin that is already full of bottles. Beyond the bin is a wooden cupboard, with folded batik kept on its shelves"
+      label="Someone throws an empty plastic bottle towards a bin that is already full of bottles. Beyond the bin is a cupboard, with folded batik kept on its shelves"
       caption="One we can't wait to throw away. One we keep for years."
       bounds={[
         { x: 0, y: 0, z: -3, ...ground, h: 3 },
@@ -192,32 +182,32 @@ function ThrowAndKeepFigure() {
                 ),
                 bottle({ x: 98, y: 37, z: 0 }),
                 // The cupboard: a back, two sides, and boards
-                block([shelf.x, shelf.y, 0], [shelf.w, 1.5, shelf.h], SOGA),
+                block([shelf.x, shelf.y, 0], [shelf.w, 1.5, shelf.h]),
                 ...[shelf.x, shelf.x + shelf.w - 2].map((x) =>
-                  block([x, shelf.y + 1.5, 0], [2, shelf.d - 1.5, shelf.h], SOGA),
+                  block([x, shelf.y + 1.5, 0], [2, shelf.d - 1.5, shelf.h]),
                 ),
                 ...[0, 19, 38].map((z) =>
-                  block([shelf.x + 2, shelf.y + 1.5, z], [shelf.w - 4, shelf.d - 1.5, 2], SOGA),
+                  block([shelf.x + 2, shelf.y + 1.5, z], [shelf.w - 4, shelf.d - 1.5, 2]),
                 ),
-                block([shelf.x - 1, shelf.y, shelf.h], [shelf.w + 2, shelf.d + 1, 3], SOGA),
-                folded([120, 13, 2], INDIGO, CREAM),
-                folded([120, 13, 6], CREAM, SOGA),
-                folded([139, 13, 2], CREAM, INDIGO),
-                folded([139, 13, 21], INDIGO, CREAM),
-                folded([139, 13, 25], SOGA, CREAM),
-                folded([120, 13, 21], CREAM, SOGA),
-                folded([120, 13, 40], INDIGO, CREAM),
-                folded([120, 13, 44], CREAM, INDIGO),
-                folded([120, 13, 48], SOGA, CREAM),
+                block([shelf.x - 1, shelf.y, shelf.h], [shelf.w + 2, shelf.d + 1, 3]),
+                folded([120, 13, 2], 'accent'),
+                folded([120, 13, 6]),
+                folded([139, 13, 2]),
+                folded([139, 13, 21], 'accent'),
+                folded([139, 13, 25], 'accent'),
+                folded([120, 13, 21]),
+                folded([120, 13, 40], 'accent'),
+                folded([120, 13, 44]),
+                folded([120, 13, 48], 'accent'),
               ]}
             />
             {arc
               .filter(({ i }) => i !== 3)
               .map(({ i, x, z }) => {
                 const [cx, cy] = k.iso(x, 22, z);
-                return <circle key={i} cx={cx} cy={cy} r="2" fill={SOGA} />;
+                return <circle key={i} cx={cx} cy={cy} r="2" fill="var(--accent)" />;
               })}
-            <g className="story" transform={`rotate(64 ${fx} ${fy})`}>
+            <g transform={`rotate(64 ${fx} ${fy})`}>
               <Bottle k={k} x={flying.x} y={22} z={flying.z - 8} />
             </g>
           </>
@@ -237,7 +227,7 @@ function PlasticToBatikFigure() {
 
   return (
     <Figure
-      label="A large plastic bottle feeds a brown strand to a printer. The printer is halfway through a batik panel: the front is printed in indigo, cream and brown, and the back is still a dashed outline. The person from before is watching"
+      label="A large plastic bottle feeds a blue strand to a printer. The printer is halfway through a batik panel: the front is printed in blue, and the back is still a dashed outline. The person from before is watching"
       caption="Plastic waste, printed as batik. The pattern here is kawung, one of the classics."
       bounds={[
         { ...bed, z: 0, h: 6 },
@@ -274,14 +264,14 @@ function PlasticToBatikFigure() {
                 block([bed.w + 2, tip.y - 3, 0], [6, 6, 40]),
                 block([-8, tip.y - 3, 40], [bed.w + 16, 6, 5]),
                 block([tip.x - 7, tip.y + 3, 18], [14, 10, 30]),
-                post([tip.x, tip.y + 8, 8], 2.5, 10, SOGA),
+                post([tip.x, tip.y + 8, 8], 2.5, 10, 'accent'),
               ]}
             />
             <path
               d={`M${capX} ${capY}C${capX} ${capY - 70} ${headX} ${headY - 90} ${headX} ${headY + 8}`}
               fill="none"
-              stroke={SOGA}
-              strokeWidth="4"
+              stroke="var(--accent)"
+              strokeWidth="3"
             />
           </>
         );
@@ -297,7 +287,7 @@ function TakePhotoFigure() {
 
   return (
     <Figure
-      label="The same person holds up a phone to take a picture of a red flower as tall as they are"
+      label="The same person holds up a phone to take a picture of a blue flower as tall as they are"
       caption="It starts with something you like enough to take a picture of"
       bounds={[
         { x: 0, y: 0, z: -3, ...ground, h: 3 },
@@ -313,10 +303,10 @@ function TakePhotoFigure() {
             items={[
               floor(ground.w, ground.d),
               ...hero({ x: 34, y: 22, facing: 'x', arms: ['out', 'out'] }),
-              block([44, 16.5, 17], [1.5, 11, 19], '#4a4a52'),
-              block([97, 21, 0], [2, 2, 46], LEAF),
-              block([99, 20.5, 14], [12, 3, 2], LEAF),
-              block([85, 20.5, 22], [12, 3, 2], LEAF),
+              block([44, 16.5, 17], [1.5, 11, 19]),
+              block([97, 21, 0], [2, 2, 46]),
+              block([99, 20.5, 14], [12, 3, 2]),
+              block([85, 20.5, 22], [12, 3, 2]),
             ]}
           />
           <path
@@ -354,18 +344,18 @@ function PhotoToBatikFigure() {
         <>
           <Phone k={k} x={0} y={0} z={0} {...phone} />
           <g transform={k.onPlane('top', [6, 10, 4])}>
-            <rect width="38" height="56" rx="2" fill={PLASTIC} />
-            <path d="M0 48q9-5 19 0t19 0v6q0 2-2 2h-34q-2 0-2-2z" fill={LEAF} />
-            <path d="M19 26v24" stroke="#4f7f55" strokeWidth="2" />
+            <rect width="38" height="56" rx="2" fill="var(--left)" />
+            <path d="M0 48q9-5 19 0t19 0v6q0 2-2 2h-34q-2 0-2-2z" fill="var(--fill)" />
+            <path d="M19 26v24" stroke="var(--edge)" strokeWidth="2" />
             <g transform="translate(19 24) scale(0.25)">
               <Flower />
             </g>
-            <rect x="7" y="63" width="24" height="9" rx="4.5" fill={INDIGO} />
+            <rect x="7" y="63" width="24" height="9" rx="4.5" className="lit" />
           </g>
 
           <Scene k={k} items={hero({ x: 71, y: 18, facing: 'y', arms: ['down', 'down'] })} />
           {[58, 66, 74].map((x) => (
-            <path key={x} d={k.ring('z', [x, 46, 0], 1.6)} fill={SOGA} />
+            <path key={x} d={k.ring('z', [x, 46, 0], 1.6)} className="lit" />
           ))}
           <path
             d={k.face([
@@ -373,18 +363,16 @@ function PhotoToBatikFigure() {
               [88, 46, 0],
               [80, 51, 0],
             ])}
-            fill={SOGA}
+            className="lit"
           />
 
-          <g className="story">
-            <Tinted tint={INDIGO}>
-              <Solid faces={k.slab({ ...tile, z: 0, h: 6 })} />
-            </Tinted>
-          </g>
-          <g transform={k.onPlane('top', [tile.x, tile.y, 6])}>
+          <Tinted tint="accent">
+            <Solid faces={k.slab({ ...tile, z: 0, h: 6 })} />
+          </Tinted>
+          <g className="shared" transform={k.onPlane('top', [tile.x, tile.y, 6])}>
             {/* A row of teeth along two sides, as at the ends of a sarong */}
             {Array.from({ length: 11 }, (_, i) => (
-              <path key={i} d={`M${i * 8} 0h8l-4 9zM${i * 8} 88h8l-4-9z`} fill={SOGA} />
+              <path key={i} d={`M${i * 8} 0h8l-4 9zM${i * 8} 88h8l-4-9z`} fill="var(--right)" />
             ))}
             <g transform="translate(44 44) scale(0.5)">
               <FlowerMotif />
@@ -420,7 +408,7 @@ function HoldItUpFigure() {
             ...hero({ x: 68, y: 20, z: 10, facing: 'y', arms: ['out', 'out'] }),
             {
               box: cloth,
-              tint: INDIGO,
+              tint: 'accent',
               detail: (scene) => (
                 <g
                   transform={`${scene.onPlane('left', [cloth.x, cloth.y + cloth.d, cloth.z + cloth.h])} scale(${cell / CELL})`}

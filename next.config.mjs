@@ -6,9 +6,10 @@ const isDev = process.env.NODE_ENV === 'development';
 
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://va.vercel-scripts.com`,
+  // Vercel's analytics scripts come from this domain in production, and from theirs only in dev
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ''}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: https://res.cloudinary.com https://cdn-images-1.medium.com",
+  "img-src 'self' data: https://res.cloudinary.com/dq41ipmyc/",
   "font-src 'self'",
   `connect-src 'self'${isDev ? ' ws:' : ''} https://vitals.vercel-insights.com`,
   "object-src 'none'",
@@ -52,6 +53,16 @@ const nextConfig = {
         permanent: false,
       },
       {
+        source: '/book-notes/:slug*',
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/bucket-list',
+        destination: '/',
+        permanent: false,
+      },
+      {
         source: '/rate-card',
         destination: '/',
         permanent: false,
@@ -73,27 +84,32 @@ const nextConfig = {
       },
       {
         source: '/blog',
-        destination: '/#writing',
+        destination: '/writing',
         permanent: true,
       },
       {
         source: '/blog/why-i-built-jobmetry',
-        destination: '/#writing',
+        destination: '/writing',
         permanent: false,
       },
       {
         source: '/blog/why-ask-to-ask',
-        destination: '/#writing',
+        destination: '/writing',
         permanent: false,
       },
       {
         source: '/blog/dont-ask-to-ask-just-ask',
-        destination: '/#writing',
+        destination: '/writing',
         permanent: false,
       },
       {
         source: '/blog/my-experience-as-frontend-engineer-in-crypto',
-        destination: '/blog/working-frontend-in-crypto',
+        destination: '/blog/product-engineer-vs-platform-engineer',
+        permanent: true,
+      },
+      {
+        source: '/blog/working-frontend-in-crypto',
+        destination: '/blog/product-engineer-vs-platform-engineer',
         permanent: true,
       },
       {
@@ -104,7 +120,7 @@ const nextConfig = {
       {
         source: '/blog/what-ive-learned-about-under-vs-over-engineering',
         // The post it moved to has since been removed
-        destination: '/#writing',
+        destination: '/writing',
         permanent: false,
       },
       {
@@ -126,16 +142,12 @@ const nextConfig = {
   },
   poweredByHeader: false,
   images: {
-    // Only hosts the posts use, so the image optimizer can't be used as an open proxy
+    // Only this site's Cloudinary account, so the image optimizer can't be used as an open proxy
     remotePatterns: [
       {
         protocol: 'https',
         hostname: 'res.cloudinary.com',
         pathname: '/dq41ipmyc/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'cdn-images-1.medium.com',
       },
     ],
   },

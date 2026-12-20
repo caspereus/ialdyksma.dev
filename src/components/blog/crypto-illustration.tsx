@@ -8,7 +8,7 @@ import {
   Plate,
 } from '@/components/blog/universal-illustration';
 
-// Figures for the post on real-time crypto apps. As in the case studies, the dark part is the one
+// Figures for the post on real-time crypto apps. As in the case studies, the blue part is the one
 // the story is about.
 
 const SCREEN = { w: 50, d: 84 };
@@ -46,7 +46,7 @@ function BatchingFigure() {
 
   return (
     <Figure
-      label="Two phones. Eight separate updates are stacked above the first. A single dark update hovers above the second"
+      label="Two phones. Eight separate updates are stacked above the first. A single blue update hovers above the second"
       caption="The same ticks, drawn eight times or once"
       bounds={[
         { ...left, z: -18, ...SCREEN, h: 22 },
@@ -105,7 +105,7 @@ function FilteringFigure() {
           {columns.map((x, i) => (
             <g key={x} className="shared">
               <Plate k={k} x={x} y={near} z={4} {...field} h={4} r={3} />
-              <FlatText k={k} x={x + 4} y={near + 11} z={8} light>
+              <FlatText k={k} x={x + 4} y={near + 11} z={8}>
                 {kept[i]}
               </FlatText>
             </g>
@@ -130,7 +130,7 @@ function FilteringFigure() {
           {columns.map((x, i) => (
             <g key={x} className="shared">
               <Plate k={k} x={x} y={near} z={2 * gap + 4} {...field} h={4} r={3} />
-              <FlatText k={k} x={x + 4} y={near + 11} z={2 * gap + 8} light>
+              <FlatText k={k} x={x + 4} y={near + 11} z={2 * gap + 8}>
                 {kept[i]}
               </FlatText>
             </g>
@@ -159,7 +159,7 @@ function NormalizingFigure() {
 
   return (
     <Figure
-      label="Three raw numbers of uneven length pass through a dark formatting gate and come out as short, even, formatted values"
+      label="Three raw numbers of uneven length pass through a blue formatting gate and come out as short, even, formatted values"
       caption="Raw numbers are formatted once, before any component renders them"
       bounds={[{ ...belt, z: -4, h: 4 + gate.h }]}
     >

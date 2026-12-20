@@ -1,0 +1,248 @@
+---
+title: 'Engineers should own testing too. How far can e2e take us?'
+publishedAt: '2026-12-20'
+topics: 'engineering'
+language: 'en'
+summary: 'I think engineers should own the whole lifecycle, from planning to testing. e2e is an open source framework that makes the last part cheaper. Here is what it can replace today, what it cannot, and four uses beyond regression tests.'
+thumbnail: ''
+new: 'true'
+---
+
+I think an engineer should be able to take a piece of software through its whole life: plan it, build it, test it and release it.
+
+Most of us are comfortable with the first two. Testing is where we tend to hand it over. We write some unit tests, say "ready for QA", and move on to the next ticket.
+
+<LifecycleFigure />
+
+That handover is getting harder to defend. Coding agents made writing code faster, but somebody still has to know whether it works. If that somebody is always another person in another queue, the queue is now the slowest part of the job.
+
+So I looked at [e2e](https://e2e.com), a new testing framework that goes after this problem, with one question: how much of our existing test automation could it replace?
+
+This is based on its documentation and its own comparison pages, not on running a large suite in production. I will point out where the numbers come from the vendor.
+
+## Why we hand testing over
+
+I do not think engineers avoid end-to-end tests because they do not care. The tests are expensive to own.
+
+You write one by listing every click. Then someone renames a button or adds a step, and the test fails while the feature still works. After enough of those, people stop trusting red.
+
+On top of that, web and mobile often mean two tools, two languages and two suites for the same flow.
+
+## What e2e does differently
+
+e2e is open source under the Apache 2.0 licence. Tests are TypeScript or JavaScript files in your repo. The same API covers browsers, iOS and Android, with Playwright driving the browser underneath.
+
+The main idea is that one test can mix two kinds of steps:
+
+```ts
+import { test, expect } from 'e2e';
+
+test('a discount lowers the total', async ({ app, agent, screen }) => {
+  await app.open('/checkout');
+
+  // A goal: the agent works out the clicks
+  await agent.act('apply the discount code SUMMER');
+
+  // An exact check: no model involved
+  await expect(screen.getByRole('status')).toHaveText('10% off');
+});
+```
+
+The goal says what a user wants. The check says what must be true. If the "Apply" button becomes "Redeem", the goal still makes sense. If the discount stops working, the check still fails.
+
+You can also write every step with exact locators. Those tests never call a model and need no API key.
+
+### It does not pay for the model every time
+
+When a goal passes and a later check confirms it, e2e [records the actions](https://e2e.com/docs/cache). The next run replays them without calling a model. If the screen has changed and the recording no longer fits, the agent takes over from there.
+
+This is what makes the idea practical. An agent that rethinks an unchanged login screen on every run would be slow and costly.
+
+There is one detail to remember: only `agent.act` is replayed. Checks judged by the model, such as `agent.assert`, call it every time.
+
+## How far can it replace what we have?
+
+Here is my reading, tool by tool.
+
+<Table
+  data={{
+    headers: ['Today', 'Could e2e replace it?', 'What holds it back'],
+    rows: [
+      [
+        'Playwright, Cypress',
+        'For user flows, mostly yes',
+        'No component tests, no interactive trace viewer, no replay of recorded network traffic',
+      ],
+      [
+        'Maestro',
+        'For most flows, yes',
+        'No desktop studio, and YAML is easier to read for people who do not write code',
+      ],
+      [
+        'Detox',
+        'Partly',
+        'It tests from outside, so it cannot mock modules or wait for React Native to be idle',
+      ],
+      ['Unit and component tests', 'No', 'A different job. Keep them'],
+      ['Manual testing', 'The repeated part', 'Judgement about whether something feels right'],
+    ],
+  }}
+/>
+
+The missing pieces come from e2e's own [comparison](https://e2e.com/compare) and [migration](https://e2e.com/docs/migrate) pages. I like that they publish the list, and that their advice is to leave a test in the old tool when there is no workaround.
+
+The strongest case is a product with **both web and mobile**. One API for both is something Playwright does not offer, because it does not drive native apps.
+
+The weakest case is a team with **a stable Playwright suite on web only**. If your tests rarely break, switching buys you little. Playwright also has agents that help write and repair tests, and the run itself stays deterministic.
+
+## Four uses beyond regression tests
+
+Replacing old scripts is the obvious use. I think these four are more interesting, because they cover work that often has no owner at all.
+
+### Exploratory testing
+
+A normal test only checks what you thought of. [`e2e explore`](https://e2e.com/docs/explore) takes a goal and no test file. The agent uses the app, tries things, and reports what looks wrong with steps to reproduce it.
+
+<ExploreFigure />
+
+```bash
+npx e2e explore 'Explore checkout like a first-time buyer and report anything off'
+```
+
+The version I would use most looks only at what a branch changed:
+
+```bash
+npx e2e explore --changed-since origin/main
+```
+
+Run it before you ask for a review. By default it stops after 8 steps or 10 minutes, so a quiet result means "nothing found in that time", not "no bugs". Treat the findings as review notes, not as a gate.
+
+### Bug bash
+
+A bug bash usually means getting everyone in a room for an hour to break the app. Here, a coding agent runs it. You ask for something like this:
+
+```text
+Bug bash the checkout and account settings on this branch.
+```
+
+It splits the app into areas and sends several explorers out at once, each with a different attitude: a first-time user, someone typing strange input, someone who reloads at the wrong moment.
+
+<BugBashFigure />
+
+The part I like comes after. The agent writes a test for each finding, and **only calls it a bug if that test fails**. That filters out a lot of noise. Once the bug is fixed, the same test stays as a regression test.
+
+I would still keep the human version before a big launch. People notice when something is confusing, even if nothing is broken.
+
+### Bug triage, from report to evidence
+
+This is where owning the whole lifecycle becomes very concrete. A bug report arrives, and a coding agent connected to the app through e2e can take it most of the way:
+
+1. **Reproduce it.** Follow the steps in the running app, not guess from the code.
+2. **Prove it.** Write a test that fails because of the bug.
+3. **Propose a solution.** Explain the cause and the options before changing anything.
+4. **Fix it.** Change the code until that same test passes.
+5. **Send the evidence.** Open a pull request with the failing run, the passing run and a video.
+
+The instruction can be short:
+
+```text
+Reproduce this bug in the app with e2e and record a video.
+Write a test that fails because of it. Then stop and tell me
+the cause and how you would fix it. After I agree, fix it,
+run the test again, and open a pull request with both results.
+```
+
+A failed run leaves a [trace page](https://e2e.com/docs/debugging) with every step, the app's errors and the screen at that moment. There is also a [GitHub reporter](https://e2e.com/docs/github) that posts results on the pull request. So the team does not get "fixed, please check". They get the bug, the proof and the fix in one place.
+
+<EvidenceFigure />
+
+Notice the stop in the middle. The agent does the legwork, and an engineer still decides whether it is the right fix. Check the video before you share it too, because it is not masked and may show private data.
+
+### Performance testing with Flashlight
+
+[Flashlight](https://docs.flashlight.dev) measures how an Android app performs and gives it a score. Its problem is the same as any performance tool's: if you use the app a little differently each time, the numbers move for the wrong reason.
+
+<FixedStepsFigure />
+
+So it needs **fixed steps**, and that is something e2e can provide. Flashlight accepts any test command, runs it 10 times by default and averages the results:
+
+```bash
+flashlight test \
+  --bundleId com.example.app \
+  --testCommand "npx e2e run tests/feed.e2e.ts --target android --retries 0" \
+  --duration 30000 \
+  --resultsFilePath results.json
+```
+
+Here the test should use exact locators only:
+
+```ts
+import { test, expect } from 'e2e';
+
+test('scroll the feed to the last card', async ({ app, screen }) => {
+  await app.open();
+  await screen.getByRole('button', 'Feed').tap();
+
+  const lastCard = screen.getByTestId('feed-card-50');
+  await screen.scrollUntilVisible(lastCard);
+  await expect(lastCard).toBeVisible();
+});
+```
+
+No `agent.act` this time. An agent may take another path or pause to think, and then you are measuring the agent and not your app. Let an agent help you write the test, then keep it out of the run.
+
+A few things to know before you try it:
+
+- I put this pairing together from both tools' documentation. Neither one documents the other, so try it on one screen first.
+- Flashlight is for Android. iOS support is still listed as in the works.
+- Use a real phone. An emulator will not show you real performance.
+- Make the duration long enough to cover the whole flow, including the time e2e takes to start. For the same reason, do not read the test's total runtime as your app's speed.
+
+Compare the same flow on the same phone before and after a change. That tells you more than one score on its own.
+
+## What I would not trust it with yet
+
+**An agent as the only judge.** e2e runs a [public benchmark](https://e2e.com/bench) of models on browser tests, some with planted bugs. On 20 December 2026, the top entry caught 95% of the bugs. That is the vendor's own pilot, and still one bug in twenty missed by the best result on the board. Many cheaper models did far worse. For anything involving money or permissions, end with an exact check.
+
+**A release gate with surprises in it.** By default, a recording that no longer matches hands over to the live agent, even in CI. For a gate, commit the recordings and run:
+
+```bash
+npx e2e run --strict-cache
+```
+
+Now a stale recording fails the run. It is not a complete lock, though. A step that was never recorded, or that cannot be replayed safely, still calls the model.
+
+**Real customer data.** The model sees what is on the screen. e2e can keep registered secrets such as passwords out of the prompt, but use test accounts, and check which model provider your company allows.
+
+**Standing still.** The repository was created in July 2026, and the version I looked at is 0.26.1. Expect changes. Your tests are plain files in your repo, but the goals only run in e2e.
+
+## How I would adopt it
+
+I would not start with a migration. I would start with one flow.
+
+1. **Pick the flow that hurts most.** Something important that changes often, such as onboarding or checkout.
+2. **Write it next to the old test.** Use goals for the parts that keep moving and exact checks for the result.
+3. **Break the app on purpose.** Put in a wrong total and see whether the test fails. A test that has never failed has not proved anything.
+4. **Run both for a few weeks.** Count false failures, missed bugs and model cost. Those numbers are worth more than any comparison page, or this post.
+5. **Move one test at a time.** Delete the old one only when you trust the new one.
+
+New flows can start in e2e. Stable old ones can stay where they are for years.
+
+## Owning it is the point
+
+A tool does not make anyone own quality. You can generate fifty tests with an agent and still not know what should happen when a payment fails halfway.
+
+That answer comes from planning. If you decided what "done" means before you wrote the code, the test is mostly that decision written down:
+
+- **Plan:** what should the user be able to do, and what must never happen?
+- **Build:** make it work.
+- **Test:** turn those two answers into goals and checks.
+- **Release:** let the checks decide, then watch what real people do.
+
+This is why I care about engineers owning all of it. The person who planned the feature knows which failure matters. Every handover loses some of that.
+
+It does not make QA people unnecessary. Good testers think of things the builder is too close to see. I would rather have them chasing the strange cases an agent misses and shaping what we test than clicking through the same checkout before every release.
+
+So, how far can e2e go? Far enough to take over many of the user flows we test by script or by hand today. Not far enough to replace every tool, and nowhere near replacing the thinking.
+
+Pick one flow you shipped recently and ask who would notice if it broke tonight. If the answer is "QA, next week", start there.

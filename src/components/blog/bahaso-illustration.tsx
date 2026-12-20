@@ -9,7 +9,7 @@ import {
   Plate,
 } from '@/components/blog/universal-illustration';
 
-// Figures for the Bahaso case study, in the same style: the dark part is the one the story is
+// Figures for the Bahaso case study, in the same style: the blue part is the one the story is
 // about.
 
 // ---- The same two modules, placed into each native app ----
@@ -29,7 +29,7 @@ function FlutterModulesFigure() {
 
   return (
     <Figure
-      label="An Android phone and an iPhone, each with two open slots. The same two dark modules, Talk and Quiz, are lowered into both"
+      label="An Android phone and an iPhone, each with two open slots. The same two blue modules, Talk and Quiz, are lowered into both"
       caption="Talk and Quiz are written once, and both native apps receive them"
       bounds={apps.flatMap(({ x, y }) => [
         { x, y, z: -20, ...size, h: 24 },
@@ -55,7 +55,7 @@ function FlutterModulesFigure() {
               {slots.map(({ text, at }) => (
                 <g key={text} className="shared">
                   <Plate k={k} x={x + 6} y={y + at} z={lift} {...part} h={4} r={3} />
-                  <FlatText k={k} x={x + 14} y={y + at + 13} z={lift + 4} light>
+                  <FlatText k={k} x={x + 14} y={y + at + 13} z={lift + 4}>
                     {text}
                   </FlatText>
                 </g>
@@ -107,7 +107,7 @@ function HostAppFigure() {
             {tiles.map(({ text, x }) => (
               <g key={text} className="shared">
                 <Plate k={k} x={x} y={40} z={gap + 4} {...tile} h={4} r={3} />
-                <FlatText k={k} x={x + 10} y={53} z={gap + 8} light>
+                <FlatText k={k} x={x + 10} y={53} z={gap + 8}>
                   {text}
                 </FlatText>
               </g>

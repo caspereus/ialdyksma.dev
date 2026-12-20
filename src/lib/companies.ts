@@ -7,7 +7,7 @@ export const COMPANIES = [
   {
     name: 'Pintu',
     period: '2023–now',
-    about: 'A crypto app. I was in charge of Futures.',
+    about: 'A crypto app. I helped build Futures.',
   },
   {
     name: 'Ruangguru',

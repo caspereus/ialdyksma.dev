@@ -4,23 +4,28 @@ import Link from 'next/link';
 import React from 'react';
 
 import { AI_TERMS_FIGURES } from '@/components/blog/ai-terms-illustration';
+import { ARIVA_FIGURES } from '@/components/blog/ariva-illustration';
 import { BAHASO_FIGURES } from '@/components/blog/bahaso-illustration';
+import { BatchingDemo } from '@/components/blog/batching-demo';
 import { BATIK_FIGURES } from '@/components/blog/batik-illustration';
 import { CodeBlock, InlineCode } from '@/components/blog/code-block';
 import { CODE_PUSH_FIGURES } from '@/components/blog/code-push-illustration';
 import { CODEGEN_FIGURES } from '@/components/blog/codegen-illustration';
 import { CRYPTO_FIGURES } from '@/components/blog/crypto-illustration';
+import { FUTURES_FIGURES } from '@/components/blog/futures-illustration';
+import { LIFECYCLE_FIGURES } from '@/components/blog/lifecycle-illustration';
 import { PINTU_FIGURES } from '@/components/blog/pintu-illustration';
 import { POCK_FIGURES } from '@/components/blog/pock-illustration';
 import { POST_FIGURES } from '@/components/blog/post-illustration';
 import { RECHARGE_FIGURES } from '@/components/blog/recharge-illustration';
+import { ROLES_FIGURES } from '@/components/blog/roles-illustration';
 import { UNIVERSAL_FIGURES } from '@/components/blog/universal-illustration';
 import { WEB_IMAGE_FIGURES } from '@/components/blog/web-images-illustration';
 import CloudinaryImage from '@/components/cloudinary-image';
 import { getTocHeadings, slugifyHeading, TOC_MAX_LEVEL, TOC_MIN_LEVEL } from '@/lib/headings';
 import { cn } from '@/lib/utils';
 
-const OPTIMIZED_IMAGE_HOSTS = ['res.cloudinary.com', 'cdn-images-1.medium.com'];
+const OPTIMIZED_IMAGE_HOSTS = ['res.cloudinary.com'];
 
 function isOptimizedImageSrc(src: string | undefined): boolean {
   if (!src || !src.startsWith('https://')) return false;
@@ -230,6 +235,7 @@ function createMdxComponents(content: string) {
     pre: Pre,
     Table,
     CloudinaryImage: CloudinaryImageWrapper,
+    BatchingDemo,
     ...POST_FIGURES,
     ...CRYPTO_FIGURES,
     ...UNIVERSAL_FIGURES,
@@ -239,9 +245,13 @@ function createMdxComponents(content: string) {
     ...BAHASO_FIGURES,
     ...CODE_PUSH_FIGURES,
     ...PINTU_FIGURES,
+    ...FUTURES_FIGURES,
     ...POCK_FIGURES,
     ...BATIK_FIGURES,
     ...AI_TERMS_FIGURES,
+    ...ARIVA_FIGURES,
+    ...ROLES_FIGURES,
+    ...LIFECYCLE_FIGURES,
   };
 }
 

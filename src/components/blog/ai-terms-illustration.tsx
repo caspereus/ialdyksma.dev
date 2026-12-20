@@ -10,11 +10,11 @@ import {
 } from '@/components/blog/story-illustration';
 import { Figure, FlatText, Label, Plate } from '@/components/blog/universal-illustration';
 
-// Figures for the beginner guide to AI terms. The person in the dark shirt is the new colleague at
-// the bookshop, who stands for the model. The dark part is the idea that the section explains.
+// Figures for the beginner guide to AI terms. The person in the blue shirt is the new colleague at
+// the bookshop, who stands for the model. The blue part is the idea that the section explains.
 
-const colleague = (props: Omit<PersonProps, 'colors' | 'hair'>) =>
-  person({ ...props, hair: 'curly', colors: { shirt: 'ink', hair: 'ink' } });
+const colleague = (props: Omit<PersonProps, 'shirt' | 'hair'>) =>
+  person({ ...props, hair: 'curly', shirt: 'accent' });
 
 type AboveProps = { k: Projection; at: [number, number, number]; children: string };
 
@@ -46,7 +46,7 @@ function NextWordFigure() {
 
   return (
     <Figure
-      label="Five tiles spell The cat sat on the. After them stand three blocks, one for each guess. Mat is the tallest and dark, sofa is half as tall, and moon is almost flat"
+      label="Five tiles spell The cat sat on the. After them stand three blocks, one for each guess. Mat is the tallest and blue, sofa is half as tall, and moon is almost flat"
       caption="The taller the block, the more likely the word (an illustration, not real numbers)"
       bounds={[
         { x: 0, y: 0, z: 0, w: 130, d: 18, h: 4 },
@@ -66,9 +66,9 @@ function NextWordFigure() {
           <Scene
             k={k}
             items={guesses.map(({ text, y, h }, i) => ({
-              ...block([150, y, 0], [36, 18, h], i === 0 ? 'ink' : undefined),
+              ...block([150, y, 0], [36, 18, h], i === 0 ? 'accent' : undefined),
               detail: (scene) => (
-                <FlatText k={scene} x={156} y={y + 12} z={h} light={i === 0}>
+                <FlatText k={scene} x={156} y={y + 12} z={h}>
                   {text}
                 </FlatText>
               ),
@@ -87,7 +87,7 @@ function ContextWindowFigure() {
 
   return (
     <Figure
-      label="The colleague stands at a desk covered with four dark sheets of paper. Other sheets are on the floor around it, out of reach"
+      label="The colleague stands at a desk covered with four blue sheets of paper. Other sheets are on the floor around it, out of reach"
       caption="Only what fits on the desk can be used"
       bounds={[
         { x: 0, y: 0, z: -3, ...ground, h: 3 },
@@ -105,10 +105,10 @@ function ContextWindowFigure() {
               block([desk.x + 1, desk.y + 1, 0], [3, desk.d - 2, desk.h - 3]),
               block([desk.x + desk.w - 4, desk.y + 1, 0], [3, desk.d - 2, desk.h - 3]),
               ...colleague({ x: 56, y: 22, facing: 'y', arms: ['out', 'out'] }),
-              sheet({ x: 30, y: 48, z: desk.h, turn: 4, tint: 'ink' }),
-              sheet({ x: 47, y: 49, z: desk.h, turn: -5, tint: 'ink' }),
-              sheet({ x: 64, y: 48, z: desk.h, turn: 3, tint: 'ink' }),
-              sheet({ x: 81, y: 49, z: desk.h, turn: -4, tint: 'ink' }),
+              sheet({ x: 30, y: 48, z: desk.h, turn: 4, tint: 'accent' }),
+              sheet({ x: 47, y: 49, z: desk.h, turn: -5, tint: 'accent' }),
+              sheet({ x: 64, y: 48, z: desk.h, turn: 3, tint: 'accent' }),
+              sheet({ x: 81, y: 49, z: desk.h, turn: -4, tint: 'accent' }),
               sheet({ x: 22, y: 76, turn: 22 }),
               sheet({ x: 50, y: 78, turn: -16, rows: 3 }),
               sheet({ x: 78, y: 76, turn: 30 }),
@@ -142,7 +142,7 @@ function MeaningMapFigure() {
 
   return (
     <Figure
-      label="A map laid flat with a grid on it. A dark pin, making bread, stands close to the pins for baking, recipes and cakes, and is joined to them by lines. The pins for engines and cars are far away on the other side"
+      label="A map laid flat with a grid on it. A blue pin, making bread, stands close to the pins for baking, recipes and cakes, and is joined to them by lines. The pins for engines and cars are far away on the other side"
       caption="Making bread lands next to baking, even though the words are different"
       bounds={[
         { x: 0, y: 0, z: -3, ...ground, h: 3 },
@@ -172,7 +172,7 @@ function MeaningMapFigure() {
                     />
                     <path
                       className="guide"
-                      style={{ stroke: 'var(--ink)' }}
+                      style={{ stroke: 'var(--accent)' }}
                       d={books
                         .filter(({ near }) => near)
                         .map(({ x, y }) =>
@@ -184,7 +184,7 @@ function MeaningMapFigure() {
                 ),
               },
               ...books.map(({ x, y }) => post([x, y, 0], 3, 14)),
-              post([question.x, question.y, 0], 3.5, 22, 'ink'),
+              post([question.x, question.y, 0], 3.5, 22, 'accent'),
             ]}
           />
           {books.map(({ text, x, y }) => (
@@ -210,7 +210,7 @@ function RagFigure() {
 
   return (
     <Figure
-      label="Three steps from left to right. A filing cabinet with one drawer open, marked Find. The colleague carrying a dark page, marked Bring. A desk with the question on it, marked Answer"
+      label="Three steps from left to right. A filing cabinet with one drawer open, marked Find. The colleague carrying a blue page, marked Bring. A desk with the question on it, marked Answer"
       caption="Find the right page, bring it to the desk, then answer"
       bounds={[
         { x: 0, y: 0, z: -3, ...ground, h: 3 },
@@ -251,7 +251,7 @@ function RagFigure() {
                 ...block([cabinet.x + 6, front + 2, 29], [18, 1.5, 3]),
               },
               ...colleague({ x: 68, y: 22, facing: 'x', arms: ['out', 'out'], walking: true }),
-              block([71, 14, 24.5], [14, 16, 1], 'ink'),
+              block([71, 14, 24.5], [14, 16, 1], 'accent'),
               block([desk.x, desk.y, desk.h - 3], [desk.w, desk.d, 3]),
               block([desk.x + 1, desk.y + 1, 0], [3, desk.d - 2, desk.h - 3]),
               block([desk.x + desk.w - 4, desk.y + 1, 0], [3, desk.d - 2, desk.h - 3]),
@@ -292,7 +292,7 @@ function McpFigure() {
 
   return (
     <Figure
-      label="Three AI apps in a row: a chat app, an editor and an agent. Three tools in another row: a calendar, files and orders. Between them is one long dark bar named MCP, and everything connects to it"
+      label="Three AI apps in a row: a chat app, an editor and an agent. Three tools in another row: a calendar, files and orders. Between them is one long blue bar named MCP, and everything connects to it"
       caption="Every app and every tool needs only one connection"
       bounds={[{ x: 0, y: 0, z: 0, w: bar.w, d: far + tile.d, h: 10 }]}
     >
@@ -324,7 +324,7 @@ function McpFigure() {
               {row === 0 && (
                 <g className="shared">
                   <Plate k={k} {...bar} z={0} h={10} r={5} />
-                  <FlatText k={k} x={bar.w / 2 - 11} y={bar.y + 12.5} z={10} light>
+                  <FlatText k={k} x={bar.w / 2 - 11} y={bar.y + 12.5} z={10}>
                     MCP
                   </FlatText>
                 </g>
@@ -356,7 +356,7 @@ function AgentLoopFigure() {
 
   return (
     <Figure
-      label="The colleague stands in the middle of a ring. Four dark tiles sit on the ring, joined by arrows: Plan, Act, Look and Adjust, and then back to Plan"
+      label="The colleague stands in the middle of a ring. Four blue tiles sit on the ring, joined by arrows: Plan, Act, Look and Adjust, and then back to Plan"
       caption="An agent goes round until the goal is reached, or until it has to ask you"
       bounds={[
         { x: 0, y: 0, z: -3, w: size, d: size, h: 3 },
@@ -387,7 +387,7 @@ function AgentLoopFigure() {
             <g key={text}>
               <g className="shared">
                 <Plate k={k} x={x} y={y} z={0} {...tile} r={4} />
-                <FlatText k={k} x={x + 6} y={y + 13} z={4} light>
+                <FlatText k={k} x={x + 6} y={y + 13} z={4}>
                   {text}
                 </FlatText>
               </g>

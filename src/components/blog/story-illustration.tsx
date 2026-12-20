@@ -6,15 +6,8 @@ import { depthSort } from '@/lib/isometric';
 // People and props for the figures that tell a story. A scene is a list of items in any order, and
 // each one has a box that says where it stands, so that the nearer ones are drawn over the others.
 
-const STYLE = `
-  .story .tint .top { fill: var(--tint); stroke: color-mix(in srgb, var(--tint), #000 45%); }
-  .story .tint .left { fill: color-mix(in srgb, var(--tint), #000 14%); }
-  .story .tint .right { fill: color-mix(in srgb, var(--tint), #000 30%); }
-  .story .tint .edges { stroke: color-mix(in srgb, var(--tint), #000 45%); }
-`;
-
-/** 'ink' is the dark of the part the story is about. Any other value is a colour. */
-export type Tint = string | undefined;
+/** The blue of the part the story is about. */
+export type Tint = 'accent' | undefined;
 
 export type Item = {
   box: Box;
@@ -23,20 +16,13 @@ export type Item = {
   detail?: (k: Projection) => ReactNode; // On top of the box
 };
 
-export const Tinted = ({ tint, children }: { tint?: Tint; children: ReactNode }) => {
-  if (!tint) return <g>{children}</g>;
-  if (tint === 'ink') return <g className="shared">{children}</g>;
-  return (
-    <g className="tint" style={{ '--tint': tint } as React.CSSProperties}>
-      {children}
-    </g>
-  );
-};
+export const Tinted = ({ tint, children }: { tint?: Tint; children: ReactNode }) => (
+  <g className={tint && 'shared'}>{children}</g>
+);
 
 export function Scene({ k, items }: { k: Projection; items: Item[] }) {
   return (
-    <g className="story">
-      <style>{STYLE}</style>
+    <>
       {depthSort(items, (item) => item.box).map((item, i) => (
         <g key={i}>
           {item.draw ? (
@@ -49,7 +35,7 @@ export function Scene({ k, items }: { k: Projection; items: Item[] }) {
           {item.detail?.(k)}
         </g>
       ))}
-    </g>
+    </>
   );
 }
 
@@ -73,7 +59,7 @@ export type PersonProps = {
   arms?: [Arm, Arm]; // Their right arm, then their left
   walking?: boolean;
   hair?: 'short' | 'long' | 'curly';
-  colors?: { shirt?: Tint; hair?: Tint; skin?: Tint; legs?: Tint };
+  shirt?: Tint;
 };
 
 const ARMS: Record<Arm, { b: number; z: number; d: number; h: number }> = {
@@ -91,7 +77,7 @@ export function person({
   arms = ['down', 'down'],
   walking,
   hair = 'short',
-  colors = {},
+  shirt,
 }: PersonProps): Item[] {
   // `a` runs across the body and `b` towards the front
   const part = (
@@ -109,7 +95,7 @@ export function person({
     return block([...at[facing], z + up], across ? [w, d, h] : [d, w, h], tint);
   };
   const stride = walking ? 3.5 : 0;
-  const head = part([-4.5, -4.5, 27], [9, 9, 9], colors.skin);
+  const head = part([-4.5, -4.5, 27], [9, 9, 9]);
 
   if (facing === 'x' || facing === 'y') {
     const onFace = (a: number, up: number): [number, number, number] =>
@@ -118,25 +104,25 @@ export function person({
       <path
         d={[-2.2, 2.2].map((a) => line(k, onFace(a, 31.5), onFace(a, 33))).join('')}
         fill="none"
-        stroke={colors.skin ? '#1d1715' : 'var(--ink)'}
+        stroke="var(--ink)"
         strokeWidth="2.2"
       />
     );
   }
 
   const items = [
-    part([-4.5, -2.5 + stride, 0], [4, 5, 13], colors.legs),
-    part([0.5, -2.5 - stride, 0], [4, 5, 13], colors.legs),
-    part([-5, -3, 13], [10, 6, 14], colors.shirt),
+    part([-4.5, -2.5 + stride, 0], [4, 5, 13]),
+    part([0.5, -2.5 - stride, 0], [4, 5, 13]),
+    part([-5, -3, 13], [10, 6, 14], shirt),
     ...arms.map((arm, i) => {
       const { b, z: up, d, h } = ARMS[arm];
-      return part([i ? 5 : -8, b, up], [3, d, h], colors.skin);
+      return part([i ? 5 : -8, b, up], [3, d, h]);
     }),
     head,
-    part([-5, -5, 36], [10, 10, 3], colors.hair),
+    part([-5, -5, 36], [10, 10, 3]),
   ];
-  if (hair === 'curly') items.push(part([-3.5, -3.5, 39], [7, 7, 3], colors.hair));
-  if (hair === 'long') items.push(part([-5, -6.5, 24], [10, 2, 12], colors.hair));
+  if (hair === 'curly') items.push(part([-3.5, -3.5, 39], [7, 7, 3]));
+  if (hair === 'long') items.push(part([-5, -6.5, 24], [10, 2, 12]));
   return items;
 }
 
@@ -211,7 +197,7 @@ export function sheet({ x, y, z = 0, turn = 0, rows = 4, tint }: SheetProps): It
             <path
               key={i}
               className="etch"
-              style={tint ? { stroke: 'var(--surface)' } : undefined}
+              style={tint ? { stroke: 'var(--accent)' } : undefined}
               d={k.seg(k.iso(...place(-3.2, b), z + 0.6), k.iso(...place(end, b), z + 0.6))}
             />
           );

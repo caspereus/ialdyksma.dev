@@ -1,0 +1,96 @@
+---
+title: 'Product engineer or platform engineer? Two ways to think'
+publishedAt: '2025-09-14'
+topics: 'career'
+language: 'en'
+summary: 'Both roles write code, often in the same codebase. What separates them is the question they start from. Here is the mental model I use for each one, and how to tell which is yours.'
+thumbnail: ''
+---
+
+Product engineers and platform engineers can use the same language, work in the same codebase and have the same title. From the outside, it looks like one job.
+
+I have done both kinds of work, and the difference was never the tools. It was the question I started from.
+
+- A product engineer asks: **what does this person need to get done?**
+- A platform engineer asks: **what do we keep solving again and again?**
+
+Most of what separates the two roles follows from those questions.
+
+## One request, two readings
+
+Say a request comes in: "Remind people when a bill is due."
+
+A product engineer thinks about the person getting the reminder. When is it useful, and when is it annoying? What should it say? What if they have already paid? Maybe the real problem is that paying takes too many steps, and a reminder will not fix that.
+
+A platform engineer thinks about every reminder that will come after this one. Who else sends messages? Does each team handle retries and time zones in its own way? What would make the next reminder take an hour to build and not a week?
+
+Neither reading is wrong. The first makes sure this reminder deserves to exist. The second makes sure the tenth one is easy.
+
+<TwoReadingsFigure />
+
+## The product model: start from a person
+
+Think of product work as **a bet**. You believe a change will help someone, and you cannot be sure until they use it.
+
+<ProductBetFigure />
+
+That changes what good work looks like:
+
+- **The code is a way to find out.** A small version that people can use teaches you more than a perfect one they are still waiting for.
+- **The domain is part of the job.** You cannot build a good billing screen without knowing how people think about their bills.
+- **Done means it helped.** Shipping is the middle of the work. The end is when someone can do what they could not do before.
+
+The trap is falling in love with the feature. If it does not help, removing it is also product work.
+
+## The platform model: start from a pattern
+
+Think of platform work as **a road**. Nobody visits a road for its own sake. They use it to get somewhere else, and they notice it mostly when it is broken.
+
+<PlatformRoadFigure />
+
+That changes what good work looks like too:
+
+- **Your users are engineers.** They have deadlines, habits and little patience for a tool that is hard to use. Their confusion is your bug.
+- **The easy way should be the right way.** If people need a long document to avoid a mistake, the design is not finished.
+- **Done means others move without you.** If every team still has to ask you for help, you have built a queue, not a platform.
+
+The trap is building a road to a place nobody is going. Wait until you have seen the same problem a few times, then solve it once.
+
+## Side by side
+
+<Table
+  data={{
+    headers: ['', 'Product', 'Platform'],
+    rows: [
+      ['Starts from', 'A person with a problem', 'A problem that keeps coming back'],
+      ['Who it is for', 'The people using the app', 'The engineers building it'],
+      ['Main risk', 'Building something nobody needs', 'Building something nobody adopts'],
+      ['Says no to', 'Features that add noise', 'Special cases that everyone pays for'],
+      ['A mistake reaches', 'One feature', 'Everything built on top'],
+      ['Good speed is', 'Learning sooner', 'Making everyone else faster'],
+    ],
+  }}
+/>
+
+The row about mistakes explains a lot of the friction between the two. Product engineers can look careless to platform engineers, and platform engineers can look slow to product engineers. Often both are being sensible about a different risk. If one feature can be wrong for a day, moving fast is reasonable. If everything depends on your change, moving carefully is.
+
+## Each one needs the other
+
+Product thinking alone gives you the same thing built five times, each a little different. Every launch is quick until, slowly, none of them are.
+
+Platform thinking alone gives you a beautiful foundation with nothing on it.
+
+<AloneFigure />
+
+So I try to borrow the other question. When I work on a product, I ask what this will cost to keep. When I work on a platform, I ask who is waiting for it, and what they will do with it on the first day.
+
+## Which one are you?
+
+Look at which problem you keep returning to when nobody asks you to.
+
+- If you keep asking **why someone would want this**, and you enjoy deciding with incomplete information, lean towards product.
+- If you keep asking **why we do this five times**, and you are happy when your best work is invisible, lean towards platform.
+
+I would not treat it as a permanent choice. If you have only done product work, take one task that has no screen: remove a library, automate a chore. If you have only done platform work, own one small feature all the way to the people who use it.
+
+The role is where you start from. It does not have to be the only question you know how to ask.

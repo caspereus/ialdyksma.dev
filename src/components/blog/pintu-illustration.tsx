@@ -8,7 +8,7 @@ import {
   Plate,
 } from '@/components/blog/universal-illustration';
 
-// Figures for the Pintu case studies, in the same style: the dark part is the one the story is
+// Figures for the Pintu case studies, in the same style: the blue part is the one the story is
 // about.
 
 // ---- An order passes its guards before it meets the market ----
@@ -26,7 +26,7 @@ function OrderGuardsFigure() {
 
   return (
     <Figure
-      label="An order on top, three dark guards below it, and the market's order book at the bottom"
+      label="An order on top, three blue guards below it, and the market's order book at the bottom"
       caption="Price protection, stop-limit and reduce-only sit between the order and the market"
       bounds={[{ x: 0, y: 0, z: 0, ...size, h: 2 * gap + 8 }]}
       width={318}
@@ -54,7 +54,7 @@ function OrderGuardsFigure() {
             {guards.map(({ text, x }) => (
               <g key={text} className="shared">
                 <Plate k={k} x={x} y={41} z={gap + 4} {...tile} h={4} r={3} />
-                <FlatText k={k} x={x + 4} y={53} z={gap + 8} light>
+                <FlatText k={k} x={x + 4} y={53} z={gap + 8}>
                   {text}
                 </FlatText>
               </g>
@@ -96,7 +96,7 @@ function MarginModesFigure() {
 
   return (
     <Figure
-      label="Two sets of three positions. On the left each position stands on its own dark block of margin. On the right all three stand on one shared dark block"
+      label="Two sets of three positions. On the left each position stands on its own blue block of margin. On the right all three stand on one shared blue block"
       caption="Isolated margin keeps positions apart. Cross margin puts one balance behind all of them."
       bounds={modes.map(({ x, y }) => ({ x, y, z: -20, ...base, h: 20 + lift + 4 }))}
       width={440}
@@ -200,7 +200,7 @@ function TranslationKeysFigure() {
 
   return (
     <Figure
-      label="A sheet with ten rows of text keys. Six are solid and dark. Four are empty dashed outlines"
+      label="A sheet with ten rows of text keys. Six are solid and blue. Four are empty dashed outlines"
       caption="Keys without a screen stay in the file until someone removes them"
       bounds={[{ x: 0, y: 0, z: 0, ...size, h: 8 }]}
       width={400}

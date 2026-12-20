@@ -1,6 +1,6 @@
 import { Figure, Guides, Name, Phone, Plate } from '@/components/blog/universal-illustration';
 
-// Figures for the Ruangguru code push case study, in the same style: the dark part is the one the
+// Figures for the Ruangguru code push case study, in the same style: the blue part is the one the
 // story is about.
 
 // ---- One bundle replaced, the others left alone ----
@@ -17,7 +17,7 @@ function MultiBundleFigure() {
 
   return (
     <Figure
-      label="A phone holding six bundles. One dark bundle is lowered into its place while the other five stay where they are"
+      label="A phone holding six bundles. One blue bundle is lowered into its place while the other five stay where they are"
       caption="Each bundle updates on its own. The others are not touched."
       bounds={[
         { x: 0, y: 0, z: 0, ...size, h: 10 },
@@ -61,7 +61,7 @@ function ShortHistoryFigure() {
 
   return (
     <Figure
-      label="Six releases in a row. The three oldest are empty outlines, two recent ones are kept, and the newest, in dark, is live"
+      label="Six releases in a row. The three oldest are empty outlines, two recent ones are kept, and the newest, in blue, is live"
       caption="Only the last few versions stay, and a rollback picks from those"
       // Room below for the names
       bounds={[{ x: 0, y: 0, z: -24, w: live * step + tile.w, d: tile.d, h: 34 }]}

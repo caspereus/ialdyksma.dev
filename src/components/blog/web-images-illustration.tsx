@@ -11,9 +11,9 @@ import {
   type Size,
 } from '@/components/blog/universal-illustration';
 
-// Figures for the post on images. The dark part is the image the section is about.
+// Figures for the post on images. The blue part is the image the section is about.
 
-/** A dark picture: a sun over a hill. */
+/** A blue picture: a sun over a hill. */
 function Picture({ k, x, y, z, w, d }: Part & Size) {
   const top = z + 2;
   return (

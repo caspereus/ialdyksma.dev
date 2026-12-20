@@ -1,30 +1,26 @@
 import {
   type Box,
+  isoStyle,
   line,
   type Projection,
   Solid,
-  STYLE as BASE_STYLE,
 } from '@/components/blog/post-illustration';
 import { createIso, fit } from '@/lib/isometric';
 
-// Figures for the universal frontend case study. One rule holds across all of them: the dark
-// part is the one the story is about, and everything else is light.
+// Figures for the universal frontend case study. One rule holds across all of them: the blue
+// part is the one the story is about, and everything else is grey.
 
-const STYLE = `${BASE_STYLE}
-  .universal-iso { stroke-width: 1; }
-  .universal-iso .top { fill: var(--surface); }
-  .universal-iso .left { fill: color-mix(in srgb, var(--surface), var(--ink) 5%); }
-  .universal-iso .right { fill: color-mix(in srgb, var(--surface), var(--ink) 11%); }
-  .universal-iso .well { fill: color-mix(in srgb, var(--surface), var(--ink) 5%); stroke: var(--etch); }
-  .universal-iso .ui { fill: color-mix(in srgb, var(--surface), var(--ink) 7%); stroke: none; }
-  .universal-iso .guide { fill: none; stroke: var(--edge); stroke-dasharray: 2 3; }
-  .universal-iso .shared .top { fill: color-mix(in srgb, var(--surface), var(--ink) 84%); stroke: var(--ink); }
-  .universal-iso .shared .left { fill: color-mix(in srgb, var(--surface), var(--ink) 92%); }
-  .universal-iso .shared .right { fill: var(--ink); }
-  .universal-iso .shared .edges { stroke: var(--ink); }
-  .universal-iso .shared .mark { fill: var(--surface); stroke: none; }
-  .universal-iso text { font-size: 15px; fill: var(--ink); }
-  .universal-iso .note { fill: color-mix(in srgb, var(--surface), var(--ink) 68%); }
+const STYLE = `${isoStyle('post-iso', 'shared')}
+  .post-iso .well { fill: var(--left); stroke: var(--etch); }
+  .post-iso .ui { fill: var(--fill); }
+  .post-iso .lit { fill: color-mix(in oklab, var(--top), var(--accent) 32%); stroke: var(--accent); }
+  .post-iso .bright { fill: none; stroke: var(--accent); stroke-width: 2; }
+  .post-iso .mark { fill: color-mix(in oklab, var(--surface), var(--accent) 60%); }
+  @media (prefers-color-scheme: dark) {
+    .post-iso .mark { fill: color-mix(in oklab, var(--accent), var(--ink) 35%); }
+  }
+  .post-iso text { font-size: 15px; fill: var(--ink); }
+  .post-iso .note { fill: color-mix(in srgb, var(--surface), var(--ink) 68%); }
 `;
 
 export type Part = { k: Projection; x: number; y: number; z: number };
@@ -44,7 +40,7 @@ export const Plate = ({
   <Solid faces={k.slab({ x, y, z, w, d, h, r }, { frontEdge: false })} />
 );
 
-/** The shared component: a dark card with an avatar and two lines of text. */
+/** The shared component: a blue card with an avatar and two lines of text. */
 function Card({ k, x, y, z, w, d }: Part & Size) {
   const top = z + 3;
   const stroke = d * 0.14;
@@ -115,7 +111,7 @@ export function Phone({ k, x, y, z, w = PHONE.w, d = PHONE.d }: Part & Partial<S
     <>
       <Plate k={k} x={x} y={y} z={z} w={w} d={d} r={6} />
       <path className="etch" d={k.outline(x + 2, y + 2, w - 4, d - 4, 4.5, z + 4)} />
-      <path className="lit" d={k.outline(x + w / 2 - 4, y + 4, 8, 2, 1, z + 4)} />
+      <path className="edges" d={k.outline(x + w / 2 - 4, y + 4, 8, 2, 1, z + 4)} />
     </>
   );
 }
@@ -162,7 +158,7 @@ function Routes({ k, x, y, z, w, d }: Part & Size) {
   );
 }
 
-/** The component layer: a set of dark parts, along the two edges left in view. */
+/** The component layer: a set of blue parts, along the two edges left in view. */
 function Components({ k, x, y, z, w, d }: Part & Size) {
   const top = z + 4;
   const near = y + d - 18;
@@ -204,7 +200,7 @@ export function Figure({ label, caption, bounds, width = FRAME, children }: Figu
   return (
     <figure className="my-10">
       <svg
-        className="post-iso universal-iso mx-auto h-auto w-full max-w-[30rem]"
+        className="post-iso mx-auto h-auto w-full max-w-[30rem]"
         role="img"
         aria-label={label}
         viewBox={`0 0 ${FRAME} ${frame.height}`}
@@ -257,19 +253,9 @@ export function Name({ k, x, y, children }: Omit<Part, 'z'> & { children: string
 }
 
 /** Text lying flat on a part, reading along +x. Its size is in world units. */
-export function FlatText({
-  k,
-  x,
-  y,
-  z,
-  light,
-  children,
-}: Part & { light?: boolean; children: string }) {
+export function FlatText({ k, x, y, z, children }: Part & { children: string }) {
   return (
-    <text
-      style={{ fontSize: 9, fill: light ? 'var(--surface)' : undefined }}
-      transform={k.onPlane('top', [x, y, z])}
-    >
+    <text style={{ fontSize: 9 }} transform={k.onPlane('top', [x, y, z])}>
       {children}
     </text>
   );
@@ -353,7 +339,7 @@ function PolyfillFigure() {
 
   return (
     <Figure
-      label="A tray of tiles with one missing, and a dark tile above it, about to fill the gap"
+      label="A tray of tiles with one missing, and a blue tile above it, about to fill the gap"
       caption="A polyfill supplies the one piece a platform does not have"
       bounds={[
         { x: 0, y: 0, z: 0, ...size, h: 14 },
@@ -434,7 +420,7 @@ function ReuseFigure() {
 
   return (
     <Figure
-      label="Three phones with different layouts, each receiving the same dark card"
+      label="Three phones with different layouts, each receiving the same blue card"
       caption="Each product has its own screens. The shared feature is built once."
       bounds={products.flatMap(({ slot }, i) => {
         const [x, y] = [i * apart, (2 - i) * apart];

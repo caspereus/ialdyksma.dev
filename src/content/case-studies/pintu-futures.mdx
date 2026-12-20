@@ -4,15 +4,19 @@ publishedAt: '2026-12-18'
 topics: 'crypto | trading'
 language: 'en'
 company: 'Pintu'
-role: 'Early engineer, person in charge'
-summary: 'Pintu had never offered derivatives. I was one of the first engineers on Futures and its person in charge, from an empty screen to a product people trade on.'
+role: 'Early engineer'
+summary: 'Pintu had never offered derivatives. I was one of the first engineers on Futures, from an empty screen to a product people trade on.'
 ---
 
 ## A product with no previous version
 
 [Pintu](https://pintu.co.id/) is a crypto app from Indonesia. When Futures started, there was nothing to migrate and no old screen to improve. It was the company's first step into crypto derivatives.
 
-I joined it as an early engineer and became the person in charge. Going from 0 to 1 is a different kind of work. Nobody can tell you what the old version got wrong, so you have to decide what right looks like first.
+I joined it as an early engineer. Going from 0 to 1 is a different kind of work. Nobody can tell you what the old version got wrong, so you have to decide what right looks like first.
+
+You can look at other exchanges, of course. They show you what a futures screen has on it. They don't show you why, or which parts are there only because traders are used to them. Copying the answer without the question is how you end up with a screen nobody on the team can explain.
+
+So this is less a story about code than about the questions behind it. These are the ones I find most useful.
 
 ## Why futures is harder than buying
 
@@ -20,7 +24,23 @@ When you buy a coin, you own it. The price can fall, but the coin is still yours
 
 A futures position is different. You put down part of its value, called margin, and the rest is leverage. Gains and losses grow with it, and if the price moves too far against you, the position is closed for you. That is liquidation.
 
-So the screen carries more weight. It has to say what you are opening, what it could cost you, and how it is doing right now.
+Say you put down Rp1.000.000 at 10x. You now hold a position worth Rp10.000.000. If the price falls 1%, you lose Rp100.000. The chart barely moved, and a tenth of your money is gone. At 10%, all of it is.
+
+<RoomToFallFigure />
+
+In practice the position closes a little before that, because of fees and the margin an exchange needs you to keep. But the picture is the part to remember. Leverage is usually sold as how much more you can make. I find it easier to think of it as how little room you have left.
+
+## Start from the worst case
+
+It is natural to design a trading screen from the top: a price, an amount, a button. That is the order people use it in.
+
+I think it has to be decided in the opposite order. First, what can this person lose, and where does the position end? Then, how is it doing right now? Only then, what can they do about it?
+
+<WorstCaseFirstFigure />
+
+The order matters because each answer depends on the one before. A profit number means little if you can't see how close the position is to closing. And a button is not ready if nobody can say what the worst result of pressing it is.
+
+It also settles arguments about space. A phone screen is small, and everything on it looks important to someone. When two numbers compete for the same spot, the one about what you can lose should win.
 
 ## Three things that must agree
 
@@ -28,17 +48,59 @@ The first version had to bring together real-time order execution, portfolio man
 
 Each is a problem of its own, but people see them as one screen. If the price has moved and the position has not, or an order has gone through and the portfolio does not show it, the app looks wrong, even when every part is working.
 
+<OneMomentFigure />
+
+So the question is not only "is this number right?" but "is it right at the same time as the number next to it?" Two correct numbers from two different moments can add up to a wrong answer. With someone's money on the screen, they will not assume it is a delay. They will assume something happened to their money.
+
 Keeping live data smooth on an ordinary phone is its own story, and I wrote about it in [Keeping crypto apps from melting phones](/blog/keep-crypto-apps-fast-real-time).
+
+## Who pays when one goes wrong
+
+Pintu Futures has two margin modes, and they are a good example of a choice that sounds technical and isn't.
+
+With isolated margin, each position has its own money behind it. If one goes wrong, it takes only what you gave it. With cross margin, one balance stands behind all of them. A position has more room to recover, but a bad one can use up the money the others were relying on.
+
+<MarginModesFigure />
+
+Neither is the right one. Isolated limits the damage, and cross gives you room. The words themselves tell a new user none of that, so the question I would rather answer is the plain one: if this goes wrong, what else does it take with it?
+
+## Slow down only where it costs
+
+Every warning has a price. Show one before every tap and people learn to close them without reading, including the one that mattered.
+
+So I sort actions by what a mistake would cost. Looking at a market costs nothing, so nothing should be in the way. Preparing an order can be changed, so it is enough to show what changes. Committing one uses real money, and in a moving market you may not be able to take it back at the same price.
+
+<CostOfMistakeFigure />
+
+That last step is where the care belongs. Make everything else quick, so that slowing down still means something.
+
+## The market itself was the hard part
+
+Most of our challenge was not on the screen. It was liquidity and volume. A local exchange has fewer people trading than a global one, so fewer orders are waiting at each price.
+
+That changes what a simple order does. Say you want to buy 10 coins and the screen says 100. In a deep market, someone is selling all 10 at that price. In a thin one, you might find 3 at 100, 3 more at 101, and the last 4 at 103.
+
+<ThinMarketFigure />
+
+You paid about 101.5 on average. That gap between the price you saw and the price you got is called slippage. Here it is 1.5%, which sounds small until you add leverage. At 10x, it is 15% of your margin, gone before the market has moved at all.
+
+Nothing is broken when this happens. The price on the screen was true, but only for the first 3 coins. A faster app would not fix it, and neither would a better design. We could not make the market deeper from the app, but we could decide how far an order was allowed to go.
+
+That is why we needed price protection.
 
 ## Guarding against surprises
 
-In a fast market, the price you tap and the price you get can differ. That gap is called slippage. I built several ways to keep it under control:
+Price protection is the answer to a thin market. Two other kinds of order guard against different surprises. I built all three:
 
-- **Price protection** guards an order from being filled too far from the price the user expected.
+- **Price protection** guards an order from being filled too far from the price the user expected. When the orders near that price run out, it does not keep reaching for worse ones.
 - **Stop-limit** orders wait for one price, then place an order at a limit the user chose.
 - **Reduce-only** orders can make a position smaller, but can never open or grow one by accident.
 
 <OrderGuardsFigure />
+
+Reduce-only sounds like the smallest of the three, until you follow one order through. You hold a position and set an order to sell all of it if the price drops. Later you sell half by hand and forget about that order. The price drops, the order wakes up, and it sells the full amount. Now you have sold more than you had, and you hold a new position in the other direction. Nobody made a mistake on that day. The order did exactly what it was told, a while ago.
+
+Each guard also has a cost. A stop-limit order can be left behind if the price jumps past its limit. An order with price protection may be filled only in part, or not at all, and in a thin market that will happen more often. That is a trade: not getting a result is often better than getting one you did not ask for, but the user has to know which one they chose.
 
 None of these make trading safe. They make it predictable, so the result is the one the user asked for.
 
@@ -46,10 +108,20 @@ None of these make trading safe. They make it predictable, so the result is the 
 
 Perpetual futures were designed by traders, for traders. For many people in Indonesia, the standard screen is a wall of unfamiliar words.
 
-I also defined the trading mechanics for simplified perps, a new trading experience for Indonesian users. Simplifying is not only hiding fields. Every choice you take off the screen is one the product now makes for the user, so each default needs a reason.
+I also worked on the trading mechanics for simplified perps, a new trading experience for Indonesian users. Simplifying is not only hiding fields. Every choice you take off the screen is one the product now makes for the user, so each default needs a reason.
+
+<HiddenChoicesFigure />
+
+Take the margin mode. Remove it from the screen and the position still has one. The person just doesn't know which, or that there was a choice. The same goes for the type of order and the limits around it.
+
+So before hiding something, I ask two things. Can we choose well for someone we have never met? And if we choose wrong, would they find out from us, or from their balance? If it is the balance, the field can go, but the consequence has to stay on the screen.
+
+A simple screen is allowed to have fewer choices. It is not allowed to have fewer truths.
 
 ## What changed
 
 Pintu went from no derivatives to a live futures product, with both margin modes, advanced orders and live positions.
 
-What I take from it is that the hard part of 0 to 1 is not the amount of code. It is deciding how things should behave when there is nothing to copy. The clearest example is the math: what a position costs and where it ends.
+What I take from it is that the hard part of 0 to 1 is not the amount of code. It is deciding how things should behave when there is nothing to copy. The math is one example: what a position costs and where it ends. The market is the other. The same order that is harmless on a deep exchange needed a guard on ours.
+
+The features will keep changing. The questions are what I would take to the next empty screen: what can someone lose, do these numbers agree, what does a mistake cost here, is the market deep enough for this, and who is making the choice we just hid?
